@@ -6,8 +6,6 @@ export async function updateSession(request: NextRequest) {
     request,
   })
 
-  // Collect cookies supabase wants to set so middleware can attach them to
-  // whatever final NextResponse it returns (redirects/rewrites)
   const cookiesToSet: Array<{ name: string; value: string; options?: any }> = []
 
   const supabase = createServerClient(
@@ -19,10 +17,8 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll()
         },
         setAll(cookies) {
-          // don't mutate the incoming request cookies (may be immutable in edge runtime)
           cookies.forEach(({ name, value, options }) => {
             cookiesToSet.push({ name, value, options })
-            // make sure they're also present on the response we will return
             supabaseResponse.cookies.set(name, value, options)
           })
         },
@@ -30,10 +26,7 @@ export async function updateSession(request: NextRequest) {
     },
   )
 
-  // refreshing the auth token
   const { data, error } = await supabase.auth.getUser()
-
-  // DEBUG: log what supabase returned and which cookies it wants to set
   try {
     console.log('updateSession result:', {
       user: data?.user ?? null,
@@ -41,7 +34,7 @@ export async function updateSession(request: NextRequest) {
       cookies: cookiesToSet.map((c) => ({ name: c.name, options: c.options })),
     })
   } catch (e) {
-    // ignore logging errors in edge runtime
+    console.log(e)
   }
 
   return { data, cookies: cookiesToSet, response: supabaseResponse }
