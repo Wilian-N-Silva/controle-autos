@@ -5,6 +5,11 @@
   --foreground: #171717;
 }
 
+@theme {
+  --color-nocturne-800: #0E182B;
+  --color-nocturne-950: #0A0E1A;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
