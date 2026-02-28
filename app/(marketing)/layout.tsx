@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import './globals.css'
+import '../globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title:
-    'controle.autos - Vender veículos já é difícil. Anunciar não precisa ser.',
+    'LP controle.autos - Vender veículos já é difícil. Anunciar não precisa ser.',
   description: 'Vender veículos já é difícil. Anunciar não precisa ser.',
 }
 
@@ -16,8 +16,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="PT-br">
-      <body className={`${inter}`}>{children}</body>
+    <html lang="pt-BR">
+      <body
+        className={`${inter.className} w-screen h-screen bg-linear-to-t to-nocturne-700 from-nocturne-900`}
+      >
+        {children}
+      </body>
     </html>
   )
 }

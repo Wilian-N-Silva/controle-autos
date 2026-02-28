@@ -1,0 +1,30 @@
+import Button from '@/app/components/button'
+
+export default function LPHero() {
+  return (
+    <section className="flex justify-center pt-46 pb-20 ">
+      <div className="flex flex-col w-full max-w-304 gap-6 items-center">
+        <div className="max-w-200 text-center flex flex-col gap-4">
+          <h1 className="text-[3.5rem] leading-[1.2] font-bold ">
+            Vender veículos já é difícil. Anunciar não precisa ser.
+          </h1>
+
+          <div className="flex flex-col gap-1">
+            <h2>
+              Crie uma vitrine digital profissional em minutos, não em meses.
+            </h2>
+            <p>
+              Legendas profissionais geradas por IA, interface intuitiva e
+              tecnologia de ponta para quem não tem tempo a perder.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex gap-4 flex-row">
+          <Button variant="primary">Começar agora</Button>
+          <Button variant="outline">Consultar planos</Button>
+        </div>
+      </div>
+    </section>
+  )
+}

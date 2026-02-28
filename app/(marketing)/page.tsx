@@ -1,17 +1,34 @@
+import LPHeader from './components/header'
+import LPHero from './components/hero'
 import Image from 'next/image'
 
 export default function LandingPage() {
   return (
-    <div className="w-screen h-screen bg-linear-to-t to-nocturne-800 from-nocturne-950">
-      <div className="flex flex-col h-full justify-center items-center gap-8 ">
-        <Image
-          src={`/logo_controle-autos_neutral-50.svg`}
-          alt="Logotipo da marca controle.autos na cor branca"
-          width={192}
-          height={0}
-        />
-        <h1 className="font-sans text-6xl">Em breve</h1>
-      </div>
-    </div>
+    <>
+      <LPHeader />
+      <main>
+        <LPHero />
+        <section className="flex justify-center  bg-white text-nocturne-800">
+          <div className="flex flex-col w-full max-w-304 gap-6 items-center py-16">
+            <div className="max-w-200 text-center flex flex-col justify-center gap-4">
+              <h1 className="text-[3.5rem] leading-[1.2] font-bold ">
+                Simplicidade por fora. Inteligência por dentro.
+              </h1>
+              <h2>
+                Cadastre veículos com dados da FIPE, gere legendas magnéticas
+                com IA e publique sua vitrine em segundos. Sem curvas de
+                aprendizado, sem perda de tempo.
+              </h2>
+            </div>
+            <Image
+              src="https://placehold.co/1216x684.webp"
+              width={1216}
+              height={1216}
+              alt=""
+            />
+          </div>
+        </section>
+      </main>
+    </>
   )
 }
