@@ -1,9 +1,4 @@
-export type ButtonTypes = 'primary' | 'secondary' | 'outline' | 'ghost'
-
-export interface ButtonProps {
-  variant: ButtonTypes
-  children: React.ReactNode
-}
+import { ButtonProps } from './button.types'
 
 export default function Button({ variant, children, ...props }: ButtonProps) {
   return (

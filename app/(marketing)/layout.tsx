@@ -18,7 +18,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${inter.className} w-screen h-screen bg-linear-to-t to-nocturne-700 from-nocturne-900`}
+        className={`${inter.className} bg-linear-to-t to-nocturne-700 from-nocturne-900 bg-cover`}
       >
         {children}
       </body>

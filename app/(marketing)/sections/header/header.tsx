@@ -5,12 +5,14 @@ export default function LPHeader() {
   return (
     <header className="flex justify-center">
       <div className="flex flex-row justify-between  w-full max-w-304 pt-6">
-        <Image
-          src="logo_controle-autos_neutral-50.svg"
-          alt=""
-          width={148}
-          height={48}
-        />
+        <a href="">
+          <Image
+            src="logo_controle-autos_neutral-50.svg"
+            alt=""
+            width={148}
+            height={48}
+          />
+        </a>
 
         <div className="flex gap-4 flex-row">
           <Button variant="secondary">Entrar</Button>
