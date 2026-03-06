@@ -4,7 +4,7 @@ import { login } from './actions'
 
 export default function LoginPage() {
   return (
-    <div>
+    <div className="h-full flex flex-col justify-center items-center">
       <h1>Login Page</h1>
       <form
         style={{
