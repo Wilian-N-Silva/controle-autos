@@ -7,8 +7,11 @@ export async function GET(request: Request) {
     return Response.json(mockData)
   }
 
-  const token = process.env.PLATE_API_TOKEN
+  const token = process.env.API_PLACAS_KEY
   const endpoint = process.env.API_PLACAS_ENDPOINT
-  const data = await fetch(`${endpoint}/${token}/${plate}`)
+  console.log(`${endpoint}/${token}/${plate}`)
+  const data = await fetch(`${endpoint}/${plate}/${token}`)
+  console.log(data)
+
   return Response.json(await data.json())
 }

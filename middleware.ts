@@ -174,6 +174,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
     // NextResponse.rewrite(new URL('/marketing', request.url))
   }
+
+  // If accessing /platform without subdomain, redirect to app subdomain
+  if (pathname.startsWith('/platform')) {
+    const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+    const protocol = request.url.startsWith('https') ? 'https' : 'http'
+    const redirectUrl = `${protocol}://app.${rootDomain}${pathname}`
+    return NextResponse.redirect(new URL(redirectUrl))
+  }
 }
 
 export const config = {
