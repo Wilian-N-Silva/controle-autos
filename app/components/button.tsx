@@ -1,8 +1,5 @@
-// components/ui/Button.tsx
 import Link from 'next/link'
 import { type ComponentProps } from 'react'
-
-// ─── Variantes ────────────────────────────────────────────────────────────────
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline'
 type Size = 'sm' | 'md' | 'lg'
@@ -16,7 +13,7 @@ const aligns: Record<Align, string> = {
 const variants: Record<Variant, string> = {
   primary: 'bg-blue-600 text-white hover:bg-blue-700',
   secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200',
-  ghost: 'bg-transparent text-slate-700 hover:bg-slate-100',
+  ghost: 'bg-transparent text-white hover:bg-slate-100 hover:text-nocturne-800',
   outline:
     'bg-transparent text-slate-700 hover:bg-slate-100 border border-white',
   danger: 'bg-red-600 text-white hover:bg-red-700',
@@ -30,13 +27,12 @@ const sizes: Record<Size, string> = {
 
 const base = `
   inline-flex items-center justify-center gap-2
-  font-medium rounded transition-colors
+  font-medium rounded-full transition-colors
   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
   disabled:opacity-40 disabled:cursor-not-allowed
-  aria-[busy=true]:cursor-wait
+  aria-[busy=true]:cursor-wait hover:cursor-pointer
+  
 `
-
-// ─── Props ────────────────────────────────────────────────────────────────────
 
 type BaseProps = {
   variant?: Variant
@@ -61,8 +57,6 @@ type AsButton = BaseProps &
   }
 
 type Props = AsLink | AsButton
-
-// ─── Componente ───────────────────────────────────────────────────────────────
 
 export default function Button({
   variant = 'primary',

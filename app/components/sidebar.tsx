@@ -1,20 +1,21 @@
-// components/Sidebar.tsx
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Button from './button'
 import { signOut } from '../platform/(dashboard)/actions'
+import {
+  CircleQuestionMarkIcon,
+  LayoutDashboardIcon,
+  LogOutIcon,
+  WarehouseIcon,
+} from 'lucide-react'
 
 const links = [
-  { href: '/', label: 'Dashboard' },
-  { href: '/vehicles', label: 'Pátio' },
+  { href: '/', label: 'Dashboard', icon: <LayoutDashboardIcon /> },
+  { href: '/vehicles', label: 'Pátio', icon: <WarehouseIcon /> },
 ]
 
 export default function Sidebar() {
-  const pathname = usePathname()
-
   return (
     <aside className="w-70 h-full flex flex-col bg-linear-to-t from-nocturne-700 to-nocturne-900 rounded-tr-4xl rounded-br-4xl px-6 py-8 gap-8 justify-between">
       <div>
@@ -27,26 +28,38 @@ export default function Sidebar() {
         />
       </div>
 
-      <div className="flex flex-col h-full">
-        {links.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            className={`
-            px-3 py-2 rounded text-sm font-medium transition-colors
-            ${
-              pathname === href
-                ? 'bg-blue-50 text-blue-600'
-                : 'text-slate-600 hover:bg-slate-100'
-            }
-          `}
+      <div className="flex flex-col h-full justify-between divide-y divide-white/5">
+        <div className="flex flex-col justify-start gap-2 h-full">
+          {links.map(({ href, label, icon }) => (
+            <Button
+              key={href}
+              href={href}
+              icon={icon}
+              align="left"
+              variant="ghost"
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+        <div className="flex flex-col gap-2 justify-end pt-2">
+          <Button
+            onClick={signOut}
+            icon={<CircleQuestionMarkIcon />}
+            variant="ghost"
+            align="left"
           >
-            {label}
-          </Link>
-        ))}
-        <Button onClick={signOut} variant="ghost">
-          Sair
-        </Button>
+            Central de ajuda
+          </Button>
+          <Button
+            onClick={signOut}
+            icon={<LogOutIcon />}
+            variant="ghost"
+            align="left"
+          >
+            Sair
+          </Button>
+        </div>
       </div>
 
       <div className="flex flex-col gap-2">
