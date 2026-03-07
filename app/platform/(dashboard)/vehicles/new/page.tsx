@@ -54,35 +54,48 @@ export default function NewVehicleHome() {
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erro na busca')
     } finally {
-      setTimeout(() => {
         setLoading(false)
-      }, 1000)
     }
   }
 
   return (
-    <div className="flex w-full h-full items-center justify-center">
-      <div className="flex flex-col w-full max-w-5xl items-center justify-center">
-        <h1>Digite a placa do veículo</h1>
-        <LicensePlate value={plate} onChange={setPlate} />
+    <div className="flex flex-col w-full h-full items-center justify-center gap-8">
+      {!vehicle && (
+        <div className="flex flex-col w-full max-w-5xl items-center justify-center gap-4">
+          <h1>Digite a placa do veículo</h1>
+          <LicensePlate value={plate} onChange={setPlate} />
 
-        <Button
-          onClick={handleSearch}
-          loading={loading}
-          disabled={loading || plate.length < 7}
-        >
-          {loading ? 'Buscando...' : 'Buscar'}
-        </Button>
+          <Button
+            onClick={handleSearch}
+            loading={loading}
+            disabled={loading || plate.length < 7}
+          >
+            {loading ? 'Buscando...' : 'Buscar'}
+          </Button>
+        </div>
+      )}
 
-        {plate.length < 7 ||
-          (loading ? (
-            <VehicleConfirmationCardLoading />
-          ) : (
-            vehicle && <VehicleConfirmationCard data={vehicle} />
-          ))}
-
-        <Button>Continuar</Button>
-      </div>
+      {plate.length < 7 ||
+        (loading ? (
+          <VehicleConfirmationCardLoading />
+        ) : (
+          vehicle && (
+            <div className="flex flex-col gap-4">
+              <VehicleConfirmationCard data={vehicle} />
+              <div className="flex flex-row gap-4 justify-center">
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setVehicle(null)
+                  }}
+                >
+                  Voltar
+                </Button>
+                <Button>Continuar</Button>
+              </div>
+            </div>
+          )
+        ))}
     </div>
   )
 }
