@@ -15,7 +15,9 @@ export default function LPHeader() {
         </a>
 
         <div className="flex gap-4 flex-row">
-          <Button variant="secondary">Entrar</Button>
+          <Button variant="secondary" href={'app.localhost:3000'} external>
+            Entrar
+          </Button>
           <Button variant="primary">Cadastre-se</Button>
         </div>
       </div>

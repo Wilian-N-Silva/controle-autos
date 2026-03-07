@@ -23,7 +23,9 @@ export default function HeroSection() {
 
         <div className="flex gap-4 flex-row">
           <Button variant="primary">Começar agora</Button>
-          <Button variant="outline">Consultar planos</Button>
+          <Button variant="outline" href={'#planos'}>
+            Consultar planos
+          </Button>
         </div>
       </div>
       <div className="absolute bottom-0 w-full -z-1">

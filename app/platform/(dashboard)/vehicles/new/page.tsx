@@ -6,6 +6,10 @@ import { PlateApiResponse } from '@/types/plate-api'
 import { useState } from 'react'
 
 import { z } from 'zod'
+import LicensePlate from './licensePlate'
+import VehicleConfirmationCard from './vehicleConfirmationCard'
+import VehicleConfirmationCardLoading from './vehicleConfirmationCardLoading'
+import Button from '@/app/components/button'
 
 const plateSchema = z
   .string()
@@ -50,39 +54,35 @@ export default function NewVehicleHome() {
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erro na busca')
     } finally {
-      setLoading(false)
+      setTimeout(() => {
+        setLoading(false)
+      }, 1000)
     }
   }
 
   return (
-    <div>
-      <h1>Novo veículo</h1>
-      <input
-        type="text"
-        value={plate}
-        onChange={(e) => {
-          setPlate(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))
-          setError(null)
-        }}
-        onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-        maxLength={7}
-        placeholder="ABC1D23"
-        className="border rounded px-3 py-2 w-full font-mono tracking-widest uppercase"
-      />
-      <button
-        onClick={handleSearch}
-        disabled={loading || plate.length < 7}
-        className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-40"
-      >
-        {loading ? 'Buscando...' : 'Buscar'}
-      </button>
+    <div className="flex w-full h-full items-center justify-center">
+      <div className="flex flex-col w-full max-w-5xl items-center justify-center">
+        <h1>Digite a placa do veículo</h1>
+        <LicensePlate value={plate} onChange={setPlate} />
 
-      {vehicle && (
-        <div>
-          <p>{`${vehicle.brand?.toUpperCase()} - ${vehicle.model?.toUpperCase()}`}</p>
-          <p>{`${vehicle.year_manufacture} / ${vehicle.year_model}`}</p>
-        </div>
-      )}
+        <Button
+          onClick={handleSearch}
+          loading={loading}
+          disabled={loading || plate.length < 7}
+        >
+          {loading ? 'Buscando...' : 'Buscar'}
+        </Button>
+
+        {plate.length < 7 ||
+          (loading ? (
+            <VehicleConfirmationCardLoading />
+          ) : (
+            vehicle && <VehicleConfirmationCard data={vehicle} />
+          ))}
+
+        <Button>Continuar</Button>
+      </div>
     </div>
   )
 }

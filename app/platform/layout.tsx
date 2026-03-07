@@ -5,7 +5,7 @@ import '../globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Dashboard - controle.autos',
+  title: 'controle.autos',
   description: 'Vender veículos já é difícil. Anunciar não precisa ser.',
 }
 

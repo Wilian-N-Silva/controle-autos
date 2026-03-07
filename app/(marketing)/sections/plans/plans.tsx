@@ -48,7 +48,7 @@ const plans: Plan[] = [
 
 export default function PlansSection() {
   return (
-    <section className="flex justify-center">
+    <section id="planos" className="flex justify-center">
       <div className="flex flex-col w-full max-w-304 gap-6 items-center py-16">
         <div className="max-w-200 text-center">
           <h1>O plano certo para o tamanho do seu pátio.</h1>
