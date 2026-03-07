@@ -16,7 +16,7 @@ export default function DashboardLayout({
   children: React.ReactNode
 }>) {
   return (
-    <div className={`${inter.className} bg-nocturne-900 bg-cover flex h-dvh`}>
+    <div className={`${inter.className} bg-nocturne-950 bg-cover flex h-dvh`}>
       <Sidebar />
       <main className="flex-1 overflow-y-auto p-6">{children}</main>
     </div>
