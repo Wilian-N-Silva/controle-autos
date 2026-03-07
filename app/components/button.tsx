@@ -6,6 +6,12 @@ import { type ComponentProps } from 'react'
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline'
 type Size = 'sm' | 'md' | 'lg'
+type Align = 'center' | 'left'
+
+const aligns: Record<Align, string> = {
+  center: 'justify-center',
+  left: 'justify-start',
+}
 
 const variants: Record<Variant, string> = {
   primary: 'bg-blue-600 text-white hover:bg-blue-700',
@@ -37,6 +43,7 @@ type BaseProps = {
   size?: Size
   loading?: boolean
   icon?: React.ReactNode
+  align?: Align
 }
 
 // Quando tem href → renderiza Link
@@ -62,11 +69,18 @@ export default function Button({
   size = 'md',
   loading = false,
   icon,
+  align,
   children,
   className = '',
   ...props
 }: Props) {
-  const classes = [base, variants[variant], sizes[size], className]
+  const classes = [
+    base,
+    variants[variant],
+    sizes[size],
+    aligns[align ?? 'center'],
+    className,
+  ]
     .join(' ')
     .trim()
 
