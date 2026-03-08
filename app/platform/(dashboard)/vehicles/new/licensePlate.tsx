@@ -1,7 +1,6 @@
 import localFont from 'next/font/local'
-
 const glFont = localFont({
-  src: '../../../../../public/fonts/GlNummernschildEng.otf',
+  src: '../../../../../lib/fonts/GlNummernschildEng.otf',
 })
 
 type Props = {
