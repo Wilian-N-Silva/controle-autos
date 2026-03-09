@@ -2,11 +2,9 @@
 
 import { useState } from 'react'
 
-import StepOne from './steps/StepOne'
-import StepTwo from './steps/StepTwo'
-import StepThree from './steps/StepThree'
 import StepPlate from './steps/StepPlate'
 import { Vehicle } from '@/types'
+import StepPricing from './steps/StepPricing'
 
 export default function NewVehicleHome() {
   const [step, setStep] = useState(0)
@@ -14,8 +12,7 @@ export default function NewVehicleHome() {
   const [vehicleData, setVehicleData] = useState<Partial<Vehicle> | null>(null)
   const next = () => {
     setStep((s) => s + 1)
-    console.log(vehicleData);
-    
+    console.log(vehicleData)
   }
 
   const updateVehicle = (fields: Partial<Vehicle>) => {
@@ -25,9 +22,22 @@ export default function NewVehicleHome() {
 
   return (
     <>
-      {step === 0 && <StepPlate onUpdate={updateVehicle} onNext={next} initialData={vehicleData} />}
-      {step === 1 && <StepTwo onNext={next} onBack={back} />}
-      {step === 2 && <StepThree onNext={next} onBack={back} />}
+      {step === 0 && (
+        <StepPlate
+          onNext={next}
+          onUpdate={updateVehicle}
+          initialData={vehicleData}
+        />
+      )}
+      {step === 1 && (
+        <StepPricing
+          onNext={next}
+          onBack={back}
+          onUpdate={updateVehicle}
+          initialData={vehicleData}
+        />
+      )}
+      {/* {step === 2 && <StepThree onNext={next} onBack={back} />} */}
     </>
   )
 }

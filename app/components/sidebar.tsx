@@ -9,6 +9,7 @@ import {
   LogOutIcon,
   WarehouseIcon,
 } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 
 const links = [
   { href: '/', label: 'Dashboard', icon: <LayoutDashboardIcon /> },
@@ -16,6 +17,7 @@ const links = [
 ]
 
 export default function Sidebar() {
+
   return (
     <aside className="w-70 h-full flex flex-col bg-linear-to-t from-nocturne-700 to-nocturne-900 rounded-tr-4xl rounded-br-4xl px-6 py-8 gap-8 justify-between">
       <div>

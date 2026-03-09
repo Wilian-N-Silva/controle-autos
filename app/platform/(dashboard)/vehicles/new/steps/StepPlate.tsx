@@ -94,12 +94,12 @@ export default function StepPlate({
           {!loading && (
             <div className="flex flex-row gap-4 justify-center">
               <Button
-                variant="ghost"
+                variant="danger"
                 onClick={() => {
                   setVehicleData(null)
                 }}
               >
-                Voltar
+                Corrigir
               </Button>
               <Button onClick={handleContinue}>Continuar</Button>
             </div>
