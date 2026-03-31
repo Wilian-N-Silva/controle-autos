@@ -1,7 +1,7 @@
 
 # Roadmap — Controle.autos
 
-**Last updated:** 2026-03-30
+**Last updated:** 2026-03-31
 
 ---
 
@@ -24,19 +24,27 @@
 - Subdomain routing (app.* → dashboard, tenant.* → storefront, root → marketing)
 - Landing page with sections (hero, plans, solutions, FAQ, founders, showcase)
 - Dashboard layout (sidebar, header)
-- Vehicle wizard: StepPlate (license plate lookup) → StepPricing
+- Drizzle ORM + Supabase Postgres — 11 enums, 4 tables, migrations, seed
+- Complete 5-step vehicle wizard: StepPlate → StepPricing → StepOptions → StepPhotos → StepReview
+- Vehicle CRUD with server actions (create, update, delete, status transitions)
+- Vehicle listing from DB + detail page + edit (prefilled wizard)
+- Photo upload API route (local filesystem, temporary)
 - Plate API integration (apiplacas.com.br) with mock data
 - Plate-to-vehicle transform
-- Zod vehicle schema
+- Zod form validation schema (aligned with Drizzle)
 - AI description prompt template
 - API routes for plate lookup and vehicle description
+- Tenant resolution utility for server actions
 
 ### Known technical debt
 
-1. **Duplicate Vehicle type** — `types/vehicles.ts` (manual type, more complete) vs `lib/schemas/vehicle.ts` (Zod, narrower enums). Must reconcile when Drizzle becomes the source.
-2. **Enum mismatches** — `types/vehicles.ts` has `gas_ngv`, `automated`, `hours`, `nautical` that the Zod schema lacks.
-3. **`next.config.ts`** — uses both `module.exports` and `export default nextConfig`. Only one should remain.
-4. **No database** — everything is mock/local state. No persistence layer yet.
+1. ~~**Duplicate Vehicle type**~~ — ✅ Resolved in Phase 0. Drizzle is now the source of truth.
+2. ~~**Enum mismatches**~~ — ✅ Resolved in Phase 0. All enums aligned.
+3. ~~**`next.config.ts`**~~ — ✅ Resolved in Phase 0. Only `export default` remains.
+4. ~~**No database**~~ — ✅ Resolved. Drizzle + Supabase Postgres running.
+5. **Local photo uploads** — Photos saved to `public/uploads/` (local filesystem). Needs migration to Supabase Storage for production.
+6. **Listing filters not implemented** — `/vehicles` page lists all vehicles but lacks search/filter (brand, model, plate, status).
+7. **Photo ordering/cover** — No drag-to-reorder or cover photo selection yet.
 
 ---
 
@@ -62,18 +70,23 @@ controle-autos/
 │   │       ├── page.tsx
 │   │       ├── actions.ts
 │   │       ├── vehicles/
-│   │       │   ├── page.tsx          # listing (enhance Phase 1)
-│   │       │   ├── [id]/             (+) Phase 1
-│   │       │   │   └── page.tsx      (+) vehicle detail/edit
+│   │       │   ├── page.tsx          ✅ listing from DB
+│   │       │   ├── actions.ts        ✅ CRUD server actions
+│   │       │   ├── vehicle-card.tsx   ✅ card component
+│   │       │   ├── [id]/             ✅
+│   │       │   │   ├── page.tsx      ✅ vehicle detail
+│   │       │   │   ├── detail-client.tsx ✅ detail client component
+│   │       │   │   └── edit/
+│   │       │   │       └── page.tsx  ✅ edit (prefilled wizard)
 │   │       │   └── new/
 │   │       │       ├── page.tsx
+│   │       │       ├── wizard.tsx              ✅ shared orchestrator (create + edit)
 │   │       │       ├── steps/
-│   │       │       │   ├── StepPlate.tsx
-│   │       │       │   ├── StepData.tsx        (+) Phase 1
-│   │       │       │   ├── StepTechnical.tsx   (+) Phase 1
-│   │       │       │   ├── StepPricing.tsx
-│   │       │       │   ├── StepMedia.tsx       (+) Phase 1
-│   │       │       │   └── StepReview.tsx      (+) Phase 1
+│   │       │       │   ├── StepPlate.tsx       ✅ identification + plate lookup
+│   │       │       │   ├── StepPricing.tsx     ✅ commercial data
+│   │       │       │   ├── StepOptions.tsx     ✅ optionals + AI description
+│   │       │       │   ├── StepPhotos.tsx      ✅ photo upload
+│   │       │       │   └── StepReview.tsx      ✅ review + publish
 │   │       │       ├── licensePlate.tsx
 │   │       │       ├── vehicleConfirmationCard.tsx
 │   │       │       └── vehicleConfirmationCardLoading.tsx
@@ -90,22 +103,24 @@ controle-autos/
 │               └── [slug]/           (+)
 │                   └── page.tsx      (+) vehicle detail
 │
-├── db/                               (+) Phase 0 — ALL NEW
-│   ├── index.ts                      (+) drizzle client + connection
-│   ├── schema/                       (+)
-│   │   ├── index.ts                  (+) re-exports all schemas
-│   │   ├── enums.ts                  (+) shared PG enums
-│   │   ├── tenants.ts                (+)
-│   │   ├── vehicles.ts               (+)
-│   │   ├── vehicle-plate-queries.ts  (+)
-│   │   ├── credit-ledger.ts          (+)
+├── db/                               ✅ Phase 0
+│   ├── index.ts                      ✅ drizzle client + connection
+│   ├── schema/                       ✅
+│   │   ├── index.ts                  ✅ re-exports all schemas
+│   │   ├── enums.ts                  ✅ shared PG enums
+│   │   ├── tenants.ts                ✅
+│   │   ├── vehicles.ts               ✅ (+ shortCode column added Phase 1)
+│   │   ├── vehicle-plate-queries.ts  ✅
+│   │   ├── credit-ledger.ts          ✅
 │   │   ├── leads.ts                  (+) Phase 4
 │   │   ├── vehicle-short-links.ts    (+) Phase 6
 │   │   └── tenant-domains.ts         (+) Phase 7
-│   ├── migrations/                   (+) auto-generated by drizzle-kit
-│   └── seed.ts                       (+) dev seed script
+│   ├── migrations/                   ✅ auto-generated by drizzle-kit
+│   └── seed.ts                       ✅ dev seed script
 │
 ├── lib/
+│   ├── auth/
+│   │   └── get-tenant.ts             ✅ tenant resolution for server actions
 │   ├── fonts/
 │   ├── mock/
 │   ├── prompts/
@@ -121,9 +136,9 @@ controle-autos/
 ├── types/
 │   ├── index.ts
 │   ├── plate-api.ts                  # external API shape (keep as-is)
-│   └── vehicles.ts                   # deprecate → Drizzle inferred types
+│   └── vehicles.ts                   ✅ now re-exports Drizzle inferred types
 │
-├── drizzle.config.ts                 (+) Phase 0
+├── drizzle.config.ts                 ✅ Phase 0
 ├── middleware.ts
 ├── next.config.ts
 └── package.json
@@ -157,32 +172,49 @@ controle-autos/
 15. ✅ Added `DATABASE_URL` to `.env.example`
 16. ✅ TypeScript compiles clean (zero errors)
 
-### Phase 1 — Vehicles Core
+### Phase 1 — Vehicles Core ✅ DONE
 
 **Goal:** Complete wizard, CRUD, and listing with real persistence.
 
 **Branch:** `feature-vehicles-core`
 
-1. Create remaining wizard steps: StepData, StepTechnical, StepMedia, StepReview
-2. Wire StepReview submit → server action → `db.insert(vehicles)`
-3. Enhance `/vehicles` listing: query from DB, filters (brand, model, plate, status)
-4. Create `/vehicles/[id]` — detail view + edit (prefilled wizard)
-5. Vehicle status transitions (available ↔ reserved ↔ sold/hidden)
-6. Vehicle delete
-7. Photo upload to Supabase Storage, store URLs in vehicle record
-8. Photo ordering + cover photo selection
+**Completed:**
+1. ✅ Created 3 new wizard steps: StepOptions (optionals + AI description), StepPhotos (upload), StepReview (review + publish) — original StepData/StepTechnical merged into StepOptions for simpler UX
+2. ✅ Shared wizard orchestrator (`vehicles/new/wizard.tsx`) reused by create and edit flows
+3. ✅ Wired StepReview submit → server action (`vehicles/actions.ts`) → `db.insert(vehicles)`
+4. ✅ Enhanced `/vehicles` listing: queries from DB with vehicle cards (`vehicle-card.tsx`)
+5. ✅ Created `/vehicles/[id]` — detail view (`detail-client.tsx`) with full vehicle info
+6. ✅ Created `/vehicles/[id]/edit` — prefilled wizard for editing existing vehicles
+7. ✅ Vehicle status transitions (available ↔ reserved ↔ sold/hidden) via server actions
+8. ✅ Vehicle delete via server action with confirmation
+9. ✅ Photo upload API route (local `public/uploads/` — temporary, Supabase Storage in a later phase)
+10. ✅ `shortCode` column (nanoid 10) added to vehicles schema for future short links (Phase 6)
+11. ✅ Slug auto-generated: `{brand}-{model}-{yearModel}-{nanoid(8)}`
+12. ✅ Tenant resolution utility (`lib/auth/get-tenant.ts`) for server actions
+13. ✅ DB connection verified — Supabase project recreated, `drizzle-kit push` + seed successful
+14. ✅ TypeScript compiles clean (zero errors)
 
-### Phase 2 — Plate Integration Hardening
+**Deferred to later:**
+- Photo ordering + cover photo selection
+- Listing filters (brand, model, plate, status)
+- Supabase Storage migration (currently using local uploads)
+
+### Phase 2 — Plate Integration Hardening ✅ DONE
 
 **Goal:** Production-ready plate lookup with audit trail and graceful fallback.
 
-**Branch:** `feature-plate-integration`
+**Branch:** `feature-vehicles-core` (continued from Phase 1)
 
-1. Move API key out of client — plate lookup via server action only
-2. On every lookup: persist raw payload to `vehicle_plate_queries`
-3. Review UI: show auto-filled vs missing fields, highlight required gaps
-4. Handle partial returns gracefully (RF-020)
-5. Handle imported vehicles (RF-021)
+**Completed:**
+1. ✅ Moved plate lookup to server action (`vehicles/actions-plate.ts`) — no more client-side API route
+2. ✅ Every lookup persists raw payload to `vehicle_plate_queries` with status (success/partial/error) and detected missing fields
+3. ✅ Enhanced StepPlate UI: field-origin indicators (green border + "via placa" for API-filled, amber border + "preencher" for missing), contextual banners
+4. ✅ Partial returns handled gracefully (RF-020): missing field count shown, form never blocked, manual completion allowed
+5. ✅ Imported vehicle detection (RF-021): `isImported` flag based on payload characteristics (lowercase keys, origem, nacionalidade), blue "Importado" badge on confirmation card, dedicated info banner
+6. ✅ VehicleConfirmationCard handles missing data gracefully (dashes for absent fields, "Dados parciais" label)
+7. ✅ Removed old `/api/vehicles/lookup` API route — all lookups go through server action
+8. ✅ Removed unused `handleLookup` test function from dashboard actions
+9. ✅ TypeScript compiles clean (zero errors)
 
 ### Phase 3 — Public Tenant Site
 
@@ -257,4 +289,4 @@ Drizzle schema (db/schema/*.ts)
       → PlateApiResponse (types/plate-api.ts) stays independent (external API shape)
 ```
 
-`types/vehicles.ts` manual Vehicle type will be deprecated. Import from `db/schema/vehicles.ts` instead.
+`types/vehicles.ts` now re-exports `Vehicle` and `VehicleInsert` inferred from the Drizzle schema — no longer a manual type definition.

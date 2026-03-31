@@ -5,6 +5,7 @@ import type { VehicleInsert } from '@/types/vehicles'
 export type PlateTransformResult = {
   vehicle: Partial<VehicleInsert> & { logoUrl?: string }
   missingFields: string[]
+  isImported: boolean
 }
 
 // Fields the user MUST fill before the vehicle can be saved
@@ -77,10 +78,25 @@ export function plateResponseToVehicle(
     (field) => !(field in cleaned) || cleaned[field as keyof typeof cleaned] == null,
   )
 
-  return { vehicle: cleaned, missingFields }
+  // Detect imported vehicles: no uppercase MARCA, or nacionalidade indicates import,
+  // or marcamodelo (lowercase) present without MARCA
+  const isImported = detectImported(data)
+
+  return { vehicle: cleaned, missingFields, isImported }
 }
 
 // --- Helpers ---
+
+function detectImported(data: PlateApiResponse): boolean {
+  // Imported vehicles often have lowercase keys instead of uppercase,
+  // origin field indicating import, or nacionalidade in extra
+  if (data.origem?.toLowerCase() === 'importado') return true
+  const nacionalidade = getExtraField(data, 'nacionalidade')
+  if (nacionalidade && !nacionalidade.toLowerCase().includes('nacional')) return true
+  // No uppercase MARCA but has lowercase marca/marcamodelo — common import pattern
+  if (!data.MARCA && (data.marca || data.marcamodelo)) return true
+  return false
+}
 
 function getBestFipe(data: PlateApiResponse): FipeDado | null {
   if (!data.fipe || !('dados' in data.fipe) || !Array.isArray(data.fipe.dados) || data.fipe.dados.length === 0) {

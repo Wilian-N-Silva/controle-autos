@@ -35,6 +35,7 @@ export const vehicles = pgTable('vehicles', {
   version: text('version').notNull(),
   title: text('title').notNull(),
   slug: text('slug').notNull(),
+  shortCode: text('short_code').notNull().unique(),
 
   // external references
   fipeCode: text('fipe_code'),

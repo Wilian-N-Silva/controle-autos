@@ -9,12 +9,6 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/*',
       },
-      {
-        protocol: 'https',
-        hostname: 'apiplacas.com.br',
-        port: '',
-        pathname: '/logos/logosMarcas/*',
-      },
     ],
   },
 }

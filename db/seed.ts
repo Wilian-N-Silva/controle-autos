@@ -1,5 +1,6 @@
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
+import { nanoid } from 'nanoid'
 import * as schema from './schema'
 
 async function seed() {
@@ -45,6 +46,7 @@ async function seed() {
       version: 'EXL 2.0',
       title: 'Honda Civic EXL 2.0 2020',
       slug: 'honda-civic-exl-2-0-2020',
+      shortCode: nanoid(10),
       licensePlate: 'ABC1D23',
       yearManufacture: 2020,
       yearModel: 2020,
