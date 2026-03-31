@@ -17,7 +17,13 @@ CREATE TABLE "tenants" (
 	"document_cnpj" text,
 	"phone_whatsapp" text,
 	"email" text,
-	"address" text,
+	"address_cep" text,
+	"address_street" text,
+	"address_number" text,
+	"address_complement" text,
+	"address_neighborhood" text,
+	"address_city" text,
+	"address_state" text,
 	"logo_url" text,
 	"primary_color" text,
 	"config" jsonb DEFAULT '{}'::jsonb,
@@ -42,6 +48,7 @@ CREATE TABLE "vehicles" (
 	"version" text NOT NULL,
 	"title" text NOT NULL,
 	"slug" text NOT NULL,
+	"short_code" text NOT NULL,
 	"fipe_code" text,
 	"fipe_price_register" numeric(12, 2),
 	"license_plate" text NOT NULL,
@@ -61,7 +68,8 @@ CREATE TABLE "vehicles" (
 	"details" jsonb DEFAULT '[]'::jsonb,
 	"photos" jsonb DEFAULT '[]'::jsonb,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "vehicles_short_code_unique" UNIQUE("short_code")
 );
 --> statement-breakpoint
 CREATE TABLE "vehicle_plate_queries" (
