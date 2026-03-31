@@ -1,0 +1,123 @@
+'use server'
+
+import { db } from '@/db'
+import { vehicles } from '@/db/schema'
+import { getTenant } from '@/lib/auth/get-tenant'
+import { vehicleInsertSchema } from '@/lib/schemas/vehicle-insert'
+import {
+  generateShortCode,
+  generateSlug,
+  generateTitle,
+} from '@/lib/utils/vehicle'
+import { eq, and, desc } from 'drizzle-orm'
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+import type { VehicleInsert, VehicleStatus } from '@/types'
+
+export async function createVehicle(data: Partial<VehicleInsert>) {
+  const { tenant } = await getTenant()
+
+  const parsed = vehicleInsertSchema.parse(data)
+
+  const slug = generateSlug(parsed.brand, parsed.model, parsed.yearModel)
+  const title = generateTitle(
+    parsed.brand,
+    parsed.model,
+    parsed.version,
+    parsed.yearModel,
+  )
+  const shortCode = generateShortCode()
+
+  const [vehicle] = await db
+    .insert(vehicles)
+    .values({
+      ...parsed,
+      tenantId: tenant.id,
+      slug,
+      title,
+      shortCode,
+    })
+    .returning({ id: vehicles.id })
+
+  revalidatePath('/vehicles')
+  redirect(`/vehicles/${vehicle.id}`)
+}
+
+export async function updateVehicle(
+  id: string,
+  data: Partial<VehicleInsert>,
+) {
+  const { tenant } = await getTenant()
+
+  const existing = await db.query.vehicles.findFirst({
+    where: and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)),
+  })
+
+  if (!existing) throw new Error('Vehicle not found')
+
+  const merged = { ...existing, ...data }
+
+  const needsNewTitle =
+    data.brand || data.model || data.version || data.yearModel
+  const updates: Record<string, unknown> = {
+    ...data,
+    updatedAt: new Date(),
+  }
+
+  if (needsNewTitle) {
+    updates.title = generateTitle(
+      merged.brand,
+      merged.model,
+      merged.version!,
+      merged.yearModel,
+    )
+  }
+
+  await db
+    .update(vehicles)
+    .set(updates)
+    .where(and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)))
+
+  revalidatePath('/vehicles')
+  revalidatePath(`/vehicles/${id}`)
+}
+
+export async function updateVehicleStatus(id: string, status: VehicleStatus) {
+  const { tenant } = await getTenant()
+
+  await db
+    .update(vehicles)
+    .set({ status, updatedAt: new Date() })
+    .where(and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)))
+
+  revalidatePath('/vehicles')
+  revalidatePath(`/vehicles/${id}`)
+}
+
+export async function deleteVehicle(id: string) {
+  const { tenant } = await getTenant()
+
+  await db
+    .delete(vehicles)
+    .where(and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)))
+
+  revalidatePath('/vehicles')
+  redirect('/vehicles')
+}
+
+export async function getVehicles() {
+  const { tenant } = await getTenant()
+
+  return db.query.vehicles.findMany({
+    where: eq(vehicles.tenantId, tenant.id),
+    orderBy: [desc(vehicles.createdAt)],
+  })
+}
+
+export async function getVehicle(id: string) {
+  const { tenant } = await getTenant()
+
+  return db.query.vehicles.findFirst({
+    where: and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)),
+  })
+}
