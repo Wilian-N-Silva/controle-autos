@@ -103,6 +103,17 @@ export const creditOperationTypeEnum = pgEnum('credit_operation_type', [
   'manual_adjustment',
 ])
 
+// --- Analytics ---
+
+export const analyticsEventTypeEnum = pgEnum('analytics_event_type', [
+  'store_view',
+  'vehicle_view',
+  'whatsapp_click',
+  'lead_submit',
+  'phone_click',
+  'short_link_visit',
+])
+
 // --- Domains ---
 
 export const domainStatusEnum = pgEnum('domain_status', [

@@ -8,6 +8,7 @@ import {
   jsonb,
   timestamp,
 } from 'drizzle-orm/pg-core'
+import { relations } from 'drizzle-orm'
 import { tenants } from './tenants'
 import {
   vehicleStatusEnum,
@@ -80,3 +81,10 @@ export const vehicles = pgTable('vehicles', {
     .notNull()
     .defaultNow(),
 })
+
+export const vehiclesRelations = relations(vehicles, ({ one }) => ({
+  tenant: one(tenants, {
+    fields: [vehicles.tenantId],
+    references: [tenants.id],
+  }),
+}))
