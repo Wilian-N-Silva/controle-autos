@@ -7,17 +7,22 @@ import { createClient } from '@/lib/supabase/server'
 export async function login(formData: FormData) {
   const supabase = await createClient()
 
-  const data = {
-    email: formData.get('email') as string,
-    password: formData.get('password') as string,
+  const email = formData.get('email') as string
+  const password = formData.get('password') as string
+
+  if (!email || !password) {
+    return { error: 'Preencha todos os campos' }
   }
 
-  const { data: authData, error } = await supabase.auth.signInWithPassword(data)
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  })
 
-  if (error || !authData?.session) {
-    redirect('/error')
+  if (error) {
+    return { error: 'Email ou senha incorretos' }
   }
 
   revalidatePath('/platform')
-  redirect('/login')
+  redirect('/')
 }

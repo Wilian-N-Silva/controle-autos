@@ -49,7 +49,8 @@ export async function middleware(request: NextRequest) {
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/static') ||
-    pathname.startsWith('/api')
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/uploads')
   ) {
     return NextResponse.next()
   }
@@ -88,19 +89,31 @@ export async function middleware(request: NextRequest) {
       return res
     }
 
-    // If user hit /login (visible URL):
-    // - redirect authenticated users straight to /platform (dashboard)
-    // - otherwise rewrite to platform login page
-    if (pathname === '/login') {
+    // Auth pages: /login, /signup, /onboarding
+    // Authenticated users on /login or /signup → redirect to dashboard
+    // Unauthenticated users → rewrite to platform page
+    if (pathname === '/login' || pathname === '/signup') {
       if (data?.user) {
-        // Authenticated users should be redirected to the root (visible URL),
-        // middleware will then internally rewrite '/' to the dashboard view
         const redirectRes = NextResponse.redirect(new URL('/', request.url))
         return attachCookies(redirectRes)
       }
 
       return attachCookies(
-        NextResponse.rewrite(new URL('/platform/login', request.url)),
+        NextResponse.rewrite(new URL(`/platform${pathname}`, request.url)),
+      )
+    }
+
+    // Onboarding: must be authenticated, rewrite to platform page
+    if (pathname === '/onboarding') {
+      if (!data?.user) {
+        const redirectRes = NextResponse.redirect(
+          new URL('/login', request.url),
+        )
+        return attachCookies(redirectRes)
+      }
+
+      return attachCookies(
+        NextResponse.rewrite(new URL('/platform/onboarding', request.url)),
       )
     }
 
