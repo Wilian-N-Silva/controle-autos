@@ -1,13 +1,13 @@
 import Button from '@/app/components/button'
 import { ToggleButton } from '@/app/components/Toggle'
-import { Vehicle } from '@/types'
+import type { VehicleInsert } from '@/types'
 import { useState } from 'react'
 
 type StepPricingProps = {
-  onUpdate: (fields: Partial<Vehicle>) => void
+  onUpdate: (fields: Partial<VehicleInsert>) => void
   onNext: () => void
   onBack: () => void
-  initialData?: Partial<Vehicle> | null
+  initialData?: Partial<VehicleInsert> | null
 }
 
 const DETAILS_OPTIONS = [
@@ -29,12 +29,12 @@ export default function StepPricing({
   onBack,
   initialData,
 }: StepPricingProps) {
-  const [vehicleData, setVehicleData] = useState<Partial<Vehicle> | null>(
+  const [vehicleData, setVehicleData] = useState<Partial<VehicleInsert> | null>(
     initialData ?? null,
   )
   const [vehiclePrice, setVehiclePrice] = useState<string>('')
   const [vehicleUsage, setvehicleUsage] = useState<string>('')
-  const [details, setDetails] = useState<string[]>(initialData?.details ?? [])
+  const [details, setDetails] = useState<string[]>((initialData?.details as string[]) ?? [])
 
   function handleContinue() {
     if (!vehicleData) return

@@ -1,24 +1,51 @@
 // lib/schemas/vehicle.ts
+// Zod schema for vehicle form validation — enum values aligned with db/schema/enums.ts
 import { z } from 'zod'
 
-export const vehicleSchema = z.object({
-  type: z.enum(['car', 'motorcycle', 'truck', 'van']),
+export const vehicleFormSchema = z.object({
+  type: z.enum(['car', 'motorcycle', 'truck', 'nautical', 'machinery']),
   body_type: z.enum([
-    'sedan',
     'hatchback',
+    'sedan',
     'suv',
     'pickup',
     'coupe',
-    'minivan',
     'convertible',
     'wagon',
+    'minivan',
+    'van',
+    'buggy',
+    'street',
+    'scooter',
+    'sport',
+    'touring',
+    'trail',
+    'custom',
+    'quad',
+    'trike',
+    'moped',
+    'jetski',
+    'speedboat',
+    'boat',
+    'sailboat',
+    'truck_light',
+    'truck_heavy',
+    'bus',
+    'machinery',
+    'other',
   ]),
   brand: z.string().min(1),
   model: z.string().min(1),
   version: z.string().min(1),
+  title: z.string().min(1),
 
-  fipe_price_register: z.number().positive(),
+  license_plate: z.string().min(1),
+  vin: z.string().optional(),
+
+  fipe_code: z.string().optional(),
+  fipe_price_register: z.number().positive().optional(),
   price: z.number().positive(),
+  promotional_price: z.number().positive().optional(),
 
   year_manufacture: z
     .number()
@@ -37,17 +64,23 @@ export const vehicleSchema = z.object({
     'diesel',
     'electric',
     'hybrid',
+    'gas_ngv',
   ]),
-  transmission_type: z.enum(['manual', 'automatic', 'cvt', 'dct']),
+  transmission_type: z.enum([
+    'manual',
+    'automatic',
+    'automated',
+    'cvt',
+    'other',
+  ]),
   color: z.string().min(1),
   armored: z.boolean(),
 
-  usage_unit_type: z.enum(['km', 'mi']),
+  usage_unit_type: z.enum(['km', 'hours']),
   usage_value: z.number().int().min(0),
 
   options: z.array(z.string()),
   details: z.array(z.string()),
 })
 
-// Deriva o type direto do schema — fonte única de verdade
-export type Vehicle = z.infer<typeof vehicleSchema>
+export type VehicleFormData = z.infer<typeof vehicleFormSchema>

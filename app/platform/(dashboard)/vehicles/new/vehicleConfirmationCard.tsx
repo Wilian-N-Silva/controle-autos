@@ -1,8 +1,8 @@
-import { Vehicle } from '@/types'
+import type { VehicleInsert } from '@/types'
 import Image from 'next/image'
 
 type Props = {
-  data: Partial<Vehicle> | null
+  data: Partial<VehicleInsert> & { logoUrl?: string } | null
   loading: boolean
 }
 
@@ -25,7 +25,7 @@ export default function VehicleConfirmationCard({ data, loading }: Props) {
     <div className="flex flex-row gap-4 items-center opacity bg-white/5 p-4 rounded-2xl">
       <div className="size-16 aspect-square bg-white rounded-md overflow-hidden">
         <Image
-          src={`https://placehold.co/64x64.webp`}
+          src={`${data?.logoUrl || `https://placehold.co/64x64.webp`}`}
           alt=""
           width={64}
           height={64}
@@ -33,10 +33,10 @@ export default function VehicleConfirmationCard({ data, loading }: Props) {
       </div>
 
       <div className="flex flex-col">
-        <span className="uppercase font-medium">{`${data?.brand} - ${data?.model} - ${data?.year_manufacture}/${data?.year_model}`}</span>
+        <span className="uppercase font-medium">{`${data?.brand} - ${data?.model} - ${data?.yearManufacture}/${data?.yearModel}`}</span>
         <div className="flex flex-row gap-2">
           <span className="capitalize">{data?.color}</span>
-          <span className="capitalize">{data?.fuel_type}</span>
+          <span className="capitalize">{data?.fuelType}</span>
         </div>
       </div>
     </div>

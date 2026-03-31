@@ -1,0 +1,68 @@
+import { drizzle } from 'drizzle-orm/postgres-js'
+import postgres from 'postgres'
+import * as schema from './schema'
+
+async function seed() {
+  const connectionString = process.env.DATABASE_URL
+  if (!connectionString) {
+    console.error('DATABASE_URL is required')
+    process.exit(1)
+  }
+
+  const client = postgres(connectionString)
+  const db = drizzle(client, { schema })
+
+  console.log('Seeding database...')
+
+  // Create dev tenant
+  const [tenant] = await db
+    .insert(schema.tenants)
+    .values({
+      ownerId: '00000000-0000-0000-0000-000000000000', // placeholder — replace with real Supabase user id
+      slug: 'loja-demo',
+      businessName: 'Loja Demo Veículos',
+      phoneWhatsapp: '11999999999',
+      email: 'demo@controle.autos',
+      address: 'Rua Exemplo, 123 - São Paulo, SP',
+      planTier: 'elite',
+      subscriptionStatus: 'active',
+      aiMonthlyCredits: 50,
+    })
+    .returning()
+
+  console.log('Created tenant:', tenant.slug)
+
+  // Create sample vehicle
+  const [vehicle] = await db
+    .insert(schema.vehicles)
+    .values({
+      tenantId: tenant.id,
+      type: 'car',
+      bodyType: 'sedan',
+      status: 'available',
+      brand: 'Honda',
+      model: 'Civic',
+      version: 'EXL 2.0',
+      title: 'Honda Civic EXL 2.0 2020',
+      slug: 'honda-civic-exl-2-0-2020',
+      licensePlate: 'ABC1D23',
+      yearManufacture: 2020,
+      yearModel: 2020,
+      fuelType: 'flex',
+      transmissionType: 'automatic',
+      color: 'Preto',
+      usageValue: 45000,
+      price: '98900.00',
+    })
+    .returning()
+
+  console.log('Created vehicle:', vehicle.title)
+
+  await client.end()
+  console.log('Seed complete.')
+}
+
+seed().catch((err) => {
+  console.error('Seed failed:', err)
+  process.exit(1)
+})

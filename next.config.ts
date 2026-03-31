@@ -1,10 +1,6 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-}
-
-module.exports = {
   images: {
     remotePatterns: [
       {
@@ -12,6 +8,12 @@ module.exports = {
         hostname: 'placehold.co',
         port: '',
         pathname: '/*',
+      },
+      {
+        protocol: 'https',
+        hostname: 'apiplacas.com.br',
+        port: '',
+        pathname: '/logos/logosMarcas/*',
       },
     ],
   },

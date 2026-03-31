@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { plateResponseToVehicle } from '@/lib/transform/plate-to-vehicle'
+import {
+  plateResponseToVehicle,
+  type PlateTransformResult,
+} from '@/lib/transform/plate-to-vehicle'
 import { PlateApiResponse } from '@/types/plate-api'
 import { z } from 'zod'
 import LicensePlate from '../licensePlate'
 import VehicleConfirmationCard from '../vehicleConfirmationCard'
 import Button from '@/app/components/button'
-import { Vehicle } from '@/types'
+import type { VehicleInsert } from '@/types'
 
 const plateSchema = z
   .string()
@@ -21,9 +24,9 @@ const plateSchema = z
   )
 
 type StepPlateProps = {
-  onUpdate: (fields: Partial<Vehicle>) => void
+  onUpdate: (fields: Partial<VehicleInsert>, missingFields: string[]) => void
   onNext: () => void
-  initialData?: Partial<Vehicle> | null
+  initialData?: Partial<VehicleInsert> | null
 }
 
 export default function StepPlate({
@@ -34,11 +37,12 @@ export default function StepPlate({
   const [plate, setPlate] = useState<string>('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [vehicleData, setVehicleData] = useState<Partial<Vehicle> | null>(
-    initialData ?? null, // ← inicializa com o que já veio do pai
-  )
+  const [transformResult, setTransformResult] =
+    useState<PlateTransformResult | null>(
+      initialData ? { vehicle: initialData, missingFields: [] } : null,
+    )
 
-  const searched = loading || vehicleData !== null
+  const searched = loading || transformResult !== null
 
   async function handleSearch() {
     const result = plateSchema.safeParse(plate)
@@ -56,8 +60,8 @@ export default function StepPlate({
       if (!res.ok) throw new Error('Veículo não encontrado')
 
       const raw: PlateApiResponse = await res.json()
-      const v = plateResponseToVehicle(raw)
-      setVehicleData(v)
+      const transformed = plateResponseToVehicle(raw)
+      setTransformResult(transformed)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erro na busca')
     } finally {
@@ -66,8 +70,8 @@ export default function StepPlate({
   }
 
   function handleContinue() {
-    if (!vehicleData) return
-    onUpdate(vehicleData)
+    if (!transformResult) return
+    onUpdate(transformResult.vehicle, transformResult.missingFields)
     onNext()
   }
 
@@ -90,19 +94,34 @@ export default function StepPlate({
 
       {searched && (
         <div className="flex flex-col gap-4">
-          <VehicleConfirmationCard data={vehicleData} loading={loading} />
-          {!loading && (
-            <div className="flex flex-row gap-4 justify-center">
-              <Button
-                variant="danger"
-                onClick={() => {
-                  setVehicleData(null)
-                }}
-              >
-                Corrigir
-              </Button>
-              <Button onClick={handleContinue}>Continuar</Button>
-            </div>
+          <VehicleConfirmationCard
+            data={transformResult?.vehicle ?? null}
+            loading={loading}
+          />
+          {!loading && transformResult && (
+            <>
+              {transformResult.missingFields.length > 0 && (
+                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 text-sm text-yellow-200 max-w-120">
+                  <p className="font-medium mb-1">
+                    Alguns dados não foram encontrados pela placa:
+                  </p>
+                  <p className="text-yellow-300/70">
+                    Você preencherá esses campos nas próximas etapas.
+                  </p>
+                </div>
+              )}
+              <div className="flex flex-row gap-4 justify-center">
+                <Button
+                  variant="danger"
+                  onClick={() => {
+                    setTransformResult(null)
+                  }}
+                >
+                  Corrigir
+                </Button>
+                <Button onClick={handleContinue}>Continuar</Button>
+              </div>
+            </>
           )}
         </div>
       )}
