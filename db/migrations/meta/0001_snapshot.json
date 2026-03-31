@@ -1,6 +1,6 @@
 {
-  "id": "20576827-8ce3-48e5-9032-d8cd8c3eeccf",
-  "prevId": "ddd61efd-e441-4101-b12c-63697d502055",
+  "id": "581028c9-200f-486e-90cd-bd673f818b9a",
+  "prevId": "20576827-8ce3-48e5-9032-d8cd8c3eeccf",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -133,10 +133,10 @@
       "uniqueConstraints": {
         "tenants_slug_unique": {
           "name": "tenants_slug_unique",
-          "nullsNotDistinct": false,
           "columns": [
             "slug"
-          ]
+          ],
+          "nullsNotDistinct": false
         }
       },
       "policies": {},
@@ -354,25 +354,25 @@
         "vehicles_tenant_id_tenants_id_fk": {
           "name": "vehicles_tenant_id_tenants_id_fk",
           "tableFrom": "vehicles",
-          "tableTo": "tenants",
           "columnsFrom": [
             "tenant_id"
           ],
+          "tableTo": "tenants",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "vehicles_short_code_unique": {
           "name": "vehicles_short_code_unique",
-          "nullsNotDistinct": false,
           "columns": [
             "short_code"
-          ]
+          ],
+          "nullsNotDistinct": false
         }
       },
       "policies": {},
@@ -448,15 +448,15 @@
         "vehicle_plate_queries_tenant_id_tenants_id_fk": {
           "name": "vehicle_plate_queries_tenant_id_tenants_id_fk",
           "tableFrom": "vehicle_plate_queries",
-          "tableTo": "tenants",
           "columnsFrom": [
             "tenant_id"
           ],
+          "tableTo": "tenants",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
@@ -520,15 +520,15 @@
         "credit_ledger_tenant_id_tenants_id_fk": {
           "name": "credit_ledger_tenant_id_tenants_id_fk",
           "tableFrom": "credit_ledger",
-          "tableTo": "tenants",
           "columnsFrom": [
             "tenant_id"
           ],
+          "tableTo": "tenants",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
@@ -678,10 +678,10 @@
     }
   },
   "schemas": {},
+  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
-  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

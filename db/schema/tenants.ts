@@ -16,7 +16,13 @@ export const tenants = pgTable('tenants', {
   documentCnpj: text('document_cnpj'),
   phoneWhatsapp: text('phone_whatsapp'),
   email: text('email'),
-  address: text('address'),
+  addressCep: text('address_cep'),
+  addressStreet: text('address_street'),
+  addressNumber: text('address_number'),
+  addressComplement: text('address_complement'),
+  addressNeighborhood: text('address_neighborhood'),
+  addressCity: text('address_city'),
+  addressState: text('address_state'), // UF (2 chars)
   logoUrl: text('logo_url'),
   primaryColor: text('primary_color'),
   config: jsonb('config').default({}), // lead_mode, post_template, etc.

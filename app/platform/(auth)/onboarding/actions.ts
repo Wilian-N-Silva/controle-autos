@@ -78,6 +78,21 @@ export async function createTenant(formData: FormData) {
   const primaryColor =
     (formData.get('primaryColor') as string)?.trim() || null
 
+  // Address fields (from ViaCEP)
+  const addressCep = (formData.get('addressCep') as string)?.trim() || null
+  const addressStreet =
+    (formData.get('addressStreet') as string)?.trim() || null
+  const addressNumber =
+    (formData.get('addressNumber') as string)?.trim() || null
+  const addressComplement =
+    (formData.get('addressComplement') as string)?.trim() || null
+  const addressNeighborhood =
+    (formData.get('addressNeighborhood') as string)?.trim() || null
+  const addressCity =
+    (formData.get('addressCity') as string)?.trim() || null
+  const addressState =
+    (formData.get('addressState') as string)?.trim() || null
+
   if (!businessName || !rawSlug || !phoneWhatsapp) {
     return { error: 'Preencha os campos obrigatorios' }
   }
@@ -110,6 +125,13 @@ export async function createTenant(formData: FormData) {
     email: email || user.email || null,
     logoUrl,
     primaryColor,
+    addressCep,
+    addressStreet,
+    addressNumber,
+    addressComplement,
+    addressNeighborhood,
+    addressCity,
+    addressState,
   })
 
   redirect('/vehicles')

@@ -3,6 +3,7 @@
 import { useState, useTransition, useCallback } from 'react'
 import { createTenant, checkSlug } from './actions'
 import Button from '@/app/components/button'
+import { fetchAddressByCep } from '@/lib/viacep'
 
 export default function OnboardingPage() {
   const [step, setStep] = useState(0)
@@ -17,6 +18,16 @@ export default function OnboardingPage() {
   >('idle')
   const [phoneWhatsapp, setPhoneWhatsapp] = useState('')
   const [email, setEmail] = useState('')
+
+  // Address fields
+  const [cep, setCep] = useState('')
+  const [cepLoading, setCepLoading] = useState(false)
+  const [addressStreet, setAddressStreet] = useState('')
+  const [addressNumber, setAddressNumber] = useState('')
+  const [addressComplement, setAddressComplement] = useState('')
+  const [addressNeighborhood, setAddressNeighborhood] = useState('')
+  const [addressCity, setAddressCity] = useState('')
+  const [addressState, setAddressState] = useState('')
 
   // Step 2 fields
   const [primaryColor, setPrimaryColor] = useState('#3b82f6')
@@ -41,6 +52,31 @@ export default function OnboardingPage() {
     },
     [],
   )
+
+  const handleCepChange = useCallback((value: string) => {
+    const digits = value.replace(/\D/g, '').slice(0, 8)
+    const formatted =
+      digits.length > 5
+        ? `${digits.slice(0, 5)}-${digits.slice(5)}`
+        : digits
+    setCep(formatted)
+  }, [])
+
+  const handleCepBlur = useCallback(async () => {
+    const digits = cep.replace(/\D/g, '')
+    if (digits.length !== 8) return
+
+    setCepLoading(true)
+    const data = await fetchAddressByCep(digits)
+    setCepLoading(false)
+
+    if (data) {
+      setAddressStreet(data.logradouro || '')
+      setAddressNeighborhood(data.bairro || '')
+      setAddressCity(data.localidade || '')
+      setAddressState(data.uf || '')
+    }
+  }, [cep])
 
   const handleSlugBlur = useCallback(() => {
     if (slug.length < 3) {
@@ -81,6 +117,13 @@ export default function OnboardingPage() {
     formData.set('slug', slug)
     formData.set('phoneWhatsapp', phoneWhatsapp)
     formData.set('email', email)
+    formData.set('addressCep', cep.replace(/\D/g, ''))
+    formData.set('addressStreet', addressStreet)
+    formData.set('addressNumber', addressNumber)
+    formData.set('addressComplement', addressComplement)
+    formData.set('addressNeighborhood', addressNeighborhood)
+    formData.set('addressCity', addressCity)
+    formData.set('addressState', addressState)
     formData.set('primaryColor', primaryColor)
 
     startTransition(async () => {
@@ -206,6 +249,106 @@ export default function OnboardingPage() {
                 onChange={(e) => setEmail(e.target.value)}
               />
             </label>
+
+            {/* Address via CEP */}
+            <div className="border-t border-white/10 pt-4 mt-1">
+              <p className="text-sm text-white/60 mb-3">
+                Endereco da loja{' '}
+                <span className="text-white/30">(usado no SEO e pagina publica)</span>
+              </p>
+
+              <div className="flex flex-col gap-3">
+                <label className="flex flex-col gap-1">
+                  <span className={labelClass}>CEP</span>
+                  <div className="flex items-center gap-2">
+                    <input
+                      className={`${inputClass} w-40`}
+                      type="text"
+                      inputMode="numeric"
+                      placeholder="01001-000"
+                      value={cep}
+                      onChange={(e) => handleCepChange(e.target.value)}
+                      onBlur={handleCepBlur}
+                    />
+                    {cepLoading && (
+                      <span className="text-xs text-white/40">Buscando...</span>
+                    )}
+                    {addressCity && !cepLoading && (
+                      <span className="text-xs text-emerald-400">
+                        {addressCity}/{addressState}
+                      </span>
+                    )}
+                  </div>
+                </label>
+
+                {addressCity && (
+                  <>
+                    <label className="flex flex-col gap-1">
+                      <span className={labelClass}>Rua</span>
+                      <input
+                        className={inputClass}
+                        type="text"
+                        value={addressStreet}
+                        onChange={(e) => setAddressStreet(e.target.value)}
+                      />
+                    </label>
+
+                    <div className="flex gap-3">
+                      <label className="flex flex-col gap-1 w-28">
+                        <span className={labelClass}>Numero</span>
+                        <input
+                          className={inputClass}
+                          type="text"
+                          placeholder="123"
+                          value={addressNumber}
+                          onChange={(e) => setAddressNumber(e.target.value)}
+                        />
+                      </label>
+                      <label className="flex flex-col gap-1 flex-1">
+                        <span className={labelClass}>Complemento</span>
+                        <input
+                          className={inputClass}
+                          type="text"
+                          placeholder="Sala 2, Loja B..."
+                          value={addressComplement}
+                          onChange={(e) => setAddressComplement(e.target.value)}
+                        />
+                      </label>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <label className="flex flex-col gap-1 flex-1">
+                        <span className={labelClass}>Bairro</span>
+                        <input
+                          className={inputClass}
+                          type="text"
+                          value={addressNeighborhood}
+                          onChange={(e) => setAddressNeighborhood(e.target.value)}
+                        />
+                      </label>
+                      <label className="flex flex-col gap-1 flex-1">
+                        <span className={labelClass}>Cidade</span>
+                        <input
+                          className={`${inputClass} bg-white/3`}
+                          type="text"
+                          value={addressCity}
+                          readOnly
+                        />
+                      </label>
+                      <label className="flex flex-col gap-1 w-20">
+                        <span className={labelClass}>UF</span>
+                        <input
+                          className={`${inputClass} bg-white/3`}
+                          type="text"
+                          value={addressState}
+                          readOnly
+                        />
+                      </label>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
 
             {error && (
               <p className="text-red-400 text-sm text-center">{error}</p>
