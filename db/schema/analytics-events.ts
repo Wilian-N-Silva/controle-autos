@@ -4,6 +4,7 @@ import {
   text,
   jsonb,
   timestamp,
+  index,
 } from 'drizzle-orm/pg-core'
 import { relations } from 'drizzle-orm'
 import { tenants } from './tenants'
@@ -32,7 +33,10 @@ export const analyticsEvents = pgTable('analytics_events', {
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),
-})
+}, (table) => [
+  index('idx_ae_tenant_created').on(table.tenantId, table.createdAt),
+  index('idx_ae_tenant_event_type').on(table.tenantId, table.eventType),
+])
 
 export const analyticsEventsRelations = relations(analyticsEvents, ({ one }) => ({
   tenant: one(tenants, {

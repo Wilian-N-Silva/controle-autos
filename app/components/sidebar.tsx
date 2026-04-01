@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Button from './button'
 import { signOut } from '../platform/(dashboard)/actions'
 import {
+  BarChart3Icon,
   CircleQuestionMarkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
@@ -13,11 +14,13 @@ import {
 } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import CreditBadge from './credit-badge'
+import LeadBadge from './lead-badge'
 
-const links = [
+const links: { href: string; label: string; icon: React.ReactNode; badge?: React.ReactNode }[] = [
   { href: '/', label: 'Dashboard', icon: <LayoutDashboardIcon /> },
+  { href: '/analytics', label: 'Relatório', icon: <BarChart3Icon /> },
   { href: '/vehicles', label: 'Pátio', icon: <WarehouseIcon /> },
-  { href: '/leads', label: 'Leads', icon: <UsersIcon /> },
+  { href: '/leads', label: 'Leads', icon: <UsersIcon />, badge: <LeadBadge /> },
   { href: '/credits', label: 'Créditos IA', icon: <SparklesIcon /> },
 ]
 
@@ -37,16 +40,19 @@ export default function Sidebar() {
 
       <div className="flex flex-col h-full justify-between divide-y divide-white/5">
         <div className="flex flex-col justify-start gap-2 h-full">
-          {links.map(({ href, label, icon }) => (
-            <Button
-              key={href}
-              href={href}
-              icon={icon}
-              align="left"
-              variant="ghost"
-            >
-              {label}
-            </Button>
+          {links.map(({ href, label, icon, badge }) => (
+            <div key={href} className="flex items-center">
+              <Button
+                href={href}
+                icon={icon}
+                align="left"
+                variant="ghost"
+                className="flex-1"
+              >
+                {label}
+              </Button>
+              {badge}
+            </div>
           ))}
         </div>
         <div className="flex flex-col gap-2 justify-end pt-2">

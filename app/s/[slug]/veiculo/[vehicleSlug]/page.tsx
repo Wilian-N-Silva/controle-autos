@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getTenantBySlug, getPublicVehicleBySlug } from '../../actions'
 import WhatsAppCta from '../../whatsapp-cta'
+import PhoneCta from '../../phone-cta'
 import LeadForm from '../../lead-form'
 import PhotoGallery from './photo-gallery'
 import { track } from '@/lib/analytics/track'
@@ -209,6 +210,13 @@ export default async function VehicleDetailPage({ params }: Props) {
               <WhatsAppCta
                 phone={tenant.phoneWhatsapp}
                 vehicleTitle={vehicle.title}
+                tenantId={tenant.id}
+                vehicleId={vehicle.id}
+              />
+            )}
+            {tenant.phoneWhatsapp && (
+              <PhoneCta
+                phone={tenant.phoneWhatsapp}
                 tenantId={tenant.id}
                 vehicleId={vehicle.id}
               />

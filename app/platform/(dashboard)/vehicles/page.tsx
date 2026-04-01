@@ -1,6 +1,6 @@
 import { PlusIcon } from 'lucide-react'
 import { getVehicles } from './actions'
-import VehicleCard from './vehicle-card'
+import VehicleListClient from './vehicle-list-client'
 import Button from '@/app/components/button'
 
 export default async function VehiclesPage() {
@@ -14,21 +14,7 @@ export default async function VehiclesPage() {
           Novo veículo
         </Button>
       </div>
-
-      {vehicles.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-          <p className="text-white/40">Nenhum veículo cadastrado</p>
-          <Button href="/vehicles/new" icon={<PlusIcon className="w-4 h-4" />}>
-            Cadastrar primeiro veículo
-          </Button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {vehicles.map((vehicle) => (
-            <VehicleCard key={vehicle.id} vehicle={vehicle} />
-          ))}
-        </div>
-      )}
+      <VehicleListClient vehicles={vehicles} />
     </div>
   )
 }

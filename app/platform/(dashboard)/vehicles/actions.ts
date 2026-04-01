@@ -121,3 +121,12 @@ export async function getVehicle(id: string) {
     where: and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)),
   })
 }
+
+export async function getVehicleWithTenant(id: string) {
+  const { tenant } = await getTenant()
+
+  return db.query.vehicles.findFirst({
+    where: and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)),
+    with: { tenant: true },
+  })
+}

@@ -9,7 +9,17 @@ export type {
   UsageUnitType,
 } from './vehicles'
 export type { PlateApiResponse } from './plate-api'
-export type { AnalyticsEvent, AnalyticsEventType } from './analytics'
+export type {
+  AnalyticsEvent,
+  AnalyticsEventType,
+  AnalyticsPeriod,
+  AnalyticsSummary,
+  AnalyticsData,
+  TopVehicle,
+  TopReferrer,
+  UtmEntry,
+  DeviceEntry,
+} from './analytics'
 export type { Lead, LeadInsert, LeadStatus } from './leads'
 export type { TenantConfig } from './tenant-config'
 export type { Tenant, PlanTier } from './tenants'

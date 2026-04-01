@@ -3,7 +3,7 @@
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
-import { eq, and, desc } from 'drizzle-orm'
+import { eq, and, desc, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import type { LeadStatus } from '@/types'
 
@@ -14,6 +14,15 @@ export async function getLeads() {
     orderBy: [desc(leads.createdAt)],
     with: { vehicle: { columns: { id: true, title: true } } },
   })
+}
+
+export async function getNewLeadCount(): Promise<number> {
+  const { tenant } = await getTenant()
+  const result = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(leads)
+    .where(and(eq(leads.tenantId, tenant.id), eq(leads.status, 'new')))
+  return result[0]?.count ?? 0
 }
 
 export async function updateLeadStatus(leadId: string, status: LeadStatus) {

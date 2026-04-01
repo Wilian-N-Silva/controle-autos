@@ -7,8 +7,11 @@ import { usePathname } from 'next/navigation'
 
 export const routeTitles: Record<string, string> = {
   '/': 'Início',
+  '/analytics': 'Relatório',
   '/vehicles': 'Pátio',
   '/vehicles/new': 'Novo veículo',
+  '/leads': 'Leads',
+  '/credits': 'Créditos IA',
 }
 
 export default function DashBoardHeader() {

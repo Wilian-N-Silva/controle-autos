@@ -68,6 +68,9 @@ export default async function VehicleDetailPage({ params }: Props) {
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <Button href={`/vehicles/${id}/qr`} variant="outline" size="sm">
+            QR Code
+          </Button>
           <Button href={`/vehicles/${id}/edit`} variant="outline" size="sm">
             Editar
           </Button>
