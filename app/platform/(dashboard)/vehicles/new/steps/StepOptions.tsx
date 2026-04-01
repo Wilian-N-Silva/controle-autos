@@ -1,13 +1,16 @@
 import Button from '@/app/components/button'
 import { ToggleButton } from '@/app/components/Toggle'
 import type { VehicleInsert } from '@/types'
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
+import { generateDescriptionFromDraft, getCreditBalance } from '../../actions-ai'
+import { Sparkles, Loader2 } from 'lucide-react'
 
 type StepOptionsProps = {
   onUpdate: (fields: Partial<VehicleInsert>) => void
   onNext: () => void
   onBack: () => void
   initialData?: Partial<VehicleInsert> | null
+  allData?: Partial<VehicleInsert> | null
 }
 
 const OPTIONS_LIST = [
@@ -33,6 +36,7 @@ export default function StepOptions({
   onNext,
   onBack,
   initialData,
+  allData,
 }: StepOptionsProps) {
   const [options, setOptions] = useState<string[]>(
     (initialData?.options as string[]) ?? [],
@@ -40,6 +44,8 @@ export default function StepOptions({
   const [description, setDescription] = useState(
     initialData?.aiDescription || '',
   )
+  const [isPending, startTransition] = useTransition()
+  const [aiError, setAiError] = useState<string | null>(null)
 
   function toggleOption(option: string) {
     setOptions((prev) =>
@@ -47,6 +53,30 @@ export default function StepOptions({
         ? prev.filter((o) => o !== option)
         : [...prev, option],
     )
+  }
+
+  function handleGenerateAi() {
+    setAiError(null)
+    startTransition(async () => {
+      const balance = await getCreditBalance()
+      if (balance.total < 1) {
+        setAiError('Sem créditos disponíveis')
+        return
+      }
+
+      const merged = {
+        ...allData,
+        ...initialData,
+        options: options as unknown as VehicleInsert['options'],
+      }
+
+      const result = await generateDescriptionFromDraft(merged)
+      if (result.success) {
+        setDescription(result.description)
+      } else {
+        setAiError(result.error)
+      }
+    })
   }
 
   function handleContinue() {
@@ -83,14 +113,26 @@ export default function StepOptions({
           placeholder="Descreva o veículo para seus clientes..."
           rows={5}
         />
-        <Button
-          variant="outline"
-          size="sm"
-          disabled
-          className="self-start opacity-50"
-        >
-          Gerar descrição com IA (em breve)
-        </Button>
+        <div className="flex items-center gap-3">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleGenerateAi}
+            disabled={isPending}
+            className="self-start"
+          >
+            {isPending ? (
+              <Loader2 className="w-4 h-4 animate-spin mr-2" />
+            ) : (
+              <Sparkles className="w-4 h-4 mr-2" />
+            )}
+            {isPending ? 'Gerando...' : 'Gerar descrição com IA'}
+          </Button>
+          <span className="text-xs text-white/40">Consome 1 crédito</span>
+        </div>
+        {aiError && (
+          <p className="text-sm text-red-400">{aiError}</p>
+        )}
       </div>
 
       <div className="flex flex-row gap-4 justify-center">

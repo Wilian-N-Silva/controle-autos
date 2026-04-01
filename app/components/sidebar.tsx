@@ -7,15 +7,18 @@ import {
   CircleQuestionMarkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  SparklesIcon,
   UsersIcon,
   WarehouseIcon,
 } from 'lucide-react'
 import { usePathname } from 'next/navigation'
+import CreditBadge from './credit-badge'
 
 const links = [
   { href: '/', label: 'Dashboard', icon: <LayoutDashboardIcon /> },
   { href: '/vehicles', label: 'Pátio', icon: <WarehouseIcon /> },
   { href: '/leads', label: 'Leads', icon: <UsersIcon /> },
+  { href: '/credits', label: 'Créditos IA', icon: <SparklesIcon /> },
 ]
 
 export default function Sidebar() {
@@ -67,6 +70,7 @@ export default function Sidebar() {
       </div>
 
       <div className="flex flex-col gap-2">
+        <CreditBadge />
         <div className="flex flex-col gap-6 rounded-3xl p-6 bg-nocturne-800">
           <div className="flex flex-col gap-2">
             <h3 className="font-bold text-xl">Seja Pro</h3>

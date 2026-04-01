@@ -8,6 +8,13 @@
       "when": 1774984214574,
       "tag": "0000_shocking_lilandra",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1775004870359,
+      "tag": "0001_ancient_justin_hammer",
+      "breakpoints": true
     }
   ]
 }

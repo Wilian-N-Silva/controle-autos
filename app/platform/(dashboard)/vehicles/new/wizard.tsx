@@ -100,6 +100,7 @@ export default function VehicleWizard({
             onBack={back}
             onUpdate={updateVehicle}
             initialData={vehicleData}
+            allData={vehicleData}
           />
         )}
         {step === 3 && (

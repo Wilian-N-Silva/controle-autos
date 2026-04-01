@@ -66,7 +66,7 @@ Multi-step form at `/vehicles/new` with steps in `steps/` (StepPlate → StepPri
 - Supabase env vars (URL, anon key) required for auth
 - `API_PLACAS_ENDPOINT`, `API_PLACAS_KEY` — plate lookup API credentials
 
-## Product context (from docs/prd.md)
+## Product context (from prd.md — stored in Obsidian vault, not in repo)
 
 **Controle.autos** — SaaS B2B for Brazilian vehicle dealerships (revendas). Focus is front-office: digital presence, inventory, lead capture, AI content, commercial agility. Not back-office (finance, contracts, fiscal).
 
@@ -82,7 +82,7 @@ Multi-step form at `/vehicles/new` with steps in `steps/` (StepPlate → StepPri
 
 `app`, `www`, `api`, `admin`, `mail`, `blog`, `docs`, `help` — cannot be used as tenant slugs.
 
-### Implementation phases (see docs/roadmap.md for details)
+### Implementation phases (see roadmap.md in Obsidian vault)
 
 0. Drizzle setup & consolidation (done)
 1. Vehicles core — complete wizard, CRUD, listing, photo upload

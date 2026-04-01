@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { getVehicle } from '../actions'
 import Button from '@/app/components/button'
 import VehicleDetailClient from './detail-client'
+import AiActionsClient from './ai-actions-client'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -164,15 +165,11 @@ export default async function VehicleDetailPage({ params }: Props) {
         </div>
       )}
 
-      {/* Description */}
-      {vehicle.aiDescription && (
-        <div>
-          <h3 className="text-sm text-white/40 mb-2">Descrição</h3>
-          <p className="text-sm text-white/70 whitespace-pre-wrap">
-            {vehicle.aiDescription}
-          </p>
-        </div>
-      )}
+      {/* AI Description + Post Template */}
+      <AiActionsClient
+        vehicleId={id}
+        currentDescription={vehicle.aiDescription}
+      />
     </div>
   )
 }
