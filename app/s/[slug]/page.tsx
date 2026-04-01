@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getTenantBySlug, getPublicVehicles } from './actions'
+import { track } from '@/lib/analytics/track'
 
 function formatBrl(value: string): string {
   const num = parseFloat(value)
@@ -18,6 +19,8 @@ export default async function StorePage({ params }: Props) {
   if (!tenant) notFound()
 
   const vehicles = await getPublicVehicles(tenant.id)
+
+  track({ tenantId: tenant.id, eventType: 'store_view', path: `/${slug}` })
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">

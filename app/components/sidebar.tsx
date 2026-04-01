@@ -7,6 +7,7 @@ import {
   CircleQuestionMarkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  UsersIcon,
   WarehouseIcon,
 } from 'lucide-react'
 import { usePathname } from 'next/navigation'
@@ -14,6 +15,7 @@ import { usePathname } from 'next/navigation'
 const links = [
   { href: '/', label: 'Dashboard', icon: <LayoutDashboardIcon /> },
   { href: '/vehicles', label: 'Pátio', icon: <WarehouseIcon /> },
+  { href: '/leads', label: 'Leads', icon: <UsersIcon /> },
 ]
 
 export default function Sidebar() {

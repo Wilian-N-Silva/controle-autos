@@ -1,0 +1,26 @@
+'use server'
+
+import { db } from '@/db'
+import { leads } from '@/db/schema'
+import { getTenant } from '@/lib/auth/get-tenant'
+import { eq, and, desc } from 'drizzle-orm'
+import { revalidatePath } from 'next/cache'
+import type { LeadStatus } from '@/types'
+
+export async function getLeads() {
+  const { tenant } = await getTenant()
+  return db.query.leads.findMany({
+    where: eq(leads.tenantId, tenant.id),
+    orderBy: [desc(leads.createdAt)],
+    with: { vehicle: { columns: { id: true, title: true } } },
+  })
+}
+
+export async function updateLeadStatus(leadId: string, status: LeadStatus) {
+  const { tenant } = await getTenant()
+  await db
+    .update(leads)
+    .set({ status, updatedAt: new Date() })
+    .where(and(eq(leads.id, leadId), eq(leads.tenantId, tenant.id)))
+  revalidatePath('/leads')
+}

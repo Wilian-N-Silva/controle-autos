@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation'
 import { Inter } from 'next/font/google'
 import { getTenantBySlug } from './actions'
+import TrackingScripts from './tracking-scripts'
+import type { TenantConfig } from '@/types/tenant-config'
 import type { Metadata } from 'next'
 import '../../globals.css'
 
@@ -46,10 +48,25 @@ export default async function TenantLayout({ children, params }: LayoutProps) {
   if (!tenant) notFound()
 
   const primaryColor = tenant.primaryColor || '#2563eb'
+  const config = (tenant.config as TenantConfig) ?? {}
 
   return (
     <html lang="pt-BR">
+      <head>
+        <TrackingScripts config={config} />
+      </head>
       <body className={`${inter.className} min-h-screen bg-white text-gray-900`} style={{ '--tenant-primary': primaryColor } as React.CSSProperties}>
+      {/* GTM noscript fallback */}
+      {config.gtmId && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${config.gtmId}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+      )}
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">

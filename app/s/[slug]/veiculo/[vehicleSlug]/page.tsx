@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getTenantBySlug, getPublicVehicleBySlug } from '../../actions'
 import WhatsAppCta from '../../whatsapp-cta'
+import LeadForm from '../../lead-form'
 import PhotoGallery from './photo-gallery'
+import { track } from '@/lib/analytics/track'
 
 const FUEL_LABELS: Record<string, string> = {
   gasoline: 'Gasolina',
@@ -68,6 +70,13 @@ export default async function VehicleDetailPage({ params }: Props) {
   const options = (vehicle.options as string[]) ?? []
   const isReserved = vehicle.status === 'reserved'
   const primaryColor = tenant.primaryColor || '#2563eb'
+  track({
+    tenantId: tenant.id,
+    eventType: 'vehicle_view',
+    vehicleId: vehicle.id,
+    path: `/${slug}/veiculo/${vehicleSlug}`,
+  })
+
   const hasPromo =
     vehicle.promotionalPrice &&
     parseFloat(vehicle.promotionalPrice) < parseFloat(vehicle.price)
@@ -200,8 +209,11 @@ export default async function VehicleDetailPage({ params }: Props) {
               <WhatsAppCta
                 phone={tenant.phoneWhatsapp}
                 vehicleTitle={vehicle.title}
+                tenantId={tenant.id}
+                vehicleId={vehicle.id}
               />
             )}
+            <LeadForm tenantId={tenant.id} vehicleId={vehicle.id} />
           </div>
         </div>
       </div>

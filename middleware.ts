@@ -1,5 +1,53 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { updateSession } from './lib/supabase/proxy'
+import { nanoid } from 'nanoid'
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
+const COOKIE_MAX_AGE = 30 * 24 * 60 * 60 // 30 days
+
+function detectDeviceType(ua: string): 'mobile' | 'tablet' | 'desktop' {
+  if (/Mobile|Android.*Mobile|iPhone|iPod/.test(ua)) return 'mobile'
+  if (/iPad|Android(?!.*Mobile)|Tablet/.test(ua)) return 'tablet'
+  return 'desktop'
+}
+
+function attachStorefrontCookies(request: NextRequest, response: NextResponse) {
+  const cookieOpts = { httpOnly: true, sameSite: 'lax' as const, maxAge: COOKIE_MAX_AGE, path: '/' }
+
+  // Session ID
+  const existingSession = request.cookies.get('_ca_sid')?.value
+  if (!existingSession) {
+    const sessionId = nanoid(21)
+    response.cookies.set('_ca_sid', sessionId, cookieOpts)
+
+    // Referrer — only capture on first visit (new session)
+    const referrer = request.headers.get('referer')
+    if (referrer) {
+      response.cookies.set('_ca_ref', referrer, cookieOpts)
+    }
+  }
+
+  // UTM parameters — capture on first visit with UTMs, don't overwrite
+  if (!request.cookies.get('_ca_utm')?.value) {
+    const url = new URL(request.url)
+    const utm: Record<string, string> = {}
+    for (const key of UTM_KEYS) {
+      const val = url.searchParams.get(key)
+      if (val) utm[key] = val
+    }
+    if (Object.keys(utm).length > 0) {
+      response.cookies.set('_ca_utm', JSON.stringify(utm), cookieOpts)
+    }
+  }
+
+  // Device type
+  if (!request.cookies.get('_ca_dev')?.value) {
+    const ua = request.headers.get('user-agent') || ''
+    response.cookies.set('_ca_dev', detectDeviceType(ua), cookieOpts)
+  }
+
+  return response
+}
 
 function extractSubdomain(request: NextRequest): string | null {
   const url = request.url
@@ -168,14 +216,16 @@ export async function middleware(request: NextRequest) {
 
     // If root tenant domain, send to tenant page
     if (pathname === '/') {
-      return NextResponse.rewrite(new URL(`/s/${subdomain}`, request.url))
+      const res = NextResponse.rewrite(new URL(`/s/${subdomain}`, request.url))
+      return attachStorefrontCookies(request, res)
     }
 
     // For other tenant paths, you can rewrite to /s/{tenant}{path} so tenant app reads original path
     // Example: lojadojoao.localhost:3000/products -> /s/lojadojoao/products
-    return NextResponse.rewrite(
+    const res = NextResponse.rewrite(
       new URL(`/s/${subdomain}${pathname}`, request.url),
     )
+    return attachStorefrontCookies(request, res)
   }
 
   // Default (no subdomain):
