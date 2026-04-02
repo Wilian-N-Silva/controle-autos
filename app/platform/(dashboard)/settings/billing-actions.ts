@@ -1,0 +1,357 @@
+'use server'
+
+import { db } from '@/db'
+import { tenants } from '@/db/schema'
+import { getTenant } from '@/lib/auth/get-tenant'
+import {
+  createCustomer,
+  createSubscription,
+  getSubscription,
+  updateSubscription,
+  cancelSubscription,
+  createPayment,
+  getSubscriptionPayments,
+} from '@/lib/asaas'
+import { PLAN_PRICES_BRL, PLAN_LABELS } from '@/lib/plans'
+import { eq, sql } from 'drizzle-orm'
+import { revalidatePath } from 'next/cache'
+
+export async function activateSubscription(data: {
+  billingType: 'BOLETO' | 'CREDIT_CARD' | 'PIX'
+  planTier: 'lite' | 'elite' | 'pro'
+}): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { tenant } = await getTenant()
+
+    // CNPJ is required by Asaas
+    if (!tenant.documentCnpj) {
+      return {
+        success: false,
+        error:
+          'CNPJ é obrigatório para ativar a assinatura. Atualize seus dados cadastrais.',
+      }
+    }
+
+    let asaasCustomerId = tenant.asaasCustomerId
+
+    // Create Asaas customer if needed
+    if (!asaasCustomerId) {
+      const customer = await createCustomer({
+        name: tenant.businessName,
+        cpfCnpj: tenant.documentCnpj,
+        email: tenant.email ?? undefined,
+        phone: tenant.phoneWhatsapp ?? undefined,
+        externalReference: tenant.id,
+      })
+      asaasCustomerId = customer.id
+
+      await db
+        .update(tenants)
+        .set({ asaasCustomerId, updatedAt: sql`now()` })
+        .where(eq(tenants.id, tenant.id))
+    }
+
+    // Update plan tier if changed
+    const planTier = data.planTier
+    if (planTier !== tenant.planTier) {
+      await db
+        .update(tenants)
+        .set({ planTier, updatedAt: sql`now()` })
+        .where(eq(tenants.id, tenant.id))
+    }
+
+    // Create subscription
+    const value = PLAN_PRICES_BRL[planTier]
+    const label = PLAN_LABELS[planTier]
+
+    // Next due date: today + 1 day (gives time for payment)
+    const nextDue = new Date()
+    nextDue.setDate(nextDue.getDate() + 1)
+    const nextDueDate = nextDue.toISOString().split('T')[0]
+
+    const subscription = await createSubscription({
+      customer: asaasCustomerId,
+      billingType: data.billingType,
+      value,
+      cycle: 'MONTHLY',
+      description: `Controle.autos — Plano ${label}`,
+      externalReference: `tenant:${tenant.id}|type:subscription|plan:${planTier}`,
+      nextDueDate,
+    })
+
+    await db
+      .update(tenants)
+      .set({
+        asaasSubscriptionId: subscription.id,
+        subscriptionStatus: 'pending',
+        billingType: data.billingType,
+        subscriptionNextDueDate: new Date(subscription.nextDueDate),
+        updatedAt: sql`now()`,
+      })
+      .where(eq(tenants.id, tenant.id))
+
+    revalidatePath('/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('[billing] activateSubscription error:', error)
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : 'Erro ao ativar assinatura',
+    }
+  }
+}
+
+export async function cancelSubscriptionAction(): Promise<{
+  success: boolean
+  error?: string
+}> {
+  try {
+    const { tenant } = await getTenant()
+
+    if (!tenant.asaasSubscriptionId) {
+      return { success: false, error: 'Nenhuma assinatura encontrada' }
+    }
+
+    // Cancel on Asaas (stops future charges)
+    await cancelSubscription(tenant.asaasSubscriptionId)
+
+    // Keep plan active until end of current billing period
+    const cancelsAt = tenant.subscriptionNextDueDate ?? new Date()
+
+    await db
+      .update(tenants)
+      .set({
+        asaasSubscriptionId: null,
+        cancelsAt,
+        updatedAt: sql`now()`,
+      })
+      .where(eq(tenants.id, tenant.id))
+
+    revalidatePath('/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('[billing] cancelSubscription error:', error)
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : 'Erro ao cancelar assinatura',
+    }
+  }
+}
+
+export async function reactivateSubscription(data: {
+  billingType: 'BOLETO' | 'CREDIT_CARD' | 'PIX'
+  planTier: 'lite' | 'elite' | 'pro'
+}): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { tenant } = await getTenant()
+
+    if (!tenant.asaasCustomerId) {
+      return { success: false, error: 'Cliente Asaas não encontrado' }
+    }
+
+    const planTier = data.planTier
+    const value = PLAN_PRICES_BRL[planTier]
+    const label = PLAN_LABELS[planTier]
+
+    // Use the current period end as next due date (or tomorrow if already passed)
+    const now = new Date()
+    let nextDue = tenant.cancelsAt ?? tenant.subscriptionNextDueDate
+    if (!nextDue || nextDue <= now) {
+      nextDue = new Date()
+      nextDue.setDate(nextDue.getDate() + 1)
+    }
+    const nextDueDate = nextDue.toISOString().split('T')[0]
+
+    const subscription = await createSubscription({
+      customer: tenant.asaasCustomerId,
+      billingType: data.billingType,
+      value,
+      cycle: 'MONTHLY',
+      description: `Controle.autos — Plano ${label}`,
+      externalReference: `tenant:${tenant.id}|type:subscription|plan:${planTier}`,
+      nextDueDate,
+    })
+
+    await db
+      .update(tenants)
+      .set({
+        asaasSubscriptionId: subscription.id,
+        planTier,
+        billingType: data.billingType,
+        cancelsAt: null,
+        subscriptionNextDueDate: new Date(subscription.nextDueDate),
+        updatedAt: sql`now()`,
+      })
+      .where(eq(tenants.id, tenant.id))
+
+    revalidatePath('/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('[billing] reactivateSubscription error:', error)
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : 'Erro ao reativar assinatura',
+    }
+  }
+}
+
+function calculateProration(
+  currentPrice: number,
+  newPrice: number,
+  nextDueDate: Date,
+): number {
+  const now = new Date()
+  const msPerDay = 1000 * 60 * 60 * 24
+  const daysRemaining = Math.max(
+    0,
+    Math.ceil((nextDueDate.getTime() - now.getTime()) / msPerDay),
+  )
+  // Use 30-day month for simplicity
+  const dailyDifference = (newPrice - currentPrice) / 30
+  const prorated = Math.round(dailyDifference * daysRemaining * 100) / 100
+
+  console.log('[billing] Proration:', {
+    currentPrice,
+    newPrice,
+    nextDueDate: nextDueDate.toISOString(),
+    daysRemaining,
+    dailyDifference: dailyDifference.toFixed(2),
+    prorated,
+  })
+
+  return Math.max(0, prorated)
+}
+
+export async function changePlanAction(data: {
+  planTier: 'lite' | 'elite' | 'pro'
+}): Promise<{ success: boolean; error?: string; scheduled?: boolean; proratedValue?: number; proratedInvoiceUrl?: string | null }> {
+  try {
+    const { tenant } = await getTenant()
+
+    if (!tenant.asaasSubscriptionId || tenant.subscriptionStatus !== 'active') {
+      return { success: false, error: 'Assinatura ativa não encontrada' }
+    }
+
+    if (data.planTier === tenant.planTier) {
+      return { success: false, error: 'Você já está neste plano' }
+    }
+
+    if (!tenant.asaasCustomerId) {
+      return { success: false, error: 'Cliente Asaas não encontrado' }
+    }
+
+    const currentPrice = PLAN_PRICES_BRL[tenant.planTier]
+    const newPrice = PLAN_PRICES_BRL[data.planTier]
+    const isUpgrade = newPrice > currentPrice
+
+    if (isUpgrade) {
+      // Upgrade: apply immediately + prorated charge + update subscription
+      const nextDue = tenant.subscriptionNextDueDate ?? new Date()
+      const proratedValue = calculateProration(currentPrice, newPrice, nextDue)
+
+      // Create prorated one-time charge
+      let proratedInvoiceUrl: string | null = null
+      if (proratedValue >= 5) {
+        // Asaas minimum charge is R$ 5
+        const today = new Date().toISOString().split('T')[0]
+        const payment = await createPayment({
+          customer: tenant.asaasCustomerId,
+          billingType: tenant.billingType ?? 'PIX',
+          value: proratedValue,
+          dueDate: today,
+          description: `Upgrade proporcional: ${PLAN_LABELS[tenant.planTier]} → ${PLAN_LABELS[data.planTier]}`,
+          externalReference: `tenant:${tenant.id}|type:proration|from:${tenant.planTier}|to:${data.planTier}`,
+        })
+        proratedInvoiceUrl = payment.invoiceUrl
+      }
+
+      // Update subscription value for future billing
+      await updateSubscription(tenant.asaasSubscriptionId, {
+        value: newPrice,
+      })
+
+      await db
+        .update(tenants)
+        .set({
+          planTier: data.planTier,
+          pendingPlanTier: null,
+          updatedAt: sql`now()`,
+        })
+        .where(eq(tenants.id, tenant.id))
+
+      revalidatePath('/settings')
+      return { success: true, proratedValue, proratedInvoiceUrl }
+    } else {
+      // Downgrade: schedule for next billing cycle
+      // Update subscription value for next billing (lower price)
+      await updateSubscription(tenant.asaasSubscriptionId, {
+        value: newPrice,
+      })
+
+      await db
+        .update(tenants)
+        .set({
+          pendingPlanTier: data.planTier,
+          updatedAt: sql`now()`,
+        })
+        .where(eq(tenants.id, tenant.id))
+
+      revalidatePath('/settings')
+      return { success: true, scheduled: true }
+    }
+  } catch (error) {
+    console.error('[billing] changePlan error:', error)
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : 'Erro ao alterar plano',
+    }
+  }
+}
+
+export async function getSubscriptionInfo() {
+  const { tenant } = await getTenant()
+
+  if (!tenant.asaasSubscriptionId) return null
+
+  try {
+    const sub = await getSubscription(tenant.asaasSubscriptionId)
+    return {
+      id: sub.id,
+      status: sub.status,
+      value: sub.value,
+      cycle: sub.cycle,
+      billingType: sub.billingType,
+      nextDueDate: sub.nextDueDate,
+    }
+  } catch {
+    return null
+  }
+}
+
+export async function getSubscriptionStatus(): Promise<string> {
+  const { tenant } = await getTenant()
+  return tenant.subscriptionStatus
+}
+
+export async function getPaymentLink(): Promise<string | null> {
+  const { tenant } = await getTenant()
+
+  if (!tenant.asaasSubscriptionId) return null
+
+  try {
+    const { data: payments } = await getSubscriptionPayments(
+      tenant.asaasSubscriptionId,
+    )
+    // Find the most recent pending payment
+    const pending = payments.find((p) => p.status === 'PENDING')
+    return pending?.invoiceUrl ?? payments[0]?.invoiceUrl ?? null
+  } catch {
+    return null
+  }
+}

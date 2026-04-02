@@ -8,6 +8,7 @@ import {
   CircleQuestionMarkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  SettingsIcon,
   SparklesIcon,
   UsersIcon,
   WarehouseIcon,
@@ -57,6 +58,14 @@ export default function Sidebar() {
         </div>
         <div className="flex flex-col gap-2 justify-end pt-2">
           <Button
+            href="/settings"
+            icon={<SettingsIcon />}
+            variant="ghost"
+            align="left"
+          >
+            Configurações
+          </Button>
+          <Button
             onClick={signOut}
             icon={<CircleQuestionMarkIcon />}
             variant="ghost"
@@ -84,7 +93,7 @@ export default function Sidebar() {
               Contrate o plano Pro agora e tenha mais benefícios
             </p>
           </div>
-          <Button className="w-full" variant="secondary">
+          <Button className="w-full" variant="secondary" href="/settings">
             Saiba mais
           </Button>
         </div>

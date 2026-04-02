@@ -9,6 +9,7 @@ import {
   generateSlug,
   generateTitle,
 } from '@/lib/utils/vehicle'
+import { assertCanAddVehicle } from '@/lib/plans'
 import { eq, and, desc } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -16,6 +17,8 @@ import type { VehicleInsert, VehicleStatus } from '@/types'
 
 export async function createVehicle(data: Partial<VehicleInsert>) {
   const { tenant } = await getTenant()
+
+  await assertCanAddVehicle(tenant.id, tenant.planTier)
 
   const parsed = vehicleInsertSchema.parse(data)
 
@@ -84,6 +87,21 @@ export async function updateVehicle(
 
 export async function updateVehicleStatus(id: string, status: VehicleStatus) {
   const { tenant } = await getTenant()
+
+  const existing = await db.query.vehicles.findFirst({
+    where: and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)),
+    columns: { status: true },
+  })
+
+  if (!existing) throw new Error('Veículo não encontrado')
+
+  // Check plan limits when reactivating a sold/hidden vehicle
+  const reactivating =
+    ['available', 'reserved'].includes(status) &&
+    ['sold', 'hidden'].includes(existing.status)
+  if (reactivating) {
+    await assertCanAddVehicle(tenant.id, tenant.planTier)
+  }
 
   await db
     .update(vehicles)

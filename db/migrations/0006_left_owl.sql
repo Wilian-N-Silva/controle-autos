@@ -1,0 +1,1 @@
+ALTER TABLE "tenants" ADD COLUMN "cancels_at" timestamp with time zone;

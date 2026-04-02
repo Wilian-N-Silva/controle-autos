@@ -24,3 +24,11 @@ export type { Lead, LeadInsert, LeadStatus } from './leads'
 export type { TenantConfig } from './tenant-config'
 export type { Tenant, PlanTier } from './tenants'
 export type { CreditLedgerEntry, CreditOperationType, CreditBalance } from './credits'
+export type { TenantDomain, DomainStatus } from './tenant-domains'
+export type {
+  BillingEvent,
+  AsaasCustomer,
+  AsaasSubscription,
+  AsaasPayment,
+  AsaasWebhookPayload,
+} from './billing'

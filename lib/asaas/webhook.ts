@@ -1,0 +1,206 @@
+import { db } from '@/db'
+import { billingEvents, tenants, creditLedger } from '@/db/schema'
+import { renewMonthlyCredits } from '@/lib/credits/renewal'
+import { eq, sql } from 'drizzle-orm'
+import type { AsaasWebhookPayload } from '@/types'
+
+export function verifyWebhookToken(token: string | null): boolean {
+  const expected = process.env.ASAAS_WEBHOOK_TOKEN
+  if (!expected || !token) return false
+  return token === expected
+}
+
+export async function isEventProcessed(eventId: string): Promise<boolean> {
+  const existing = await db.query.billingEvents.findFirst({
+    where: eq(billingEvents.eventId, eventId),
+    columns: { processedAt: true },
+  })
+  return existing?.processedAt != null
+}
+
+export async function persistEvent(
+  payload: AsaasWebhookPayload,
+  tenantId: string | null,
+) {
+  const [event] = await db
+    .insert(billingEvents)
+    .values({
+      tenantId,
+      eventId: payload.id,
+      eventType: payload.event,
+      asaasPaymentId: payload.payment?.id,
+      asaasSubscriptionId: payload.payment?.subscription,
+      payload,
+    })
+    .onConflictDoNothing({ target: billingEvents.eventId })
+    .returning({ id: billingEvents.id })
+
+  return event
+}
+
+export async function markEventProcessed(eventId: string) {
+  await db
+    .update(billingEvents)
+    .set({ processedAt: sql`now()` })
+    .where(eq(billingEvents.eventId, eventId))
+}
+
+function parseExternalReference(ref: string | null | undefined) {
+  if (!ref) return {}
+  const parts = ref.split('|')
+  const parsed: Record<string, string> = {}
+  for (const part of parts) {
+    const [key, value] = part.split(':')
+    if (key && value) parsed[key] = value
+  }
+  return parsed
+}
+
+async function findTenantByPayment(payment: {
+  customer: string
+  externalReference: string | null
+}) {
+  // Try by Asaas customer ID first
+  const byCustomer = await db.query.tenants.findFirst({
+    where: eq(tenants.asaasCustomerId, payment.customer),
+  })
+  if (byCustomer) return byCustomer
+
+  // Fallback: extract tenant ID from externalReference
+  const ref = parseExternalReference(payment.externalReference)
+  if (ref.tenant) {
+    return db.query.tenants.findFirst({
+      where: eq(tenants.id, ref.tenant),
+    })
+  }
+
+  return null
+}
+
+export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
+  const payment = payload.payment
+  if (!payment) return
+
+  const tenant = await findTenantByPayment(payment)
+  if (!tenant) {
+    console.error(
+      `[webhook] Tenant not found for Asaas customer ${payment.customer}`,
+    )
+    return
+  }
+
+  const ref = parseExternalReference(payment.externalReference)
+  const statusBefore = tenant.subscriptionStatus
+
+  if (ref.type === 'topup') {
+    // Top-up credit purchase
+    const creditAmount = parseInt(ref.credits ?? '0', 10)
+    if (creditAmount > 0) {
+      const newTopup = tenant.aiTopupCredits + creditAmount
+      const balanceAfter = tenant.aiMonthlyCredits + newTopup
+
+      await db.transaction(async (tx) => {
+        await tx
+          .update(tenants)
+          .set({
+            aiTopupCredits: newTopup,
+            lastPaymentConfirmedAt: sql`now()`,
+            updatedAt: sql`now()`,
+          })
+          .where(eq(tenants.id, tenant.id))
+
+        await tx.insert(creditLedger).values({
+          tenantId: tenant.id,
+          operationType: 'topup_purchase',
+          amount: creditAmount,
+          balanceAfter,
+          description: `Recarga de ${creditAmount} créditos`,
+        })
+      })
+    }
+  } else {
+    // Subscription payment — activate + renew credits
+    // Apply pending downgrade if scheduled
+    const activePlanTier = tenant.pendingPlanTier ?? tenant.planTier
+
+    // Calculate next billing date from payment due date (+30 days)
+    const nextDueDate = new Date(payment.dueDate)
+    nextDueDate.setDate(nextDueDate.getDate() + 30)
+
+    await db
+      .update(tenants)
+      .set({
+        subscriptionStatus: 'active',
+        planTier: activePlanTier,
+        pendingPlanTier: null,
+        subscriptionNextDueDate: nextDueDate,
+        lastPaymentConfirmedAt: sql`now()`,
+        updatedAt: sql`now()`,
+      })
+      .where(eq(tenants.id, tenant.id))
+
+    await renewMonthlyCredits(tenant.id, activePlanTier)
+  }
+
+  // Update billing event with status transition
+  await db
+    .update(billingEvents)
+    .set({
+      tenantId: tenant.id,
+      statusBefore,
+      statusAfter:
+        ref.type === 'topup' ? tenant.subscriptionStatus : 'active',
+    })
+    .where(eq(billingEvents.eventId, payload.id))
+}
+
+export async function handlePaymentOverdue(payload: AsaasWebhookPayload) {
+  const payment = payload.payment
+  if (!payment) return
+
+  const tenant = await findTenantByPayment(payment)
+  if (!tenant) return
+
+  const statusBefore = tenant.subscriptionStatus
+
+  await db
+    .update(tenants)
+    .set({
+      subscriptionStatus: 'past_due',
+      updatedAt: sql`now()`,
+    })
+    .where(eq(tenants.id, tenant.id))
+
+  await db
+    .update(billingEvents)
+    .set({ tenantId: tenant.id, statusBefore, statusAfter: 'past_due' })
+    .where(eq(billingEvents.eventId, payload.id))
+}
+
+export async function handleSubscriptionDeleted(
+  payload: AsaasWebhookPayload,
+) {
+  const payment = payload.payment
+  if (!payment) return
+
+  const tenant = await findTenantByPayment(payment)
+  if (!tenant) return
+
+  const statusBefore = tenant.subscriptionStatus
+
+  await db
+    .update(tenants)
+    .set({
+      subscriptionStatus: 'canceled',
+      asaasSubscriptionId: null,
+      billingType: null,
+      subscriptionNextDueDate: null,
+      updatedAt: sql`now()`,
+    })
+    .where(eq(tenants.id, tenant.id))
+
+  await db
+    .update(billingEvents)
+    .set({ tenantId: tenant.id, statusBefore, statusAfter: 'canceled' })
+    .where(eq(billingEvents.eventId, payload.id))
+}

@@ -27,12 +27,24 @@ export const tenants = pgTable('tenants', {
   primaryColor: text('primary_color'),
   config: jsonb('config').default({}), // lead_mode, post_template, etc.
   planTier: planTierEnum('plan_tier').notNull().default('elite'),
+  pendingPlanTier: planTierEnum('pending_plan_tier'), // scheduled downgrade
   subscriptionStatus: subscriptionStatusEnum('subscription_status')
     .notNull()
     .default('trialing'),
   aiMonthlyCredits: integer('ai_monthly_credits').notNull().default(0),
   aiTopupCredits: integer('ai_topup_credits').notNull().default(0),
   lastCreditRenewal: timestamp('last_credit_renewal', { withTimezone: true }),
+  // Asaas billing
+  asaasCustomerId: text('asaas_customer_id'),
+  asaasSubscriptionId: text('asaas_subscription_id'),
+  billingType: text('billing_type'), // 'PIX' | 'BOLETO' | 'CREDIT_CARD'
+  subscriptionNextDueDate: timestamp('subscription_next_due_date', {
+    withTimezone: true,
+  }),
+  lastPaymentConfirmedAt: timestamp('last_payment_confirmed_at', {
+    withTimezone: true,
+  }),
+  cancelsAt: timestamp('cancels_at', { withTimezone: true }), // graceful cancel: active until this date
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

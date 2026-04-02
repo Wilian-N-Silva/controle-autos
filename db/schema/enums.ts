@@ -6,6 +6,7 @@ export const planTierEnum = pgEnum('plan_tier', ['lite', 'elite', 'pro'])
 
 export const subscriptionStatusEnum = pgEnum('subscription_status', [
   'trialing',
+  'pending',
   'active',
   'past_due',
   'canceled',

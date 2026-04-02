@@ -22,6 +22,34 @@
       "when": 1775085332071,
       "tag": "0002_misty_shaman",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1775101470362,
+      "tag": "0003_quick_invisible_woman",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1775130337102,
+      "tag": "0004_colorful_joystick",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1775131190131,
+      "tag": "0005_perpetual_lake",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1775133850674,
+      "tag": "0006_left_owl",
+      "breakpoints": true
     }
   ]
 }

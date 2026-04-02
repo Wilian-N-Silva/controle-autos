@@ -12,6 +12,7 @@ export const routeTitles: Record<string, string> = {
   '/vehicles/new': 'Novo veículo',
   '/leads': 'Leads',
   '/credits': 'Créditos IA',
+  '/settings': 'Configurações',
 }
 
 export default function DashBoardHeader() {
