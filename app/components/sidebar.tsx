@@ -65,14 +65,15 @@ export default function Sidebar() {
           >
             Configurações
           </Button>
-          <Button
-            onClick={signOut}
-            icon={<CircleQuestionMarkIcon />}
-            variant="ghost"
-            align="left"
+          <a
+            href="/ajuda"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-medium rounded-full transition-colors px-4 py-2 text-base justify-start bg-transparent text-white hover:bg-slate-100 hover:text-nocturne-800"
           >
+            <CircleQuestionMarkIcon />
             Central de ajuda
-          </Button>
+          </a>
           <Button
             onClick={signOut}
             icon={<LogOutIcon />}

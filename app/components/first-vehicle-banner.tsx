@@ -14,7 +14,15 @@ export default function FirstVehicleBanner() {
       <div className="flex items-center gap-3">
         <CarIcon className="w-5 h-5 text-green-400 shrink-0" />
         <p className="text-sm text-green-300">
-          Cadastre seu primeiro veículo para começar a usar a plataforma.
+          Cadastre seu primeiro veículo para começar a usar a plataforma.{' '}
+          <a
+            href="/ajuda/vehicles/cadastrar-primeiro-veiculo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-green-200"
+          >
+            Ver como fazer
+          </a>
         </p>
       </div>
       <Link
