@@ -1,10 +1,13 @@
 'use server'
 
 import { db } from '@/db'
-import { tenants } from '@/db/schema'
-import { createClient } from '@/lib/supabase/server'
+import { tenants, onboardingState } from '@/db/schema'
+import * as authSchema from '@/db/schema/auth-schema'
+import { headers } from 'next/headers'
+import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
+import { PLAN_INITIAL_TOPUP_CREDITS } from '@/lib/credits/constants'
 
 const RESERVED_SLUGS = new Set([
   'app',
@@ -50,89 +53,276 @@ export async function checkSlug(slug: string): Promise<{ available: boolean }> {
   return { available: !existing }
 }
 
-export async function createTenant(formData: FormData) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+async function getSession() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+  if (!session?.user) throw new Error('Não autenticado')
+  return session
+}
 
-  if (!user) {
-    return { error: 'Nao autenticado' }
+export type OnboardingData = {
+  // Step 1 — Profile
+  userName?: string
+  userWhatsapp?: string
+  // Step 2 — Store
+  businessName?: string
+  documentCnpj?: string
+  addressCep?: string
+  addressStreet?: string
+  addressNumber?: string
+  addressComplement?: string
+  addressNeighborhood?: string
+  addressCity?: string
+  addressState?: string
+  // Step 3 — Communication
+  slug?: string
+  unitWhatsapp?: string
+  unitEmail?: string
+  // Step 4 — Branding
+  logoUrl?: string
+  primaryColor?: string
+  // Step 5 — Context
+  referralSource?: string
+  referralSourceOther?: string
+  currentPlatforms?: string[]
+}
+
+export async function getOnboardingState() {
+  const session = await getSession()
+
+  let state = await db.query.onboardingState.findFirst({
+    where: eq(onboardingState.userId, session.user.id),
+  })
+
+  if (!state) {
+    const [created] = await db
+      .insert(onboardingState)
+      .values({ userId: session.user.id })
+      .returning()
+    state = created
   }
 
-  // Check if user already has a tenant
-  const existingTenant = await db.query.tenants.findFirst({
-    where: eq(tenants.ownerId, user.id),
+  // Check if tenant already exists (resume scenario)
+  const tenant = await db.query.tenants.findFirst({
+    where: eq(tenants.ownerId, session.user.id),
     columns: { id: true },
   })
 
-  if (existingTenant) {
-    redirect('/vehicles')
+  return {
+    ...state,
+    data: (state.data ?? {}) as OnboardingData,
+    hasTenant: !!tenant,
+  }
+}
+
+export async function saveOnboardingStep(
+  step: number,
+  data: Partial<OnboardingData>,
+): Promise<{ success: boolean; error?: string }> {
+  const session = await getSession()
+
+  const state = await db.query.onboardingState.findFirst({
+    where: eq(onboardingState.userId, session.user.id),
+  })
+
+  if (!state) return { success: false, error: 'Estado de onboarding não encontrado' }
+
+  const currentData = (state.data ?? {}) as OnboardingData
+  const mergedData = { ...currentData, ...data }
+
+  // Step 1: name + whatsapp required → save user name to Better Auth
+  if (step === 1) {
+    if (!data.userName?.trim()) return { success: false, error: 'Nome é obrigatório' }
+    if (!data.userWhatsapp?.trim()) return { success: false, error: 'WhatsApp é obrigatório' }
+
+    await db
+      .update(authSchema.user)
+      .set({ name: data.userName.trim(), updatedAt: new Date() })
+      .where(eq(authSchema.user.id, session.user.id))
   }
 
-  const businessName = (formData.get('businessName') as string)?.trim()
-  const rawSlug = (formData.get('slug') as string)?.trim()
-  const phoneWhatsapp = (formData.get('phoneWhatsapp') as string)?.trim()
-  const email = (formData.get('email') as string)?.trim()
-  const logoUrl = (formData.get('logoUrl') as string)?.trim() || null
-  const primaryColor =
-    (formData.get('primaryColor') as string)?.trim() || null
+  // Step 2: business name + CNPJ + address required → save to onboarding state only
+  if (step === 2) {
+    if (!data.businessName?.trim()) return { success: false, error: 'Nome da unidade é obrigatório' }
 
-  // Address fields (from ViaCEP)
-  const addressCep = (formData.get('addressCep') as string)?.trim() || null
-  const addressStreet =
-    (formData.get('addressStreet') as string)?.trim() || null
-  const addressNumber =
-    (formData.get('addressNumber') as string)?.trim() || null
-  const addressComplement =
-    (formData.get('addressComplement') as string)?.trim() || null
-  const addressNeighborhood =
-    (formData.get('addressNeighborhood') as string)?.trim() || null
-  const addressCity =
-    (formData.get('addressCity') as string)?.trim() || null
-  const addressState =
-    (formData.get('addressState') as string)?.trim() || null
+    const cnpjDigits = data.documentCnpj?.replace(/\D/g, '') ?? ''
+    if (cnpjDigits.length !== 14) return { success: false, error: 'CNPJ deve ter 14 dígitos' }
 
-  if (!businessName || !rawSlug || !phoneWhatsapp) {
-    return { error: 'Preencha os campos obrigatorios' }
+    if (!data.addressCep?.trim()) return { success: false, error: 'CEP é obrigatório' }
+    if (!data.addressStreet?.trim()) return { success: false, error: 'Rua é obrigatória' }
+    if (!data.addressCity?.trim()) return { success: false, error: 'Cidade é obrigatória' }
+    if (!data.addressState?.trim()) return { success: false, error: 'Estado é obrigatório' }
   }
 
-  const slug = slugify(rawSlug)
+  // Step 3: slug required → create tenant with all merged data
+  if (step === 3) {
+    const slug = slugify(data.slug || mergedData.businessName || '')
+    if (slug.length < 3) return { success: false, error: 'Endereço deve ter pelo menos 3 caracteres' }
+    if (RESERVED_SLUGS.has(slug)) return { success: false, error: 'Este endereço não está disponível' }
 
-  if (slug.length < 3) {
-    return { error: 'Slug deve ter pelo menos 3 caracteres' }
+    const slugTaken = await db.query.tenants.findFirst({
+      where: eq(tenants.slug, slug),
+      columns: { id: true },
+    })
+    if (slugTaken) return { success: false, error: 'Este endereço já está em uso' }
+
+    mergedData.slug = slug
+
+    // Check if tenant already exists (resume scenario)
+    const existingTenant = await db.query.tenants.findFirst({
+      where: eq(tenants.ownerId, session.user.id),
+      columns: { id: true },
+    })
+
+    if (!existingTenant) {
+      const now = new Date()
+      const trialEndsAt = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
+      const gracePeriodEndsAt = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000)
+      const dataRetentionDeadline = new Date(now.getTime() + 104 * 24 * 60 * 60 * 1000)
+
+      await db.insert(tenants).values({
+        ownerId: session.user.id,
+        slug,
+        businessName: (mergedData.businessName ?? '').trim(),
+        documentCnpj: mergedData.documentCnpj?.replace(/\D/g, '') || null,
+        phoneWhatsapp: data.unitWhatsapp?.trim() || mergedData.userWhatsapp || null,
+        email: data.unitEmail?.trim() || session.user.email || null,
+        addressCep: mergedData.addressCep?.trim() || null,
+        addressStreet: mergedData.addressStreet?.trim() || null,
+        addressNumber: mergedData.addressNumber?.trim() || null,
+        addressComplement: mergedData.addressComplement?.trim() || null,
+        addressNeighborhood: mergedData.addressNeighborhood?.trim() || null,
+        addressCity: mergedData.addressCity?.trim() || null,
+        addressState: mergedData.addressState?.trim() || null,
+        planTier: 'test_drive',
+        subscriptionStatus: 'trialing',
+        billingCycle: 'trial',
+        trialEndsAt,
+        trialGracePeriodEndsAt: gracePeriodEndsAt,
+        dataRetentionDeadline,
+        plateSearchesLimit: 3,
+        aiTopupCredits: PLAN_INITIAL_TOPUP_CREDITS['test_drive'],
+      })
+    }
   }
 
-  if (RESERVED_SLUGS.has(slug)) {
-    return { error: 'Este endereco nao esta disponivel' }
-  }
+  // Advance step
+  const nextStep = Math.max(state.currentStep, step + 1)
 
-  // Double-check uniqueness
-  const slugTaken = await db.query.tenants.findFirst({
-    where: eq(tenants.slug, slug),
+  await db
+    .update(onboardingState)
+    .set({
+      currentStep: nextStep,
+      data: mergedData,
+      updatedAt: sql`now()`,
+    })
+    .where(eq(onboardingState.id, state.id))
+
+  return { success: true }
+}
+
+export async function saveOptionalStep(
+  step: number,
+  data: Partial<OnboardingData>,
+): Promise<{ success: boolean }> {
+  const session = await getSession()
+
+  const state = await db.query.onboardingState.findFirst({
+    where: eq(onboardingState.userId, session.user.id),
+  })
+
+  if (!state) return { success: false }
+
+  const currentData = (state.data ?? {}) as OnboardingData
+  const mergedData = { ...currentData, ...data }
+
+  // Update tenant with optional data if tenant exists
+  const tenant = await db.query.tenants.findFirst({
+    where: eq(tenants.ownerId, session.user.id),
     columns: { id: true },
   })
 
-  if (slugTaken) {
-    return { error: 'Este endereco ja esta em uso' }
+  if (tenant) {
+    // Step 4: branding (logo + color)
+    if (step === 4) {
+      await db
+        .update(tenants)
+        .set({
+          logoUrl: data.logoUrl?.trim() || null,
+          primaryColor: data.primaryColor?.trim() || null,
+          updatedAt: sql`now()`,
+        })
+        .where(eq(tenants.id, tenant.id))
+    }
+
+    // Step 5: context (referral + platforms)
+    if (step === 5) {
+      const referral = data.referralSource === 'Outro'
+        ? `Outro: ${data.referralSourceOther?.trim() || ''}`
+        : data.referralSource?.trim() || null
+      const platforms = data.currentPlatforms?.length
+        ? data.currentPlatforms.join(', ')
+        : null
+
+      await db
+        .update(tenants)
+        .set({
+          referralSource: referral,
+          currentPlatform: platforms,
+          updatedAt: sql`now()`,
+        })
+        .where(eq(tenants.id, tenant.id))
+    }
   }
 
-  await db.insert(tenants).values({
-    ownerId: user.id,
-    slug,
-    businessName,
-    phoneWhatsapp,
-    email: email || user.email || null,
-    logoUrl,
-    primaryColor,
-    addressCep,
-    addressStreet,
-    addressNumber,
-    addressComplement,
-    addressNeighborhood,
-    addressCity,
-    addressState,
+  const nextStep = Math.max(state.currentStep, step + 1)
+
+  await db
+    .update(onboardingState)
+    .set({
+      currentStep: nextStep,
+      data: mergedData,
+      updatedAt: sql`now()`,
+    })
+    .where(eq(onboardingState.id, state.id))
+
+  return { success: true }
+}
+
+export async function completeOnboarding(): Promise<void> {
+  const session = await getSession()
+
+  // Mark onboarding state as completed
+  await db
+    .update(onboardingState)
+    .set({ completedAt: sql`now()`, updatedAt: sql`now()` })
+    .where(eq(onboardingState.userId, session.user.id))
+
+  // Mark tenant as onboarding completed
+  const tenant = await db.query.tenants.findFirst({
+    where: eq(tenants.ownerId, session.user.id),
+    columns: { id: true },
   })
+
+  if (tenant) {
+    await db
+      .update(tenants)
+      .set({ onboardingCompletedAt: sql`now()`, updatedAt: sql`now()` })
+      .where(eq(tenants.id, tenant.id))
+  }
 
   redirect('/vehicles')
+}
+
+export async function skipToStep(step: number): Promise<void> {
+  const session = await getSession()
+
+  await db
+    .update(onboardingState)
+    .set({
+      currentStep: step,
+      updatedAt: sql`now()`,
+    })
+    .where(eq(onboardingState.userId, session.user.id))
 }

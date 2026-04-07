@@ -9,6 +9,7 @@ import { getBalance } from '@/lib/credits/balance'
 import { buildDescriptionPrompt } from '@/lib/prompts/build-description-prompt'
 import { renderPostTemplate } from '@/lib/templates/post-template'
 import { eq, and } from 'drizzle-orm'
+import { assertNotReadOnly } from '@/lib/entitlements'
 import { revalidatePath } from 'next/cache'
 import OpenAI from 'openai'
 import type { Vehicle, VehicleInsert, CreditBalance } from '@/types'
@@ -27,6 +28,7 @@ export async function generateDescription(
   vehicleId: string,
 ): Promise<GenerateResult> {
   const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
 
   const vehicle = await db.query.vehicles.findFirst({
     where: and(eq(vehicles.id, vehicleId), eq(vehicles.tenantId, tenant.id)),
@@ -55,6 +57,7 @@ export async function generateDescriptionFromDraft(
   data: Partial<VehicleInsert>,
 ): Promise<GenerateResult> {
   const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
 
   // Build a "fake" Vehicle from draft data for the prompt builder
   const draft = {
@@ -96,6 +99,7 @@ export async function generatePostText(
   vehicleId: string,
 ): Promise<{ success: true; text: string } | { success: false; error: string }> {
   const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
 
   const vehicle = await db.query.vehicles.findFirst({
     where: and(eq(vehicles.id, vehicleId), eq(vehicles.tenantId, tenant.id)),
@@ -133,7 +137,7 @@ async function callAiDescription(
 
   const completion = await openai.chat.completions.create({
     model: 'gpt-4o-mini',
-    temperature: 0.3,
+    temperature: 0.7,
     max_tokens: 300,
     messages: [
       { role: 'system', content: system },

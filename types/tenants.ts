@@ -3,3 +3,4 @@ import type { tenants } from '../db/schema/tenants'
 
 export type Tenant = InferSelectModel<typeof tenants>
 export type PlanTier = Tenant['planTier']
+export type BillingCycle = Tenant['billingCycle']

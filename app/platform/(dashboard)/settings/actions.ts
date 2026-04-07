@@ -8,6 +8,41 @@ import { eq, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import type { TenantConfig } from '@/types'
 
+export async function updateProfile(data: {
+  logoUrl?: string
+  primaryColor?: string
+  phoneWhatsapp?: string
+  email?: string
+  socialLinks?: Record<string, string>
+}): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { tenant } = await getTenant()
+
+    await db
+      .update(tenants)
+      .set({
+        logoUrl: data.logoUrl?.trim() || null,
+        primaryColor: data.primaryColor?.trim() || null,
+        phoneWhatsapp: data.phoneWhatsapp?.trim() || null,
+        email: data.email?.trim() || null,
+        socialLinks: data.socialLinks && Object.keys(data.socialLinks).length > 0
+          ? data.socialLinks
+          : null,
+        updatedAt: sql`now()`,
+      })
+      .where(eq(tenants.id, tenant.id))
+
+    revalidatePath('/settings')
+    revalidatePath('/')
+    return { success: true }
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Erro ao salvar',
+    }
+  }
+}
+
 export async function updateTrackingTags(data: {
   gtmId?: string
   gaId?: string

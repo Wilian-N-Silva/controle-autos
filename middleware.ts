@@ -1,5 +1,4 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { updateSession } from './lib/supabase/proxy'
 import { nanoid } from 'nanoid'
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
@@ -89,6 +88,11 @@ function extractSubdomain(request: NextRequest): string | null {
   return isSubdomain ? hostname.replace(`.${rootDomainFormatted}`, '') : null
 }
 
+/** Lightweight cookie check — full session verification happens in layouts/actions */
+function hasSessionCookie(request: NextRequest): boolean {
+  return !!request.cookies.get('better-auth.session_token')?.value
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const subdomain = extractSubdomain(request)
@@ -105,109 +109,41 @@ export async function middleware(request: NextRequest) {
 
   // === Special handling for the admin subdomain "app" ===
   if (subdomain === 'app') {
-    const { data, cookies } = await updateSession(request)
+    const isAuthenticated = hasSessionCookie(request)
 
-    // DEBUG: log request host/url/subdomain/pathname and session
-    try {
-      console.log('middleware debug:', {
-        host: request.headers.get('host'),
-        url: request.url,
-        pathname,
-        subdomain,
-        user: data?.user ?? null,
-        cookiesCount: cookies?.length ?? 0,
-      })
-    } catch (e) {
-      // ignore logging failures in edge runtime
-    }
-
-    // small helper to attach cookies to a NextResponse (and log what we attach)
-    function attachCookies(res: ReturnType<(typeof NextResponse)['next']>) {
-      if (cookies && cookies.length > 0) {
-        try {
-          console.log(
-            'attaching cookies to response:',
-            cookies.map((c) => c.name),
-          )
-        } catch {}
-        cookies.forEach(({ name, value, options }) =>
-          res.cookies.set(name, value, options),
-        )
-      }
-      return res
-    }
-
-    // Auth pages: /login, /signup, /onboarding
-    // Authenticated users on /login or /signup → redirect to dashboard
-    // Unauthenticated users → rewrite to platform page
+    // Auth pages: /login, /signup
     if (pathname === '/login' || pathname === '/signup') {
-      if (data?.user) {
-        const redirectRes = NextResponse.redirect(new URL('/', request.url))
-        return attachCookies(redirectRes)
+      if (isAuthenticated) {
+        return NextResponse.redirect(new URL('/', request.url))
       }
-
-      return attachCookies(
-        NextResponse.rewrite(new URL(`/platform${pathname}`, request.url)),
-      )
+      return NextResponse.rewrite(new URL(`/platform${pathname}`, request.url))
     }
 
-    // Onboarding: must be authenticated, rewrite to platform page
+    // Onboarding: must be authenticated
     if (pathname === '/onboarding') {
-      if (!data?.user) {
-        const redirectRes = NextResponse.redirect(
-          new URL('/login', request.url),
-        )
-        return attachCookies(redirectRes)
+      if (!isAuthenticated) {
+        return NextResponse.redirect(new URL('/login', request.url))
       }
-
-      return attachCookies(
-        NextResponse.rewrite(new URL('/platform/onboarding', request.url)),
-      )
+      return NextResponse.rewrite(new URL('/platform/onboarding', request.url))
     }
 
-    // If root of app.*, send to platform dashboard page
+    // All other app routes: require authentication
+    if (!isAuthenticated) {
+      return NextResponse.redirect(new URL('/login', request.url))
+    }
+
     if (pathname === '/') {
-      // rewrite to the platform root (app/platform's dashboard)
-
-      if (!data?.user) {
-        const redirectRes = NextResponse.redirect(
-          new URL('/login', request.url),
-        )
-        return attachCookies(redirectRes)
-      }
-
-      return attachCookies(
-        NextResponse.rewrite(new URL('/platform', request.url)),
-      )
+      return NextResponse.rewrite(new URL('/platform', request.url))
     }
 
-    // If the incoming URL is not already targeting /platform, rewrite all to /platform{path}
-    // so the UI files live in app/platform but URL stays as app.domain.tld/...
     if (!pathname.startsWith('/platform')) {
-      if (!data?.user) {
-        const redirectRes = NextResponse.redirect(
-          new URL('/login', request.url),
-        )
-        return attachCookies(redirectRes)
-      }
-
-      return attachCookies(
-        NextResponse.rewrite(new URL(`/platform${pathname}`, request.url)),
-      )
+      return NextResponse.rewrite(new URL(`/platform${pathname}`, request.url))
     }
 
-    // Authenticated (or on login) -> continue (URL already rewritten above when needed)
-    if (!data?.user) {
-      const redirectRes = NextResponse.redirect(new URL('/login', request.url))
-      return attachCookies(redirectRes)
-    }
-
-    return attachCookies(
-      NextResponse.rewrite(new URL(`/platform${pathname}`, request.url)),
-    )
+    return NextResponse.rewrite(new URL(`/platform${pathname}`, request.url))
   }
 
-  // === Tenant handling (e.g. lojadojoao.localhost) ===
+  // === Tenant handling (e.g. unidadedojoao.localhost) ===
   if (subdomain) {
     // Block access to admin page from tenant subdomains (if needed)
     if (pathname.startsWith('/admin')) {
@@ -221,7 +157,6 @@ export async function middleware(request: NextRequest) {
     }
 
     // For other tenant paths, you can rewrite to /s/{tenant}{path} so tenant app reads original path
-    // Example: lojadojoao.localhost:3000/products -> /s/lojadojoao/products
     const res = NextResponse.rewrite(
       new URL(`/s/${subdomain}${pathname}`, request.url),
     )
@@ -229,13 +164,8 @@ export async function middleware(request: NextRequest) {
   }
 
   // Default (no subdomain):
-  // - If root path, let Next.js serve the marketing home
-  // - Block direct access to /marketing so marketing content is only served at /
-  // - Otherwise, allow normal routing so URLs like /foo return 404 unless defined
-
   if (pathname === '/') {
     return NextResponse.next()
-    // NextResponse.rewrite(new URL('/marketing', request.url))
   }
 
   // If accessing /platform without subdomain, redirect to app subdomain

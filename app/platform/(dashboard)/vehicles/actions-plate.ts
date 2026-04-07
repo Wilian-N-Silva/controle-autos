@@ -8,6 +8,10 @@ import {
   plateResponseToVehicle,
   type PlateTransformResult,
 } from '@/lib/transform/plate-to-vehicle'
+import {
+  assertCanSearchPlate,
+  consumePlateSearch,
+} from '@/lib/entitlements'
 import type { PlateApiResponse } from '@/types/plate-api'
 import mockData from '@/lib/mock/api-placas.mock.json'
 
@@ -17,6 +21,9 @@ export type LookupPlateResult =
 
 export async function lookupPlate(plate: string): Promise<LookupPlateResult> {
   const { tenant } = await getTenant()
+
+  // Check plate search quota (also checks read-only/trial status)
+  await assertCanSearchPlate(tenant)
 
   let responseData: PlateApiResponse
   let status: 'success' | 'error' | 'partial' = 'success'
@@ -60,6 +67,9 @@ export async function lookupPlate(plate: string): Promise<LookupPlateResult> {
       status,
       detectedMissingFields: transformed.missingFields,
     })
+
+    // Consume one plate search from quota
+    await consumePlateSearch(tenant.id)
 
     return { ok: true, data: transformed }
   } catch (err) {

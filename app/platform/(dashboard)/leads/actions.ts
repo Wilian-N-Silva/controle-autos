@@ -3,6 +3,7 @@
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
+import { assertNotReadOnly } from '@/lib/entitlements'
 import { eq, and, desc, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import type { LeadStatus } from '@/types'
@@ -27,6 +28,7 @@ export async function getNewLeadCount(): Promise<number> {
 
 export async function updateLeadStatus(leadId: string, status: LeadStatus) {
   const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
   await db
     .update(leads)
     .set({ status, updatedAt: new Date() })

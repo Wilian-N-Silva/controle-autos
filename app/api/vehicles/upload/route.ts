@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { auth } from '@/lib/auth'
 import { db } from '@/db'
 import { tenants } from '@/db/schema'
 import { eq } from 'drizzle-orm'
@@ -11,17 +11,16 @@ const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_SIZE = 5 * 1024 * 1024 // 5MB
 
 export async function POST(request: NextRequest) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const session = await auth.api.getSession({
+    headers: request.headers,
+  })
 
-  if (!user) {
+  if (!session?.user) {
     return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
   }
 
   const tenant = await db.query.tenants.findFirst({
-    where: eq(tenants.ownerId, user.id),
+    where: eq(tenants.ownerId, session.user.id),
   })
 
   if (!tenant) {

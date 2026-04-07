@@ -19,9 +19,9 @@ async function seed() {
   const [tenant] = await db
     .insert(schema.tenants)
     .values({
-      ownerId: '00000000-0000-0000-0000-000000000000', // placeholder — replace with real Supabase user id
-      slug: 'loja-demo',
-      businessName: 'Loja Demo Veículos',
+      ownerId: '00000000-0000-0000-0000-000000000000', // placeholder — replace with real Better Auth user id
+      slug: 'unidade-demo',
+      businessName: 'Unidade Demo Veículos',
       phoneWhatsapp: '11999999999',
       email: 'demo@controle.autos',
       addressCep: '01001000',
@@ -30,9 +30,13 @@ async function seed() {
       addressNeighborhood: 'Sé',
       addressCity: 'São Paulo',
       addressState: 'SP',
-      planTier: 'elite',
+      planTier: 'turbo',
       subscriptionStatus: 'active',
+      billingCycle: 'monthly',
       aiMonthlyCredits: 50,
+      plateSearchesLimit: 60,
+      onboardingCompletedAt: new Date(),
+      firstVehicleRegistered: true,
     })
     .returning()
 

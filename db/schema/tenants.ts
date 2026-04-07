@@ -3,14 +3,22 @@ import {
   uuid,
   text,
   integer,
+  boolean,
   jsonb,
   timestamp,
 } from 'drizzle-orm/pg-core'
-import { planTierEnum, subscriptionStatusEnum } from './enums'
+import {
+  planTierEnum,
+  subscriptionStatusEnum,
+  billingCycleEnum,
+} from './enums'
+import { user } from './auth-schema'
 
 export const tenants = pgTable('tenants', {
   id: uuid('id').primaryKey().defaultRandom(),
-  ownerId: uuid('owner_id').notNull(), // Supabase auth.users id
+  ownerId: uuid('owner_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
   slug: text('slug').notNull().unique(),
   businessName: text('business_name').notNull(),
   documentCnpj: text('document_cnpj'),
@@ -26,14 +34,49 @@ export const tenants = pgTable('tenants', {
   logoUrl: text('logo_url'),
   primaryColor: text('primary_color'),
   config: jsonb('config').default({}), // lead_mode, post_template, etc.
-  planTier: planTierEnum('plan_tier').notNull().default('elite'),
+
+  // Plan & subscription
+  planTier: planTierEnum('plan_tier').notNull().default('test_drive'),
   pendingPlanTier: planTierEnum('pending_plan_tier'), // scheduled downgrade
+  billingCycle: billingCycleEnum('billing_cycle').notNull().default('trial'),
   subscriptionStatus: subscriptionStatusEnum('subscription_status')
     .notNull()
     .default('trialing'),
+
+  // Trial
+  trialEndsAt: timestamp('trial_ends_at', { withTimezone: true }),
+  trialGracePeriodEndsAt: timestamp('trial_grace_period_ends_at', {
+    withTimezone: true,
+  }),
+  dataRetentionDeadline: timestamp('data_retention_deadline', {
+    withTimezone: true,
+  }),
+
+  // AI Credits
   aiMonthlyCredits: integer('ai_monthly_credits').notNull().default(0),
   aiTopupCredits: integer('ai_topup_credits').notNull().default(0),
   lastCreditRenewal: timestamp('last_credit_renewal', { withTimezone: true }),
+
+  // Plate search quota
+  plateSearchesUsed: integer('plate_searches_used').notNull().default(0),
+  plateSearchesLimit: integer('plate_searches_limit').notNull().default(3),
+  plateSearchCycleStart: timestamp('plate_search_cycle_start', {
+    withTimezone: true,
+  }),
+
+  // Onboarding
+  onboardingCompletedAt: timestamp('onboarding_completed_at', {
+    withTimezone: true,
+  }),
+  hasOwnDomain: boolean('has_own_domain').notNull().default(false),
+  ownDomainInput: text('own_domain_input'),
+  referralSource: text('referral_source'),
+  currentPlatform: text('current_platform'),
+  socialLinks: jsonb('social_links'),
+  firstVehicleRegistered: boolean('first_vehicle_registered')
+    .notNull()
+    .default(false),
+
   // Asaas billing
   asaasCustomerId: text('asaas_customer_id'),
   asaasSubscriptionId: text('asaas_subscription_id'),
@@ -45,6 +88,7 @@ export const tenants = pgTable('tenants', {
     withTimezone: true,
   }),
   cancelsAt: timestamp('cancels_at', { withTimezone: true }), // graceful cancel: active until this date
+
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

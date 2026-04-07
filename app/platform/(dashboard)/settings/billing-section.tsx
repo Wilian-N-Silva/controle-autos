@@ -12,22 +12,15 @@ import Button from '@/app/components/button'
 import { CreditCardIcon, AlertTriangleIcon, ExternalLinkIcon } from 'lucide-react'
 import type { Tenant, PlanTier } from '@/types'
 
-const PLAN_LABELS: Record<string, string> = {
-  lite: 'Lite',
-  elite: 'Elite',
-  pro: 'Pro',
+const PLAN_LABELS: Record<PlanTier, string> = {
+  test_drive: 'Test-drive',
+  start: 'Start',
+  turbo: 'Turbo',
 }
 
-const PLAN_PRICES: Record<string, string> = {
-  lite: 'R$ 97',
-  elite: 'R$ 247',
-  pro: 'R$ 347',
-}
-
-const PLAN_PRICES_NUM: Record<string, number> = {
-  lite: 97,
-  elite: 247,
-  pro: 347,
+const PLAN_PRICES: Record<string, { monthly: number; yearly: number }> = {
+  start: { monthly: 97, yearly: 970 },
+  turbo: { monthly: 197, yearly: 1970 },
 }
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
@@ -45,6 +38,16 @@ const BILLING_TYPE_LABELS: Record<string, string> = {
 }
 
 type BillingType = 'PIX' | 'BOLETO' | 'CREDIT_CARD'
+type PaidPlan = 'start' | 'turbo'
+type BillingCycleOption = 'monthly' | 'yearly'
+
+function formatPrice(plan: PaidPlan, cycle: BillingCycleOption): string {
+  const price = PLAN_PRICES[plan]
+  if (cycle === 'yearly') {
+    return `R$ ${price.yearly.toLocaleString('pt-BR')}/ano`
+  }
+  return `R$ ${price.monthly}/mês`
+}
 
 export default function BillingSection({
   tenant,
@@ -54,6 +57,9 @@ export default function BillingSection({
   paymentLink: string | null
 }) {
   const [billingType, setBillingType] = useState<BillingType>('PIX')
+  const [billingCycle, setBillingCycle] = useState<BillingCycleOption>(
+    tenant.billingCycle === 'yearly' ? 'yearly' : 'monthly',
+  )
   const [activating, setActivating] = useState(false)
   const [canceling, setCanceling] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -65,7 +71,9 @@ export default function BillingSection({
   const [showReactivate, setShowReactivate] = useState(false)
   const [proratedInvoiceUrl, setProratedInvoiceUrl] = useState<string | null>(null)
 
-  const [selectedPlan, setSelectedPlan] = useState<PlanTier>(tenant.planTier)
+  const [selectedPlan, setSelectedPlan] = useState<PaidPlan>(
+    tenant.planTier === 'test_drive' ? 'start' : (tenant.planTier as PaidPlan),
+  )
 
   const status = STATUS_LABELS[tenant.subscriptionStatus] ?? STATUS_LABELS.trialing
   const isCanceling = !!tenant.cancelsAt
@@ -76,6 +84,7 @@ export default function BillingSection({
     !isCanceling &&
     (tenant.subscriptionStatus === 'trialing' ||
       tenant.subscriptionStatus === 'canceled')
+  const isTestDrive = tenant.planTier === 'test_drive'
 
   // Poll for payment confirmation while pending
   useEffect(() => {
@@ -96,7 +105,11 @@ export default function BillingSection({
     setError(null)
     setSuccess(null)
 
-    const result = await activateSubscription({ billingType, planTier: selectedPlan })
+    const result = await activateSubscription({
+      billingType,
+      planTier: selectedPlan,
+      billingCycle,
+    })
 
     if (result.success) {
       setSuccess('Assinatura criada. O acesso será ativado após a confirmação do pagamento.')
@@ -147,6 +160,7 @@ export default function BillingSection({
     const result = await reactivateSubscription({
       billingType,
       planTier: selectedPlan,
+      billingCycle,
     })
 
     if (result.success) {
@@ -175,6 +189,108 @@ export default function BillingSection({
     setCanceling(false)
   }
 
+  function renderBillingCycleToggle() {
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="text-sm text-white/60">Ciclo de cobrança:</p>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setBillingCycle('monthly')}
+            className={`px-4 py-2 rounded-lg text-sm transition-colors ${
+              billingCycle === 'monthly'
+                ? 'bg-blue-600 text-white'
+                : 'bg-white/5 text-white/60 hover:bg-white/10'
+            }`}
+          >
+            Mensal
+          </button>
+          <button
+            onClick={() => setBillingCycle('yearly')}
+            className={`px-4 py-2 rounded-lg text-sm transition-colors relative ${
+              billingCycle === 'yearly'
+                ? 'bg-blue-600 text-white'
+                : 'bg-white/5 text-white/60 hover:bg-white/10'
+            }`}
+          >
+            Anual
+            <span className="ml-1.5 text-[10px] font-semibold text-green-400">
+              2 meses grátis
+            </span>
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  function renderPlanSelector(options?: { disableCurrent?: boolean }) {
+    const plans: PaidPlan[] = ['start', 'turbo']
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="text-sm text-white/60">Escolha seu plano:</p>
+        <div className="flex gap-2">
+          {plans.map((tier) => {
+            const isCurrent = options?.disableCurrent && tier === tenant.planTier
+            const price = PLAN_PRICES[tier]
+            return (
+              <button
+                key={tier}
+                onClick={() => setSelectedPlan(tier)}
+                disabled={isCurrent}
+                className={`flex flex-col items-center px-5 py-3 rounded-lg text-sm transition-colors ${
+                  isCurrent
+                    ? 'bg-white/5 text-white/30 cursor-not-allowed'
+                    : selectedPlan === tier
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-white/5 text-white/60 hover:bg-white/10'
+                }`}
+              >
+                <span className="font-medium">{PLAN_LABELS[tier]}</span>
+                <span className={`text-xs mt-0.5 ${
+                  isCurrent
+                    ? 'text-white/20'
+                    : selectedPlan === tier ? 'text-white/70' : 'text-white/40'
+                }`}>
+                  {billingCycle === 'yearly'
+                    ? `R$ ${price.yearly.toLocaleString('pt-BR')}/ano`
+                    : `R$ ${price.monthly}/mês`}
+                </span>
+                {tier === 'turbo' && (
+                  <span className="text-[10px] mt-1 text-green-400 font-medium">Recomendado</span>
+                )}
+                {isCurrent && (
+                  <span className="text-[10px] mt-1 text-white/30">Atual</span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
+  function renderBillingTypeSelector() {
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="text-sm text-white/60">Forma de pagamento:</p>
+        <div className="flex gap-2">
+          {(['PIX', 'BOLETO', 'CREDIT_CARD'] as BillingType[]).map((type) => (
+            <button
+              key={type}
+              onClick={() => setBillingType(type)}
+              className={`px-4 py-2 rounded-lg text-sm transition-colors ${
+                billingType === type
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-white/5 text-white/60 hover:bg-white/10'
+              }`}
+            >
+              {BILLING_TYPE_LABELS[type]}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <section className="flex flex-col gap-4 bg-white/5 rounded-xl p-6">
       <div>
@@ -191,9 +307,11 @@ export default function BillingSection({
           <span className="font-medium">
             Plano {PLAN_LABELS[tenant.planTier]}
           </span>
-          <span className="text-white/50">
-            {PLAN_PRICES[tenant.planTier]}/mês
-          </span>
+          {!isTestDrive && (
+            <span className="text-white/50">
+              {formatPrice(tenant.planTier as PaidPlan, tenant.billingCycle === 'yearly' ? 'yearly' : 'monthly')}
+            </span>
+          )}
         </div>
         <span className={`text-xs px-2 py-0.5 rounded-full ${status.color}`}>
           {status.label}
@@ -264,48 +382,9 @@ export default function BillingSection({
       {/* Activation form */}
       {canActivate && (
         <div className="flex flex-col gap-4 mt-2">
-          {/* Plan selector */}
-          <div className="flex flex-col gap-2">
-            <p className="text-sm text-white/60">Escolha seu plano:</p>
-            <div className="flex gap-2">
-              {(['lite', 'elite', 'pro'] as PlanTier[]).map((tier) => (
-                <button
-                  key={tier}
-                  onClick={() => setSelectedPlan(tier)}
-                  className={`flex flex-col items-center px-5 py-3 rounded-lg text-sm transition-colors ${
-                    selectedPlan === tier
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white/5 text-white/60 hover:bg-white/10'
-                  }`}
-                >
-                  <span className="font-medium">{PLAN_LABELS[tier]}</span>
-                  <span className={`text-xs mt-0.5 ${selectedPlan === tier ? 'text-white/70' : 'text-white/40'}`}>
-                    {PLAN_PRICES[tier]}/mês
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Billing type selector */}
-          <div className="flex flex-col gap-2">
-            <p className="text-sm text-white/60">Forma de pagamento:</p>
-            <div className="flex gap-2">
-              {(['PIX', 'BOLETO', 'CREDIT_CARD'] as BillingType[]).map((type) => (
-                <button
-                  key={type}
-                  onClick={() => setBillingType(type)}
-                  className={`px-4 py-2 rounded-lg text-sm transition-colors ${
-                    billingType === type
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white/5 text-white/60 hover:bg-white/10'
-                  }`}
-                >
-                  {BILLING_TYPE_LABELS[type]}
-                </button>
-              ))}
-            </div>
-          </div>
+          {renderPlanSelector()}
+          {renderBillingCycleToggle()}
+          {renderBillingTypeSelector()}
 
           <div className="flex justify-end">
             <Button
@@ -313,7 +392,7 @@ export default function BillingSection({
               loading={activating}
               size="sm"
             >
-              Ativar assinatura
+              Ativar assinatura — {formatPrice(selectedPlan, billingCycle)}
             </Button>
           </div>
         </div>
@@ -336,41 +415,10 @@ export default function BillingSection({
             </button>
           ) : (
             <div className="flex flex-col gap-3">
-              <p className="text-sm text-white/60">Selecione o novo plano:</p>
-              <div className="flex gap-2">
-                {(['lite', 'elite', 'pro'] as PlanTier[]).map((tier) => {
-                  const isCurrent = tier === tenant.planTier
-                  return (
-                    <button
-                      key={tier}
-                      onClick={() => setSelectedPlan(tier)}
-                      disabled={isCurrent}
-                      className={`flex flex-col items-center px-5 py-3 rounded-lg text-sm transition-colors ${
-                        isCurrent
-                          ? 'bg-white/5 text-white/30 cursor-not-allowed'
-                          : selectedPlan === tier
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-white/5 text-white/60 hover:bg-white/10'
-                      }`}
-                    >
-                      <span className="font-medium">{PLAN_LABELS[tier]}</span>
-                      <span className={`text-xs mt-0.5 ${
-                        isCurrent
-                          ? 'text-white/20'
-                          : selectedPlan === tier ? 'text-white/70' : 'text-white/40'
-                      }`}>
-                        {PLAN_PRICES[tier]}/mês
-                      </span>
-                      {isCurrent && (
-                        <span className="text-[10px] mt-1 text-white/30">Atual</span>
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
-              {selectedPlan !== tenant.planTier && (
+              {renderPlanSelector({ disableCurrent: true })}
+              {selectedPlan !== tenant.planTier && PLAN_PRICES[selectedPlan] && (
                 <p className="text-xs text-white/40">
-                  {PLAN_PRICES_NUM[selectedPlan] > PLAN_PRICES_NUM[tenant.planTier]
+                  {PLAN_PRICES[selectedPlan].monthly > (PLAN_PRICES[tenant.planTier as PaidPlan]?.monthly ?? 0)
                     ? 'Upgrade imediato. Novo valor a partir da próxima cobrança.'
                     : 'Downgrade será aplicado no próximo ciclo de cobrança.'}
                 </p>
@@ -387,7 +435,7 @@ export default function BillingSection({
                 <button
                   onClick={() => {
                     setShowPlanChange(false)
-                    setSelectedPlan(tenant.planTier)
+                    setSelectedPlan(tenant.planTier === 'test_drive' ? 'start' : (tenant.planTier as PaidPlan))
                   }}
                   className="text-sm text-white/50 hover:text-white"
                 >
@@ -446,60 +494,12 @@ export default function BillingSection({
               >
                 Continuar assinatura
               </button>
-              <button
-                onClick={() => {
-                  setShowReactivate(true)
-                  setSelectedPlan(tenant.planTier)
-                }}
-                className="text-sm text-white/40 hover:text-white/60 transition-colors"
-              >
-                Trocar plano
-              </button>
             </div>
           ) : (
             <div className="flex flex-col gap-3 ml-8">
-              {/* Plan selector */}
-              <div className="flex flex-col gap-2">
-                <p className="text-sm text-white/60">Plano:</p>
-                <div className="flex gap-2">
-                  {(['lite', 'elite', 'pro'] as PlanTier[]).map((tier) => (
-                    <button
-                      key={tier}
-                      onClick={() => setSelectedPlan(tier)}
-                      className={`flex flex-col items-center px-5 py-3 rounded-lg text-sm transition-colors ${
-                        selectedPlan === tier
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-white/5 text-white/60 hover:bg-white/10'
-                      }`}
-                    >
-                      <span className="font-medium">{PLAN_LABELS[tier]}</span>
-                      <span className={`text-xs mt-0.5 ${selectedPlan === tier ? 'text-white/70' : 'text-white/40'}`}>
-                        {PLAN_PRICES[tier]}/mês
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Billing type selector */}
-              <div className="flex flex-col gap-2">
-                <p className="text-sm text-white/60">Forma de pagamento:</p>
-                <div className="flex gap-2">
-                  {(['PIX', 'BOLETO', 'CREDIT_CARD'] as BillingType[]).map((type) => (
-                    <button
-                      key={type}
-                      onClick={() => setBillingType(type)}
-                      className={`px-4 py-2 rounded-lg text-sm transition-colors ${
-                        billingType === type
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-white/5 text-white/60 hover:bg-white/10'
-                      }`}
-                    >
-                      {BILLING_TYPE_LABELS[type]}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              {renderPlanSelector()}
+              {renderBillingCycleToggle()}
+              {renderBillingTypeSelector()}
 
               <div className="flex items-center gap-2">
                 <Button

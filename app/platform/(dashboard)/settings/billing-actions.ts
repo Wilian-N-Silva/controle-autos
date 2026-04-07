@@ -15,10 +15,23 @@ import {
 import { PLAN_PRICES_BRL, PLAN_LABELS } from '@/lib/plans'
 import { eq, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
+import type { PlanTier, BillingCycle } from '@/types'
+
+type PaidPlan = Exclude<PlanTier, 'test_drive'>
+type PaidBillingCycle = Exclude<BillingCycle, 'trial'>
+
+function getPlanPrice(planTier: PaidPlan, cycle: PaidBillingCycle): number {
+  return PLAN_PRICES_BRL[planTier][cycle === 'yearly' ? 'yearly' : 'monthly']
+}
+
+function asaasCycle(cycle: PaidBillingCycle): string {
+  return cycle === 'yearly' ? 'YEARLY' : 'MONTHLY'
+}
 
 export async function activateSubscription(data: {
   billingType: 'BOLETO' | 'CREDIT_CARD' | 'PIX'
-  planTier: 'lite' | 'elite' | 'pro'
+  planTier: PaidPlan
+  billingCycle: PaidBillingCycle
 }): Promise<{ success: boolean; error?: string }> {
   try {
     const { tenant } = await getTenant()
@@ -51,17 +64,9 @@ export async function activateSubscription(data: {
         .where(eq(tenants.id, tenant.id))
     }
 
-    // Update plan tier if changed
-    const planTier = data.planTier
-    if (planTier !== tenant.planTier) {
-      await db
-        .update(tenants)
-        .set({ planTier, updatedAt: sql`now()` })
-        .where(eq(tenants.id, tenant.id))
-    }
-
     // Create subscription
-    const value = PLAN_PRICES_BRL[planTier]
+    const planTier = data.planTier
+    const value = getPlanPrice(planTier, data.billingCycle)
     const label = PLAN_LABELS[planTier]
 
     // Next due date: today + 1 day (gives time for payment)
@@ -73,19 +78,33 @@ export async function activateSubscription(data: {
       customer: asaasCustomerId,
       billingType: data.billingType,
       value,
-      cycle: 'MONTHLY',
-      description: `Controle.autos — Plano ${label}`,
-      externalReference: `tenant:${tenant.id}|type:subscription|plan:${planTier}`,
+      cycle: asaasCycle(data.billingCycle),
+      description: `Controle.autos — Plano ${label} (${data.billingCycle === 'yearly' ? 'anual' : 'mensal'})`,
+      externalReference: `tenant:${tenant.id}|type:subscription|plan:${planTier}|cycle:${data.billingCycle}`,
       nextDueDate,
     })
+
+    // Calculate next renewal date based on billing cycle
+    const renewalDate = new Date(subscription.nextDueDate)
+    if (data.billingCycle === 'yearly') {
+      renewalDate.setFullYear(renewalDate.getFullYear() + 1)
+    } else {
+      renewalDate.setDate(renewalDate.getDate() + 30)
+    }
 
     await db
       .update(tenants)
       .set({
+        planTier,
+        billingCycle: data.billingCycle,
         asaasSubscriptionId: subscription.id,
         subscriptionStatus: 'pending',
         billingType: data.billingType,
-        subscriptionNextDueDate: new Date(subscription.nextDueDate),
+        subscriptionNextDueDate: renewalDate,
+        // Clear trial fields
+        trialEndsAt: null,
+        trialGracePeriodEndsAt: null,
+        dataRetentionDeadline: null,
         updatedAt: sql`now()`,
       })
       .where(eq(tenants.id, tenant.id))
@@ -144,7 +163,8 @@ export async function cancelSubscriptionAction(): Promise<{
 
 export async function reactivateSubscription(data: {
   billingType: 'BOLETO' | 'CREDIT_CARD' | 'PIX'
-  planTier: 'lite' | 'elite' | 'pro'
+  planTier: PaidPlan
+  billingCycle: PaidBillingCycle
 }): Promise<{ success: boolean; error?: string }> {
   try {
     const { tenant } = await getTenant()
@@ -154,7 +174,7 @@ export async function reactivateSubscription(data: {
     }
 
     const planTier = data.planTier
-    const value = PLAN_PRICES_BRL[planTier]
+    const value = getPlanPrice(planTier, data.billingCycle)
     const label = PLAN_LABELS[planTier]
 
     // Use the current period end as next due date (or tomorrow if already passed)
@@ -170,9 +190,9 @@ export async function reactivateSubscription(data: {
       customer: tenant.asaasCustomerId,
       billingType: data.billingType,
       value,
-      cycle: 'MONTHLY',
-      description: `Controle.autos — Plano ${label}`,
-      externalReference: `tenant:${tenant.id}|type:subscription|plan:${planTier}`,
+      cycle: asaasCycle(data.billingCycle),
+      description: `Controle.autos — Plano ${label} (${data.billingCycle === 'yearly' ? 'anual' : 'mensal'})`,
+      externalReference: `tenant:${tenant.id}|type:subscription|plan:${planTier}|cycle:${data.billingCycle}`,
       nextDueDate,
     })
 
@@ -181,6 +201,7 @@ export async function reactivateSubscription(data: {
       .set({
         asaasSubscriptionId: subscription.id,
         planTier,
+        billingCycle: data.billingCycle,
         billingType: data.billingType,
         cancelsAt: null,
         subscriptionNextDueDate: new Date(subscription.nextDueDate),
@@ -228,8 +249,14 @@ function calculateProration(
 }
 
 export async function changePlanAction(data: {
-  planTier: 'lite' | 'elite' | 'pro'
-}): Promise<{ success: boolean; error?: string; scheduled?: boolean; proratedValue?: number; proratedInvoiceUrl?: string | null }> {
+  planTier: PaidPlan
+}): Promise<{
+  success: boolean
+  error?: string
+  scheduled?: boolean
+  proratedValue?: number
+  proratedInvoiceUrl?: string | null
+}> {
   try {
     const { tenant } = await getTenant()
 
@@ -245,8 +272,9 @@ export async function changePlanAction(data: {
       return { success: false, error: 'Cliente Asaas não encontrado' }
     }
 
-    const currentPrice = PLAN_PRICES_BRL[tenant.planTier]
-    const newPrice = PLAN_PRICES_BRL[data.planTier]
+    const currentCycle = (tenant.billingCycle === 'yearly' ? 'yearly' : 'monthly') as PaidBillingCycle
+    const currentPrice = getPlanPrice(tenant.planTier as PaidPlan, currentCycle)
+    const newPrice = getPlanPrice(data.planTier, currentCycle)
     const isUpgrade = newPrice > currentPrice
 
     if (isUpgrade) {
@@ -280,6 +308,8 @@ export async function changePlanAction(data: {
         .set({
           planTier: data.planTier,
           pendingPlanTier: null,
+          // Update plate search limit for new plan
+          plateSearchesLimit: data.planTier === 'turbo' ? 60 : 20,
           updatedAt: sql`now()`,
         })
         .where(eq(tenants.id, tenant.id))

@@ -30,17 +30,6 @@ export default function SignupPage() {
 
         <form action={formAction} className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
-            <span className={labelClass}>Nome</span>
-            <input
-              className={inputClass}
-              type="text"
-              name="name"
-              placeholder="Seu nome"
-              required
-            />
-          </label>
-
-          <label className="flex flex-col gap-1">
             <span className={labelClass}>Email</span>
             <input
               className={inputClass}

@@ -1,9 +1,15 @@
 import type { PlanTier, CreditOperationType } from '@/types'
 
 export const PLAN_MONTHLY_CREDITS: Record<PlanTier, number> = {
-  lite: 10,
-  elite: 30,
-  pro: 70,
+  test_drive: 0,
+  start: 5,
+  turbo: 50,
+}
+
+export const PLAN_INITIAL_TOPUP_CREDITS: Record<PlanTier, number> = {
+  test_drive: 1,
+  start: 10,
+  turbo: 0,
 }
 
 export const CREDIT_COSTS: Partial<Record<CreditOperationType, number>> = {

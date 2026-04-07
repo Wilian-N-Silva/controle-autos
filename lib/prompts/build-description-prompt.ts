@@ -1,5 +1,5 @@
 import type { Vehicle } from '@/types'
-import { vehicleDescriptionPromptV2 as prompt } from './vehicleDescription.v2'
+import { vehicleDescriptionPromptV3 as prompt } from './vehicleDescription.v3'
 
 export function buildDescriptionPrompt(vehicle: Vehicle): {
   system: string
@@ -34,6 +34,10 @@ export function buildDescriptionPrompt(vehicle: Vehicle): {
   const rulesBlock = prompt.constraints.hardRules.join('\n')
   const bannedBlock = prompt.constraints.bannedWords.join(', ')
 
+  // Pick a random editorial angle
+  const randomAngle =
+    prompt.angles[Math.floor(Math.random() * prompt.angles.length)]
+
   const userPrompt = `AdDescription_Data:
 ${JSON.stringify(adData, null, 2)}
 
@@ -53,7 +57,9 @@ Palavras proibidas: ${bannedBlock}
 
 Formatação de preço: ${prompt.priceFormatting.instruction} (ex: ${prompt.priceFormatting.example.input} → ${prompt.priceFormatting.example.output})
 
-Máximo ${prompt.outputFormat.maxCharacters} caracteres. Texto corrido, sem quebras de linha.`
+Máximo ${prompt.outputFormat.maxCharacters} caracteres. Texto corrido, sem quebras de linha.
+
+Ângulo desta descrição: ${randomAngle}`
 
   return {
     system: prompt.system,

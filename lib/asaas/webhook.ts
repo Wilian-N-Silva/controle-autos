@@ -123,9 +123,10 @@ export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
     // Apply pending downgrade if scheduled
     const activePlanTier = tenant.pendingPlanTier ?? tenant.planTier
 
-    // Calculate next billing date from payment due date (+30 days)
+    // Calculate next billing date based on billing cycle
     const nextDueDate = new Date(payment.dueDate)
-    nextDueDate.setDate(nextDueDate.getDate() + 30)
+    const daysToAdd = tenant.billingCycle === 'yearly' ? 365 : 30
+    nextDueDate.setDate(nextDueDate.getDate() + daysToAdd)
 
     await db
       .update(tenants)
@@ -135,6 +136,9 @@ export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
         pendingPlanTier: null,
         subscriptionNextDueDate: nextDueDate,
         lastPaymentConfirmedAt: sql`now()`,
+        // Reset plate search quota on payment
+        plateSearchesUsed: 0,
+        plateSearchCycleStart: sql`now()`,
         updatedAt: sql`now()`,
       })
       .where(eq(tenants.id, tenant.id))

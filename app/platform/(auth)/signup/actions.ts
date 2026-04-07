@@ -1,30 +1,36 @@
 'use server'
 
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { auth } from '@/lib/auth'
+import { db } from '@/db'
+import { onboardingState } from '@/db/schema'
 
 export async function signup(formData: FormData) {
-  const supabase = await createClient()
-
   const email = formData.get('email') as string
   const password = formData.get('password') as string
-  const name = formData.get('name') as string
 
-  if (!email || !password || !name) {
+  if (!email || !password) {
     return { error: 'Preencha todos os campos' }
   }
 
-  const { error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { name },
-    },
-  })
-
-  if (error) {
-    return { error: error.message }
+  let result
+  try {
+    result = await auth.api.signUpEmail({
+      body: { email, password, name: email.split('@')[0] },
+    })
+  } catch {
+    return { error: 'Não foi possível criar a conta.' }
   }
+
+  if (!result?.user) {
+    return { error: 'Não foi possível criar a conta.' }
+  }
+
+  // Create onboarding state for the new user (starts at step 1)
+  await db
+    .insert(onboardingState)
+    .values({ userId: result.user.id, currentStep: 1 })
+    .onConflictDoNothing()
 
   redirect('/onboarding')
 }

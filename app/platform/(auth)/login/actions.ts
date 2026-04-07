@@ -2,11 +2,9 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { auth } from '@/lib/auth'
 
 export async function login(formData: FormData) {
-  const supabase = await createClient()
-
   const email = formData.get('email') as string
   const password = formData.get('password') as string
 
@@ -14,12 +12,16 @@ export async function login(formData: FormData) {
     return { error: 'Preencha todos os campos' }
   }
 
-  const { error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  })
+  let result
+  try {
+    result = await auth.api.signInEmail({
+      body: { email, password },
+    })
+  } catch {
+    return { error: 'Email ou senha incorretos' }
+  }
 
-  if (error) {
+  if (!result?.user) {
     return { error: 'Email ou senha incorretos' }
   }
 

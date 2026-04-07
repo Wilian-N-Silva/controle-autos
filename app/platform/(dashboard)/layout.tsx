@@ -3,11 +3,18 @@ import { Inter } from 'next/font/google'
 import '../../globals.css'
 import Sidebar from '@/app/components/sidebar'
 import DashBoardHeader from '@/app/components/DashboardHeader'
-import { createClient } from '@/lib/supabase/server'
+import UpgradeBanner from '@/app/components/upgrade-banner'
+import FirstVehicleBanner from '@/app/components/first-vehicle-banner'
+import CompleteProfileBanner from '@/app/components/complete-profile-banner'
+import { TenantProvider } from '@/lib/contexts/tenant-context'
+import { headers } from 'next/headers'
+import { auth } from '@/lib/auth'
 import { db } from '@/db'
-import { tenants } from '@/db/schema'
+import { tenants, onboardingState } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { redirect } from 'next/navigation'
+import { getEntitlements } from '@/lib/entitlements'
+import { isReadOnly, getTrialDaysRemaining } from '@/lib/entitlements'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -24,31 +31,62 @@ export default async function DashboardLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
 
-  if (!user) {
+  if (!session?.user) {
     redirect('/login')
   }
 
   const tenant = await db.query.tenants.findFirst({
-    where: eq(tenants.ownerId, user.id),
-    columns: { id: true },
+    where: eq(tenants.ownerId, session.user.id),
   })
 
   if (!tenant) {
+    // Check if onboarding is in progress
+    const onboarding = await db.query.onboardingState.findFirst({
+      where: eq(onboardingState.userId, session.user.id),
+      columns: { completedAt: true },
+    })
+
+    // No tenant and no onboarding, or onboarding not complete → redirect to onboarding
+    if (!onboarding || !onboarding.completedAt) {
+      redirect('/onboarding')
+    }
+
+    // Onboarding complete but no tenant (shouldn't happen) — redirect to onboarding
     redirect('/onboarding')
   }
 
+  // If onboarding not completed, redirect back
+  if (!tenant.onboardingCompletedAt) {
+    redirect('/onboarding')
+  }
+
+  const readOnly = isReadOnly(tenant)
+  const entitlements = getEntitlements(tenant.planTier)
+  const trialDaysRemaining = getTrialDaysRemaining(tenant)
+
   return (
-    <div className={`${inter.className} bg-nocturne-950 bg-cover flex h-dvh`}>
-      <Sidebar />
-      <div className="flex flex-col w-full p-6 gap-8">
-        <DashBoardHeader />
-        <div className="h-full w-full">{children}</div>
+    <TenantProvider
+      value={{
+        tenant,
+        isReadOnly: readOnly,
+        entitlements,
+        trialDaysRemaining,
+      }}
+    >
+      <div className={`${inter.className} bg-nocturne-950 bg-cover flex h-dvh`}>
+        <Sidebar />
+        <div className="flex flex-col w-full p-6 gap-4">
+          <DashBoardHeader />
+          <UpgradeBanner />
+          <FirstVehicleBanner />
+          <CompleteProfileBanner />
+          <div className="h-full w-full">{children}</div>
+        </div>
       </div>
-    </div>
+    </TenantProvider>
   )
 }

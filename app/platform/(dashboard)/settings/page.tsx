@@ -4,6 +4,7 @@ import { eq, sql } from 'drizzle-orm'
 import { getTenant } from '@/lib/auth/get-tenant'
 import { getDomains } from './domains-actions'
 import { getPaymentLink } from './billing-actions'
+import ProfileSection from './profile-section'
 import TrackingTagsSection from './tracking-tags-section'
 import DomainsSection from './domains-section'
 import BillingSection from './billing-section'
@@ -37,6 +38,7 @@ export default async function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-8 max-w-3xl">
+      <ProfileSection tenant={tenant} />
       <BillingSection tenant={tenant} paymentLink={paymentLink} />
       <TrackingTagsSection config={config} />
       <DomainsSection domains={domains} />

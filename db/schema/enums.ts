@@ -2,7 +2,17 @@ import { pgEnum } from 'drizzle-orm/pg-core'
 
 // --- Tenant ---
 
-export const planTierEnum = pgEnum('plan_tier', ['lite', 'elite', 'pro'])
+export const planTierEnum = pgEnum('plan_tier', [
+  'test_drive',
+  'start',
+  'turbo',
+])
+
+export const billingCycleEnum = pgEnum('billing_cycle', [
+  'trial',
+  'monthly',
+  'yearly',
+])
 
 export const subscriptionStatusEnum = pgEnum('subscription_status', [
   'trialing',

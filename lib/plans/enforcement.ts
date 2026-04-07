@@ -2,7 +2,8 @@ import { db } from '@/db'
 import { vehicles } from '@/db/schema'
 import { eq, and, inArray, count } from 'drizzle-orm'
 import { PLAN_VEHICLE_LIMITS } from './constants'
-import type { PlanTier } from '@/types'
+import { assertNotReadOnly } from '@/lib/entitlements/trial'
+import type { PlanTier, Tenant } from '@/types'
 
 export type VehicleCapacity = {
   current: number
@@ -38,12 +39,14 @@ export async function getVehicleCapacity(
 
 export async function assertCanAddVehicle(
   tenantId: string,
-  planTier: PlanTier,
+  tenant: Pick<Tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>,
 ): Promise<void> {
-  const { canAdd, limit } = await getVehicleCapacity(tenantId, planTier)
+  assertNotReadOnly(tenant)
+
+  const { canAdd, limit } = await getVehicleCapacity(tenantId, tenant.planTier)
   if (!canAdd) {
     throw new Error(
-      `Limite de ${limit} veículos atingido para o plano ${planTier}. Faça upgrade para adicionar mais.`,
+      `Limite de ${limit} veículos atingido para o plano ${tenant.planTier}. Faça upgrade para adicionar mais.`,
     )
   }
 }

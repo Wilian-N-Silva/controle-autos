@@ -1,7 +1,8 @@
-import { PlusIcon } from 'lucide-react'
+import { PlusIcon, SearchIcon } from 'lucide-react'
 import { getVehicles } from './actions'
 import { getTenant } from '@/lib/auth/get-tenant'
 import { getVehicleCapacity } from '@/lib/plans'
+import { getPlateSearchBalance, isReadOnly } from '@/lib/entitlements'
 import VehicleListClient from './vehicle-list-client'
 import Button from '@/app/components/button'
 
@@ -11,6 +12,8 @@ export default async function VehiclesPage() {
     getTenant(),
   ])
   const capacity = await getVehicleCapacity(tenant.id, tenant.planTier)
+  const plateBalance = getPlateSearchBalance(tenant)
+  const readOnly = isReadOnly(tenant)
 
   return (
     <div className="flex flex-col gap-6">
@@ -20,8 +23,16 @@ export default async function VehiclesPage() {
           <span className="text-sm text-white/40">
             {capacity.current} / {capacity.limit}
           </span>
+          <span className="text-sm text-white/30 flex items-center gap-1">
+            <SearchIcon className="w-3.5 h-3.5" />
+            {plateBalance.remaining} buscas
+          </span>
         </div>
-        {capacity.canAdd ? (
+        {readOnly ? (
+          <Button href="/settings" size="sm" variant="secondary">
+            Fazer upgrade
+          </Button>
+        ) : capacity.canAdd ? (
           <Button href="/vehicles/new" size="sm" icon={<PlusIcon className="w-4 h-4" />}>
             Novo veículo
           </Button>

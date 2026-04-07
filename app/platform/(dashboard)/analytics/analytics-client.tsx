@@ -75,7 +75,7 @@ export default function AnalyticsClient({ initialData, initialPeriod }: Props) {
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <StatCard icon={<Eye className="w-5 h-5 text-blue-400" />} label="Visitas à loja" value={s.storeViews} />
+        <StatCard icon={<Eye className="w-5 h-5 text-blue-400" />} label="Visitas à unidade" value={s.storeViews} />
         <StatCard icon={<Car className="w-5 h-5 text-green-400" />} label="Veículos vistos" value={s.vehicleViews} />
         <StatCard icon={<MessageCircle className="w-5 h-5 text-emerald-400" />} label="Cliques WhatsApp" value={s.whatsappClicks} />
         <StatCard icon={<Phone className="w-5 h-5 text-sky-400" />} label="Cliques telefone" value={s.phoneClicks} />

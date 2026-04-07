@@ -1,7 +1,7 @@
 'use server'
 
 import { db } from '@/db'
-import { vehicles } from '@/db/schema'
+import { tenants, vehicles } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
 import { vehicleInsertSchema } from '@/lib/schemas/vehicle-insert'
 import {
@@ -10,7 +10,8 @@ import {
   generateTitle,
 } from '@/lib/utils/vehicle'
 import { assertCanAddVehicle } from '@/lib/plans'
-import { eq, and, desc } from 'drizzle-orm'
+import { assertNotReadOnly } from '@/lib/entitlements'
+import { eq, and, desc, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import type { VehicleInsert, VehicleStatus } from '@/types'
@@ -18,7 +19,7 @@ import type { VehicleInsert, VehicleStatus } from '@/types'
 export async function createVehicle(data: Partial<VehicleInsert>) {
   const { tenant } = await getTenant()
 
-  await assertCanAddVehicle(tenant.id, tenant.planTier)
+  await assertCanAddVehicle(tenant.id, tenant)
 
   const parsed = vehicleInsertSchema.parse(data)
 
@@ -42,6 +43,14 @@ export async function createVehicle(data: Partial<VehicleInsert>) {
     })
     .returning({ id: vehicles.id })
 
+  // Track first vehicle registration for onboarding
+  if (!tenant.firstVehicleRegistered) {
+    await db
+      .update(tenants)
+      .set({ firstVehicleRegistered: true, updatedAt: sql`now()` })
+      .where(eq(tenants.id, tenant.id))
+  }
+
   revalidatePath('/vehicles')
   redirect(`/vehicles/${vehicle.id}`)
 }
@@ -51,6 +60,7 @@ export async function updateVehicle(
   data: Partial<VehicleInsert>,
 ) {
   const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
 
   const existing = await db.query.vehicles.findFirst({
     where: and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)),
@@ -100,7 +110,7 @@ export async function updateVehicleStatus(id: string, status: VehicleStatus) {
     ['available', 'reserved'].includes(status) &&
     ['sold', 'hidden'].includes(existing.status)
   if (reactivating) {
-    await assertCanAddVehicle(tenant.id, tenant.planTier)
+    await assertCanAddVehicle(tenant.id, tenant)
   }
 
   await db
@@ -114,6 +124,7 @@ export async function updateVehicleStatus(id: string, status: VehicleStatus) {
 
 export async function deleteVehicle(id: string) {
   const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
 
   await db
     .delete(vehicles)

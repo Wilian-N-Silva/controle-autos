@@ -88,9 +88,9 @@ export default function Sidebar() {
         <CreditBadge />
         <div className="flex flex-col gap-6 rounded-3xl p-6 bg-nocturne-800">
           <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-xl">Seja Pro</h3>
+            <h3 className="font-bold text-xl">Seja Turbo</h3>
             <p className="text-sm">
-              Contrate o plano Pro agora e tenha mais benefícios
+              Contrate o plano Turbo e tenha mais benefícios
             </p>
           </div>
           <Button className="w-full" variant="secondary" href="/settings">
