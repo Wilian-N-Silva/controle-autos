@@ -132,6 +132,13 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL('/login', request.url))
     }
 
+    // Admin routes → rewrite to /platform/admin/...
+    if (pathname.startsWith('/admin')) {
+      return NextResponse.rewrite(
+        new URL(`/platform${pathname}`, request.url),
+      )
+    }
+
     if (pathname === '/') {
       return NextResponse.rewrite(new URL('/platform', request.url))
     }

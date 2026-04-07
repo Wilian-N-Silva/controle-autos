@@ -15,6 +15,11 @@ async function seed() {
 
   console.log('Seeding database...')
 
+  // Promote all existing dev users to admin
+  await client`UPDATE "user" SET role = 'admin' WHERE role = 'user'`.catch(() => {
+    console.log('No users to promote (table may not exist yet)')
+  })
+
   // Create dev tenant
   const [tenant] = await db
     .insert(schema.tenants)
