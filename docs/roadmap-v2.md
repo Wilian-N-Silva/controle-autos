@@ -1,6 +1,6 @@
 # Roadmap V2 — controle.autos
 
-**Date:** 2026-04-07
+**Date:** 2026-04-07 (updated)
 **Context:** Phases 0–8 and 10 complete. This roadmap covers all remaining work, organized by priority and value.
 
 ---
@@ -18,6 +18,8 @@
 | 15 | Custom Domains | **YES** | Blocked |
 | -- | Backlog | | Deferred indefinitely |
 
+**Note:** Phase 11 includes the Central de Ajuda (Help Center) as a day-one launch requirement.
+
 ---
 
 ## Phase 11 — Production Readiness
@@ -27,9 +29,29 @@
 **Priority:** Critical
 **Needs Vercel:** No
 
-Without these, the app cannot run reliably on Vercel or any serverless host.
+Without these, the app cannot launch.
 
-### 11.1 — Photo storage migration to Cloudflare R2
+### 11.1 — Central de Ajuda (Help Center)
+
+**Why critical:** Day-one requirement per PRD. Target audience has low digital maturity — structured help articles reduce support load, improve onboarding completion, and prevent churn from confusion.
+
+**PRD:** `docs/PRD_Central_de_Ajuda_controleautos.md`
+
+**Scope:**
+1. MDX content system — `content/help/` directory with frontmatter-based articles
+2. Help routes at `/ajuda`, `/ajuda/[categoria]`, `/ajuda/[categoria]/[slug]` (root domain, marketing layout)
+3. Category definitions in `lib/help/categories.ts`
+4. Article reader utilities in `lib/help/articles.ts` (filesystem-based, no DB)
+5. Custom MDX components: `<Callout>`, `<Steps>`, `<Video>`, `<RelatedArticles>`
+6. Client-side search via JSON index
+7. SEO metadata per article
+8. 8 launch articles (5 essential + 3 secondary)
+9. Contextual links from dashboard sidebar, banners, and settings
+
+**Dependencies:** `next-mdx-remote`, `gray-matter`
+**Effort:** Medium
+
+### 11.2 — Photo storage migration to Cloudflare R2
 
 **Why critical:** Vercel has ephemeral filesystem — `public/uploads/` won't persist across deploys or function invocations. Every photo uploaded today is lost on redeploy.
 
@@ -45,7 +67,7 @@ Without these, the app cannot run reliably on Vercel or any serverless host.
 **Dependency:** `@aws-sdk/client-s3`
 **Effort:** Small-medium
 
-### 11.2 — Credit renewal automation
+### 11.3 — Credit renewal automation
 
 **Why critical:** Without this, monthly AI credits never reset. Tenants on Start/Turbo would run out of credits permanently after month 1.
 
@@ -60,7 +82,7 @@ Without these, the app cannot run reliably on Vercel or any serverless host.
 
 **Effort:** Small
 
-### 11.3 — Debug console.log cleanup
+### 11.4 — Debug console.log cleanup
 
 **Why:** Billing webhook route (`lib/asaas/webhook.ts`) and proration calculation have debug logs that shouldn't be in production.
 
@@ -279,7 +301,7 @@ Items explicitly deferred as premature or unnecessary for current stage.
 | Plan & pricing management in DB | Constants in code are simpler, admin can request changes | 10+ plan configurations or frequent pricing experiments |
 | Feature flags / system config | No need — feature surface is small enough to manage in code | 20+ tenants with different feature needs |
 | Reserved slugs management in DB | Hardcoded array in middleware works fine | Need to update reserved list frequently without deploys |
-| Central de ajuda (CMS) | Separate initiative, needs its own PRD and design | Post-launch, when support volume justifies it |
+| ~~Central de ajuda (CMS)~~ | ~~Moved to Phase 11.1~~ — MDX-first, no CMS needed for launch | — |
 | Prompt versioning / A/B testing | Current Prompt V3 is working well | Need data-driven prompt optimization |
 | Enterprise plan | No market demand yet | Large dealership groups show interest |
 | Referral program | Premature growth hack | Post product-market fit |
@@ -301,10 +323,11 @@ Items explicitly deferred as premature or unnecessary for current stage.
 ## Execution order summary
 
 ```
-Phase 11  Production Readiness     ← DO FIRST (deploy blocker)
-  ├── 11.1  R2 photo storage
-  ├── 11.2  Credit renewal cron
-  └── 11.3  Debug log cleanup
+Phase 11  Production Readiness     ← DO FIRST (launch blocker)
+  ├── 11.1  Central de Ajuda (Help Center)
+  ├── 11.2  R2 photo storage
+  ├── 11.3  Credit renewal cron
+  └── 11.4  Debug log cleanup
 
 Phase 12  Communications           ← HIGH VALUE (tenant engagement)
   ├── 12.1  Resend integration
