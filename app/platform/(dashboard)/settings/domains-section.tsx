@@ -11,8 +11,13 @@ import {
   AlertCircleIcon,
   LoaderIcon,
   LockIcon,
+  ExternalLinkIcon,
 } from 'lucide-react'
 import type { TenantDomain } from '@/types'
+
+const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+const helpUrl = `${protocol}://ajuda.${rootDomain}/settings/dominio-personalizado`
 
 const inputClass =
   'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500'
@@ -111,6 +116,15 @@ export default function DomainsSection({
             </p>
           </div>
         </div>
+        <a
+          href={helpUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300 transition-colors"
+        >
+          <ExternalLinkIcon className="w-3.5 h-3.5" />
+          Saiba como configurar um dominio personalizado
+        </a>
       </section>
     )
   }
@@ -127,6 +141,15 @@ export default function DomainsSection({
             Addon disponivel — R$29,90/mes
           </p>
         )}
+        <a
+          href={helpUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white/60 transition-colors mt-1"
+        >
+          <ExternalLinkIcon className="w-3 h-3" />
+          Como configurar
+        </a>
       </div>
 
       <form onSubmit={handleAdd} className="flex gap-2">

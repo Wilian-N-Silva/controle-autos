@@ -1,0 +1,110 @@
+---
+title: "Como configurar um dominio personalizado"
+description: "Aprenda a conectar seu proprio dominio (ex: www.minhaloja.com.br) a sua vitrine no Controle.autos"
+category: "settings"
+categoryLabel: "Configuracoes"
+order: 1
+relatedArticles:
+  - "billing/planos-e-precos"
+  - "billing/alterar-plano"
+updatedAt: "2026-04-08"
+---
+
+Voce pode usar seu proprio dominio para que seus clientes acessem sua vitrine diretamente, sem o endereco `.controle.autos`. Por exemplo: **www.minhaloja.com.br** em vez de **minhaloja.controle.autos**.
+
+<Callout type="info">
+  Dominio personalizado esta disponivel nos planos **Start** (como addon) e **Turbo** (incluso). No plano Test Drive, essa funcionalidade esta bloqueada.
+</Callout>
+
+## O que voce vai precisar
+
+- Acesso ao **painel de DNS** do seu provedor de dominio (onde voce registrou o dominio)
+- O dominio ja registrado (ex: minhaloja.com.br)
+
+<Callout type="tip">
+  Voce **nao precisa** transferir seu dominio nem alterar os Nameservers (NS). Basta adicionar registros DNS no seu provedor atual.
+</Callout>
+
+## Passo a passo
+
+<Steps>
+  <span>Acesse **Configuracoes** no painel do Controle.autos</span>
+  <span>Vá ate a secao **Dominio personalizado**</span>
+  <span>Digite seu dominio (ex: `www.minhaloja.com.br`) e clique em **Adicionar**</span>
+  <span>Clique em **Verificar agora** para ver os registros DNS necessarios</span>
+  <span>Acesse o painel do seu provedor de dominio e adicione os registros indicados</span>
+  <span>Volte ao Controle.autos e clique em **Verificar agora** novamente</span>
+</Steps>
+
+## Configurando o DNS
+
+Apos adicionar o dominio no Controle.autos, voce vai precisar criar registros DNS no painel do seu provedor. O tipo de registro depende do formato do seu dominio:
+
+### Usando subdominio (recomendado)
+
+Se voce quer usar **www.minhaloja.com.br** ou **loja.minhaloja.com.br**:
+
+| Tipo | Nome | Valor |
+|------|------|-------|
+| CNAME | `www` | `cname.vercel-dns.com` |
+
+### Usando dominio raiz (apex)
+
+Se voce quer usar **minhaloja.com.br** diretamente (sem www):
+
+| Tipo | Nome | Valor |
+|------|------|-------|
+| A | `@` | `76.76.21.21` |
+
+<Callout type="tip">
+  Recomendamos usar o formato com **www** (subdominio), pois o registro CNAME e mais confiavel e compativel com todos os provedores de DNS.
+</Callout>
+
+## Onde configurar o DNS nos provedores mais comuns
+
+### Registro.br
+
+<Steps>
+  <span>Acesse **registro.br** e faca login</span>
+  <span>Clique no seu dominio</span>
+  <span>Va em **DNS** > **Editar zona**</span>
+  <span>Adicione o registro conforme a tabela acima</span>
+  <span>Salve as alteracoes</span>
+</Steps>
+
+### Cloudflare
+
+<Steps>
+  <span>Acesse o painel do Cloudflare e selecione seu dominio</span>
+  <span>Va em **DNS** > **Records**</span>
+  <span>Clique em **Add record**</span>
+  <span>Adicione o registro conforme a tabela acima</span>
+  <span>**Importante:** desative o proxy (nuvem laranja) — deixe como **DNS only** (nuvem cinza)</span>
+</Steps>
+
+### GoDaddy
+
+<Steps>
+  <span>Acesse sua conta GoDaddy e va em **Meus produtos**</span>
+  <span>Clique em **DNS** ao lado do seu dominio</span>
+  <span>Clique em **Adicionar** na secao de registros DNS</span>
+  <span>Adicione o registro conforme a tabela acima</span>
+</Steps>
+
+### Hostgator / Locaweb / Outros
+
+O processo e similar: encontre a secao de **Zona DNS** ou **Gerenciar DNS** no painel do seu provedor e adicione o registro indicado.
+
+## Quanto tempo demora?
+
+Alteracoes de DNS podem levar de **alguns minutos ate 48 horas** para propagar. Na maioria dos casos, funciona em menos de 1 hora.
+
+Voce pode clicar em **Verificar agora** a qualquer momento para checar se a propagacao ja foi concluida.
+
+## Posso usar mais de um dominio?
+
+No momento, cada unidade pode ter **um dominio personalizado** ativo. Se voce precisar trocar, remova o dominio atual antes de adicionar um novo.
+
+## O que acontece se eu fizer downgrade do plano?
+
+Se voce fizer downgrade para um plano que nao inclui dominio personalizado, o dominio sera **desativado** (nao removido). Seus clientes serao redirecionados para o endereco padrao (`suaunidade.controle.autos`). Ao fazer upgrade novamente, o dominio e reativado automaticamente.

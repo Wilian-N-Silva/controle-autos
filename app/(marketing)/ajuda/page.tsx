@@ -6,6 +6,7 @@ import {
   UsersIcon,
   SparklesIcon,
   CreditCardIcon,
+  GlobeIcon,
 } from 'lucide-react'
 import { HELP_CATEGORIES } from '@/lib/help/categories'
 import { getAllArticles } from '@/lib/help/articles'
@@ -22,6 +23,7 @@ const iconMap: Record<string, React.ReactNode> = {
   Car: <CarIcon className="w-6 h-6" />,
   Users: <UsersIcon className="w-6 h-6" />,
   Sparkles: <SparklesIcon className="w-6 h-6" />,
+  Globe: <GlobeIcon className="w-6 h-6" />,
   CreditCard: <CreditCardIcon className="w-6 h-6" />,
 }
 
