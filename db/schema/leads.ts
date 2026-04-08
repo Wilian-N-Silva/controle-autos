@@ -27,6 +27,8 @@ export const leads = pgTable('leads', {
   utmSource: text('utm_source'),
   utmMedium: text('utm_medium'),
   utmCampaign: text('utm_campaign'),
+  notes: text('notes'),
+  assignedTo: text('assigned_to'),
   metadata: jsonb('metadata'),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()

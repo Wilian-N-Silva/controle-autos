@@ -3,6 +3,8 @@
 import { db } from '@/db'
 import { creditLedger } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
+import { createPayment } from '@/lib/asaas/client'
+import { TOPUP_PACKAGES } from '@/lib/credits/topup-packages'
 import { eq, desc, and, gte, lt } from 'drizzle-orm'
 import { sql } from 'drizzle-orm'
 import type { CreditLedgerEntry } from '@/types'
@@ -73,4 +75,44 @@ export async function getCreditUsageChart(): Promise<DailyUsage[]> {
     date,
     ...data,
   }))
+}
+
+export async function purchaseTopup(
+  packageId: string,
+): Promise<{ success: boolean; invoiceUrl?: string | null; error?: string }> {
+  const { tenant } = await getTenant()
+
+  // Only Start and Turbo can purchase top-ups
+  if (tenant.planTier === 'test_drive') {
+    return { success: false, error: 'Recargas estão disponíveis apenas para planos Start e Turbo' }
+  }
+
+  if (!tenant.asaasCustomerId) {
+    return { success: false, error: 'Cliente de pagamento não encontrado. Ative uma assinatura primeiro.' }
+  }
+
+  const pkg = TOPUP_PACKAGES.find((p) => p.id === packageId)
+  if (!pkg) {
+    return { success: false, error: 'Pacote inválido' }
+  }
+
+  try {
+    const today = new Date().toISOString().split('T')[0]
+    const payment = await createPayment({
+      customer: tenant.asaasCustomerId,
+      billingType: tenant.billingType ?? 'PIX',
+      value: pkg.priceInCents / 100,
+      dueDate: today,
+      description: `Recarga de ${pkg.credits} créditos IA — Controle.autos`,
+      externalReference: `tenant:${tenant.id}|type:topup|credits:${pkg.credits}`,
+    })
+
+    return { success: true, invoiceUrl: payment.invoiceUrl }
+  } catch (err) {
+    console.error('[credits] topup purchase error:', err)
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : 'Erro ao criar pagamento',
+    }
+  }
 }

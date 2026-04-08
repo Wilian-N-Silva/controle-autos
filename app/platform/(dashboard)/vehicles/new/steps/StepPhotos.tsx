@@ -1,7 +1,7 @@
 import Button from '@/app/components/button'
 import type { VehicleInsert } from '@/types'
-import { useState, useRef } from 'react'
-import { StarIcon, TrashIcon, ArrowUpIcon, ArrowDownIcon } from 'lucide-react'
+import { useState, useRef, useCallback } from 'react'
+import { StarIcon, TrashIcon, GripVerticalIcon } from 'lucide-react'
 
 type StepPhotosProps = {
   onUpdate: (fields: Partial<VehicleInsert>) => void
@@ -22,6 +22,9 @@ export default function StepPhotos({
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const dragItem = useRef<number | null>(null)
+  const dragOverItem = useRef<number | null>(null)
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null)
 
   async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files
@@ -76,23 +79,38 @@ export default function StepPhotos({
     })
   }
 
-  function moveUp(index: number) {
-    if (index === 0) return
-    setPhotos((prev) => {
-      const next = [...prev]
-      ;[next[index - 1], next[index]] = [next[index], next[index - 1]]
-      return next
-    })
-  }
+  const handleDragStart = useCallback((index: number) => {
+    dragItem.current = index
+  }, [])
 
-  function moveDown(index: number) {
-    if (index === photos.length - 1) return
+  const handleDragEnter = useCallback((index: number) => {
+    dragOverItem.current = index
+    setDragOverIndex(index)
+  }, [])
+
+  const handleDragEnd = useCallback(() => {
+    if (dragItem.current === null || dragOverItem.current === null) {
+      setDragOverIndex(null)
+      return
+    }
+    if (dragItem.current === dragOverItem.current) {
+      setDragOverIndex(null)
+      dragItem.current = null
+      dragOverItem.current = null
+      return
+    }
+
     setPhotos((prev) => {
       const next = [...prev]
-      ;[next[index], next[index + 1]] = [next[index + 1], next[index]]
+      const [dragged] = next.splice(dragItem.current!, 1)
+      next.splice(dragOverItem.current!, 0, dragged)
       return next
     })
-  }
+
+    dragItem.current = null
+    dragOverItem.current = null
+    setDragOverIndex(null)
+  }, [])
 
   function handleContinue() {
     onUpdate({
@@ -133,19 +151,31 @@ export default function StepPhotos({
             {photos.map((url, index) => (
               <div
                 key={url}
-                className="relative group rounded-lg overflow-hidden border border-white/10"
+                draggable
+                onDragStart={() => handleDragStart(index)}
+                onDragEnter={() => handleDragEnter(index)}
+                onDragEnd={handleDragEnd}
+                onDragOver={(e) => e.preventDefault()}
+                className={`relative group rounded-lg overflow-hidden border cursor-grab active:cursor-grabbing transition-all ${
+                  dragOverIndex === index
+                    ? 'border-blue-500 scale-105'
+                    : 'border-white/10'
+                }`}
               >
                 <img
                   src={url}
                   alt={`Foto ${index + 1}`}
-                  className="w-full aspect-square object-cover"
+                  className="w-full aspect-square object-cover pointer-events-none"
                 />
                 {index === 0 && (
                   <div className="absolute top-2 left-2 bg-yellow-500 text-black text-xs px-2 py-0.5 rounded-full font-medium">
                     Capa
                   </div>
                 )}
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <GripVerticalIcon className="w-4 h-4 text-white drop-shadow-md" />
+                </div>
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center gap-2 p-2">
                   {index !== 0 && (
                     <button
                       type="button"
@@ -154,26 +184,6 @@ export default function StepPhotos({
                       title="Definir como capa"
                     >
                       <StarIcon className="w-4 h-4" />
-                    </button>
-                  )}
-                  {index > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => moveUp(index)}
-                      className="p-1.5 rounded-full bg-white/20 hover:bg-white/40 transition-colors"
-                      title="Mover para cima"
-                    >
-                      <ArrowUpIcon className="w-4 h-4" />
-                    </button>
-                  )}
-                  {index < photos.length - 1 && (
-                    <button
-                      type="button"
-                      onClick={() => moveDown(index)}
-                      className="p-1.5 rounded-full bg-white/20 hover:bg-white/40 transition-colors"
-                      title="Mover para baixo"
-                    >
-                      <ArrowDownIcon className="w-4 h-4" />
                     </button>
                   )}
                   <button

@@ -1,7 +1,9 @@
 import { getCreditHistory, getCreditUsageChart } from './actions'
 import { getCreditBalance } from '../vehicles/actions-ai'
+import { getTenant } from '@/lib/auth/get-tenant'
 import { Sparkles } from 'lucide-react'
 import CreditChart from './credit-chart'
+import TopupSection from './topup-section'
 
 const OPERATION_LABELS: Record<string, string> = {
   monthly_renewal: 'Renovação mensal',
@@ -12,10 +14,11 @@ const OPERATION_LABELS: Record<string, string> = {
 }
 
 export default async function CreditsPage() {
-  const [balance, history, chartData] = await Promise.all([
+  const [balance, history, chartData, { tenant }] = await Promise.all([
     getCreditBalance(),
     getCreditHistory(),
     getCreditUsageChart(),
+    getTenant(),
   ])
 
   return (
@@ -39,6 +42,12 @@ export default async function CreditsPage() {
           <span className="text-xs text-white/40">Avulso</span>
           <span className="text-2xl font-bold">{balance.topup}</span>
         </div>
+      </div>
+
+      {/* Top-up purchase */}
+      <div className="flex flex-col gap-2">
+        <h2 className="text-sm text-white/40">Comprar créditos</h2>
+        <TopupSection planTier={tenant.planTier} />
       </div>
 
       {/* Usage chart */}

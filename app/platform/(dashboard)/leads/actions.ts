@@ -35,3 +35,23 @@ export async function updateLeadStatus(leadId: string, status: LeadStatus) {
     .where(and(eq(leads.id, leadId), eq(leads.tenantId, tenant.id)))
   revalidatePath('/leads')
 }
+
+export async function updateLeadNotes(leadId: string, notes: string) {
+  const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
+  await db
+    .update(leads)
+    .set({ notes: notes.trim() || null, updatedAt: new Date() })
+    .where(and(eq(leads.id, leadId), eq(leads.tenantId, tenant.id)))
+  revalidatePath('/leads')
+}
+
+export async function updateLeadAssignment(leadId: string, assignedTo: string) {
+  const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
+  await db
+    .update(leads)
+    .set({ assignedTo: assignedTo.trim() || null, updatedAt: new Date() })
+    .where(and(eq(leads.id, leadId), eq(leads.tenantId, tenant.id)))
+  revalidatePath('/leads')
+}
