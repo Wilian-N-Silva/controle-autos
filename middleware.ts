@@ -136,9 +136,10 @@ export async function middleware(request: NextRequest) {
 
   // Reserved subdomains — rewrite to root-level routes
   if (subdomain === 'ajuda') {
-    // Links already include /ajuda prefix — avoid doubling it
+    // Strip /ajuda prefix from URL so it stays clean (redirect, not rewrite)
     if (pathname.startsWith('/ajuda')) {
-      return NextResponse.rewrite(new URL(pathname, request.url))
+      const cleanPath = pathname.replace(/^\/ajuda/, '') || '/'
+      return NextResponse.redirect(new URL(cleanPath, request.url))
     }
     return NextResponse.rewrite(new URL(`/ajuda${pathname === '/' ? '' : pathname}`, request.url))
   }
