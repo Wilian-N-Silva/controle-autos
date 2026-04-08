@@ -8,9 +8,18 @@ import ProfileSection from './profile-section'
 import TrackingTagsSection from './tracking-tags-section'
 import DomainsSection from './domains-section'
 import BillingSection from './billing-section'
+import SettingsTabs from './settings-tabs'
+import type { SettingsTab } from './settings-tabs'
 import type { TenantConfig } from '@/types'
 
-export default async function SettingsPage() {
+type Props = {
+  searchParams: Promise<Record<string, string | undefined>>
+}
+
+export default async function SettingsPage({ searchParams }: Props) {
+  const params = await searchParams
+  const activeTab = (params.tab ?? 'loja') as SettingsTab
+
   let { tenant } = await getTenant()
 
   // Auto-expire: if cancelsAt has passed, finalize cancellation
@@ -37,11 +46,14 @@ export default async function SettingsPage() {
   ])
 
   return (
-    <div className="flex flex-col gap-8 max-w-3xl">
-      <ProfileSection tenant={tenant} />
-      <BillingSection tenant={tenant} paymentLink={paymentLink} />
-      <TrackingTagsSection config={config} />
-      <DomainsSection domains={domains} />
+    <div className="flex flex-col max-w-3xl">
+      <SettingsTabs active={activeTab} />
+      {activeTab === 'loja' && <ProfileSection tenant={tenant} />}
+      {activeTab === 'assinatura' && (
+        <BillingSection tenant={tenant} paymentLink={paymentLink} />
+      )}
+      {activeTab === 'integracoes' && <TrackingTagsSection config={config} />}
+      {activeTab === 'dominio' && <DomainsSection domains={domains} />}
     </div>
   )
 }

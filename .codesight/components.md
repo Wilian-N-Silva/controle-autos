@@ -52,8 +52,9 @@
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
-- **SettingsPage** — `app\platform\(dashboard)\settings\page.tsx`
+- **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
+- **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`

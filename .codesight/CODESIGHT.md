@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 8 routes | 4 models | 104 components | 62 lib files | 23 env vars | 4 middleware | 190 import links
-> **Token savings:** this file is ~6.900 tokens. Without it, AI exploration would cost ~68.800 tokens. **Saves ~61.900 tokens per conversation.**
+> 8 routes | 4 models | 105 components | 62 lib files | 23 env vars | 4 middleware | 192 import links
+> **Token savings:** this file is ~6.900 tokens. Without it, AI exploration would cost ~69.100 tokens. **Saves ~62.200 tokens per conversation.**
 
 ---
 
@@ -115,8 +115,9 @@
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
-- **SettingsPage** — `app\platform\(dashboard)\settings\page.tsx`
+- **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
+- **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`

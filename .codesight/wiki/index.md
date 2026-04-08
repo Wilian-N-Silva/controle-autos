@@ -18,7 +18,7 @@ Structural map compiled from source code via AST. No LLM — deterministic, 200m
 
 - Routes: **8**
 - Models: **4**
-- Components: **104**
+- Components: **105**
 - Env vars: **23** required, **0** with defaults
 
 ## How to Use

@@ -4,8 +4,15 @@ import { createContext, useContext } from 'react'
 import type { Tenant } from '@/types'
 import type { PlanEntitlements } from '@/lib/entitlements/plans'
 
+type UserInfo = {
+  name: string
+  email: string
+  image: string | null
+}
+
 type TenantContextValue = {
   tenant: Tenant
+  user: UserInfo
   isReadOnly: boolean
   entitlements: PlanEntitlements
   trialDaysRemaining: number | null

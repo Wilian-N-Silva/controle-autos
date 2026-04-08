@@ -69,6 +69,11 @@ export default async function DashboardLayout({
     <TenantProvider
       value={{
         tenant,
+        user: {
+          name: session.user.name ?? '',
+          email: session.user.email ?? '',
+          image: session.user.image ?? null,
+        },
         isReadOnly: readOnly,
         entitlements,
         trialDaysRemaining,

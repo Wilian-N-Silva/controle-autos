@@ -77,20 +77,20 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
 </div>
 
 <div class="token-hero">
-  <div class="token-saved">~60.489 tokens saved</div>
+  <div class="token-saved">~62.177 tokens saved</div>
   <div class="token-detail">
-    Output: 6.721 tokens — Exploration cost without codesight: ~67.210 tokens — 225 files scanned
+    Output: 6.918 tokens — Exploration cost without codesight: ~69.095 tokens — 231 files scanned
   </div>
 </div>
 
 <div class="stats">
   <div class="stat"><div class="stat-value">8</div><div class="stat-label">Routes</div></div>
   <div class="stat"><div class="stat-value">4</div><div class="stat-label">Models</div></div>
-  <div class="stat"><div class="stat-value">100</div><div class="stat-label">Components</div></div>
-  <div class="stat"><div class="stat-value">61</div><div class="stat-label">Libraries</div></div>
+  <div class="stat"><div class="stat-value">105</div><div class="stat-label">Components</div></div>
+  <div class="stat"><div class="stat-value">62</div><div class="stat-label">Libraries</div></div>
   <div class="stat"><div class="stat-value">23</div><div class="stat-label">Env Vars</div></div>
   <div class="stat"><div class="stat-value">4</div><div class="stat-label">Middleware</div></div>
-  <div class="stat"><div class="stat-value">186</div><div class="stat-label">Import Links</div></div>
+  <div class="stat"><div class="stat-value">192</div><div class="stat-label">Import Links</div></div>
 </div>
 
 
@@ -450,6 +450,11 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
   <div class="card-meta">app\components\mdx\video.tsx</div>
 </div>
 <div class="card">
+  <div class="card-title">Modal <span class="badge-client">client</span></div>
+  <div class="component-props">props: open, onClose, title, size</div>
+  <div class="card-meta">app\components\modal.tsx</div>
+</div>
+<div class="card">
   <div class="card-title">NotificationDropdown <span class="badge-client">client</span></div>
   
   <div class="card-meta">app\components\notification-dropdown.tsx</div>
@@ -530,9 +535,24 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
   <div class="card-meta">app\platform\(dashboard)\credits\topup-section.tsx</div>
 </div>
 <div class="card">
+  <div class="card-title">FinancePage </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\finance\page.tsx</div>
+</div>
+<div class="card">
   <div class="card-title">DashboardLayout </div>
   
   <div class="card-meta">app\platform\(dashboard)\layout.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadDetailModal <span class="badge-client">client</span></div>
+  <div class="component-props">props: lead, open, onClose</div>
+  <div class="card-meta">app\platform\(dashboard)\leads\lead-detail-modal.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadFilters <span class="badge-client">client</span></div>
+  <div class="component-props">props: vehicles</div>
+  <div class="card-meta">app\platform\(dashboard)\leads\lead-filters.tsx</div>
 </div>
 <div class="card">
   <div class="card-title">LeadRow <span class="badge-client">client</span></div>
@@ -541,7 +561,7 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
 </div>
 <div class="card">
   <div class="card-title">LeadsPage </div>
-  
+  <div class="component-props">props: searchParams</div>
   <div class="card-meta">app\platform\(dashboard)\leads\page.tsx</div>
 </div>
 <div class="card">
@@ -561,13 +581,18 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
 </div>
 <div class="card">
   <div class="card-title">SettingsPage </div>
-  
+  <div class="component-props">props: searchParams</div>
   <div class="card-meta">app\platform\(dashboard)\settings\page.tsx</div>
 </div>
 <div class="card">
   <div class="card-title">ProfileSection <span class="badge-client">client</span></div>
   <div class="component-props">props: tenant</div>
   <div class="card-meta">app\platform\(dashboard)\settings\profile-section.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">SettingsTabs <span class="badge-client">client</span></div>
+  <div class="component-props">props: active</div>
+  <div class="card-meta">app\platform\(dashboard)\settings\settings-tabs.tsx</div>
 </div>
 <div class="card">
   <div class="card-title">TrackingTagsSection <span class="badge-client">client</span></div>
@@ -746,7 +771,7 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
 </div>
 <div class="card">
   <div class="card-title">TenantActions <span class="badge-client">client</span></div>
-  <div class="component-props">props: tenantId, currentPlan, currentStatus</div>
+  <div class="component-props">props: tenantId, currentPlan, currentStatus, subscriptionMeta</div>
   <div class="card-meta">app\platform\admin\tenants\[id]\tenant-actions.tsx</div>
 </div>
 <div class="card">
@@ -862,6 +887,11 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
   <div class="hot-bar" style="width:40%"></div>
 </div>
 <div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\leads\actions.ts</div>
+  <div class="card-meta">imported by 4 files</div>
+  <div class="hot-bar" style="width:40%"></div>
+</div>
+<div class="card">
   <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts</div>
   <div class="card-meta">imported by 4 files</div>
   <div class="hot-bar" style="width:40%"></div>
@@ -870,11 +900,6 @@ table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:upper
   <div class="card-title" style="font-size:.9rem">db\schema\vehicles.ts</div>
   <div class="card-meta">imported by 4 files</div>
   <div class="hot-bar" style="width:40%"></div>
-</div>
-<div class="card">
-  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\leads\actions.ts</div>
-  <div class="card-meta">imported by 3 files</div>
-  <div class="hot-bar" style="width:30%"></div>
 </div>
 <div class="card">
   <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\analytics\actions.ts</div>
