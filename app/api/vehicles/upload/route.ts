@@ -4,8 +4,7 @@ import { db } from '@/db'
 import { tenants } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { nanoid } from 'nanoid'
-import { writeFile, mkdir } from 'fs/promises'
-import path from 'path'
+import { uploadToR2 } from '@/lib/r2/upload'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_SIZE = 5 * 1024 * 1024 // 5MB
@@ -50,14 +49,10 @@ export async function POST(request: NextRequest) {
 
   const ext = file.name.split('.').pop() || 'jpg'
   const filename = `${nanoid(12)}.${ext}`
-  const uploadDir = path.join(process.cwd(), 'public', 'uploads', tenant.slug)
-
-  await mkdir(uploadDir, { recursive: true })
+  const key = `${tenant.slug}/${filename}`
 
   const buffer = Buffer.from(await file.arrayBuffer())
-  await writeFile(path.join(uploadDir, filename), buffer)
-
-  const url = `/uploads/${tenant.slug}/${filename}`
+  const url = await uploadToR2(key, buffer, file.type)
 
   return NextResponse.json({ url })
 }

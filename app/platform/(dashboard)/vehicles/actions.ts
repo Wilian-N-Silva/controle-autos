@@ -126,9 +126,24 @@ export async function deleteVehicle(id: string) {
   const { tenant } = await getTenant()
   assertNotReadOnly(tenant)
 
+  // Fetch vehicle to clean up R2 photos
+  const vehicle = await db.query.vehicles.findFirst({
+    where: and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)),
+    columns: { photos: true },
+  })
+
   await db
     .delete(vehicles)
     .where(and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)))
+
+  // Delete photos from R2 in background (don't block the response)
+  if (vehicle?.photos && Array.isArray(vehicle.photos) && vehicle.photos.length > 0) {
+    const { deleteFromR2, extractR2Key } = await import('@/lib/r2/delete')
+    for (const url of vehicle.photos as string[]) {
+      const key = extractR2Key(url)
+      if (key) deleteFromR2(key).catch(() => {})
+    }
+  }
 
   revalidatePath('/vehicles')
   redirect('/vehicles')
