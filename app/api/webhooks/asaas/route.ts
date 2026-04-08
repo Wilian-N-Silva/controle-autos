@@ -11,13 +11,9 @@ import {
 import type { AsaasWebhookPayload } from '@/types'
 
 export async function POST(request: NextRequest) {
-  console.log('[webhook] POST /api/webhooks/asaas hit')
-
   // 1. Verify webhook token
   const token = request.headers.get('asaas-access-token')
-  console.log('[webhook] Token present:', !!token)
   if (!verifyWebhookToken(token)) {
-    console.log('[webhook] Token verification FAILED')
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -25,11 +21,8 @@ export async function POST(request: NextRequest) {
   try {
     payload = (await request.json()) as AsaasWebhookPayload
   } catch {
-    console.log('[webhook] Invalid JSON body')
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
   }
-
-  console.log('[webhook] Event:', payload.event, '| ID:', payload.id)
 
   if (!payload.id || !payload.event) {
     return NextResponse.json({ error: 'Missing event data' }, { status: 400 })

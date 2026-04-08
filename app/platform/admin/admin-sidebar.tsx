@@ -6,6 +6,7 @@ import {
   LayoutDashboardIcon,
   StoreIcon,
   UsersIcon,
+  MailIcon,
   ArrowLeftIcon,
   LogOutIcon,
 } from 'lucide-react'
@@ -15,6 +16,7 @@ const links = [
   { href: '/admin', label: 'Visão geral', icon: <LayoutDashboardIcon /> },
   { href: '/admin/tenants', label: 'Unidades', icon: <StoreIcon /> },
   { href: '/admin/leads', label: 'Leads', icon: <UsersIcon /> },
+  { href: '/admin/newsletters', label: 'Newsletters', icon: <MailIcon /> },
 ]
 
 export default function AdminSidebar() {

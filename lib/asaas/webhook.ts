@@ -1,6 +1,7 @@
 import { db } from '@/db'
 import { billingEvents, tenants, creditLedger } from '@/db/schema'
 import { renewMonthlyCredits } from '@/lib/credits/renewal'
+import { createNotification } from '@/lib/notifications'
 import { eq, sql } from 'drizzle-orm'
 import type { AsaasWebhookPayload } from '@/types'
 
@@ -156,6 +157,48 @@ export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
         ref.type === 'topup' ? tenant.subscriptionStatus : 'active',
     })
     .where(eq(billingEvents.eventId, payload.id))
+
+  // Create in-app notification
+  await createNotification({
+    tenantId: tenant.id,
+    type: 'payment_confirmed',
+    title: ref.type === 'topup'
+      ? `Recarga de ${ref.credits ?? '0'} créditos confirmada`
+      : 'Pagamento confirmado — assinatura ativa',
+    body: `R$ ${(payment.value ?? 0).toFixed(2)}`,
+    href: '/settings',
+  })
+
+  // Send payment confirmation email (async, non-blocking)
+  const recipientEmail = tenant.email
+  if (recipientEmail && ref.type !== 'topup') {
+    const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+    const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+    const appDomain = process.env.NEXT_PUBLIC_APP_DOMAIN || `app.${rootDomain}`
+
+    import('@/lib/resend/send-payment-confirmed').then(({ sendPaymentConfirmedEmail }) =>
+      sendPaymentConfirmedEmail({
+        to: recipientEmail,
+        businessName: tenant.businessName,
+        amount: (payment.value ?? 0).toFixed(2),
+        dueDate: payment.dueDate,
+        dashboardUrl: `${protocol}://${appDomain}/settings`,
+      }).catch(() => {}),
+    )
+
+    // If plan changed (pending downgrade applied), send plan change email
+    if (tenant.pendingPlanTier && tenant.pendingPlanTier !== tenant.planTier) {
+      import('@/lib/resend/send-plan-changed').then(({ sendPlanChangedEmail }) =>
+        sendPlanChangedEmail({
+          to: recipientEmail,
+          businessName: tenant.businessName,
+          oldPlan: tenant.planTier,
+          newPlan: tenant.pendingPlanTier!,
+          dashboardUrl: `${protocol}://${appDomain}/settings`,
+        }).catch(() => {}),
+      )
+    }
+  }
 }
 
 export async function handlePaymentOverdue(payload: AsaasWebhookPayload) {

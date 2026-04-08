@@ -302,7 +302,7 @@ export async function completeOnboarding(): Promise<void> {
   // Mark tenant as onboarding completed
   const tenant = await db.query.tenants.findFirst({
     where: eq(tenants.ownerId, session.user.id),
-    columns: { id: true },
+    columns: { id: true, slug: true, businessName: true, email: true },
   })
 
   if (tenant) {
@@ -310,6 +310,23 @@ export async function completeOnboarding(): Promise<void> {
       .update(tenants)
       .set({ onboardingCompletedAt: sql`now()`, updatedAt: sql`now()` })
       .where(eq(tenants.id, tenant.id))
+
+    // Send welcome email asynchronously
+    const recipientEmail = tenant.email || session.user.email
+    if (recipientEmail) {
+      const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+      const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+      const appDomain = process.env.NEXT_PUBLIC_APP_DOMAIN || `app.${rootDomain}`
+
+      import('@/lib/resend/send-welcome').then(({ sendWelcomeEmail }) =>
+        sendWelcomeEmail({
+          to: recipientEmail,
+          businessName: tenant.businessName,
+          dashboardUrl: `${protocol}://${appDomain}/vehicles`,
+          storefrontUrl: `${protocol}://${tenant.slug}.${rootDomain}`,
+        }).catch(() => {}),
+      )
+    }
   }
 
   redirect('/vehicles')

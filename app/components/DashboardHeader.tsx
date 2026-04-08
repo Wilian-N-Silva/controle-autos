@@ -1,9 +1,9 @@
 'use client'
 
-import { BellIcon, ChevronDownIcon } from 'lucide-react'
-import Button from './button'
+import { ChevronDownIcon } from 'lucide-react'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import NotificationDropdown from './notification-dropdown'
 
 export const routeTitles: Record<string, string> = {
   '/': 'Início',
@@ -22,9 +22,7 @@ export default function DashBoardHeader() {
     <div className="flex flex-row justify-between items-center">
       <h1>{title}</h1>
       <div className="flex flex-row gap-4 items-center">
-        <Button variant="outline">
-          <BellIcon color={`#fff`} />
-        </Button>
+        <NotificationDropdown />
         <div className="flex flex-row gap-2 items-center">
           <div className="rounded overflow-hidden">
             <Image

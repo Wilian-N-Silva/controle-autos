@@ -32,3 +32,4 @@ export type {
   AsaasPayment,
   AsaasWebhookPayload,
 } from './billing'
+export type { Notification, NotificationType } from './notifications'

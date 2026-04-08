@@ -236,15 +236,6 @@ function calculateProration(
   const dailyDifference = (newPrice - currentPrice) / 30
   const prorated = Math.round(dailyDifference * daysRemaining * 100) / 100
 
-  console.log('[billing] Proration:', {
-    currentPrice,
-    newPrice,
-    nextDueDate: nextDueDate.toISOString(),
-    daysRemaining,
-    dailyDifference: dailyDifference.toFixed(2),
-    prorated,
-  })
-
   return Math.max(0, prorated)
 }
 
@@ -303,6 +294,8 @@ export async function changePlanAction(data: {
         value: newPrice,
       })
 
+      const previousPlan = tenant.planTier
+
       await db
         .update(tenants)
         .set({
@@ -313,6 +306,23 @@ export async function changePlanAction(data: {
           updatedAt: sql`now()`,
         })
         .where(eq(tenants.id, tenant.id))
+
+      // Send plan change email (async, non-blocking)
+      if (tenant.email) {
+        const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+        const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+        const appDomain = process.env.NEXT_PUBLIC_APP_DOMAIN || `app.${rootDomain}`
+
+        import('@/lib/resend/send-plan-changed').then(({ sendPlanChangedEmail }) =>
+          sendPlanChangedEmail({
+            to: tenant.email!,
+            businessName: tenant.businessName,
+            oldPlan: previousPlan,
+            newPlan: data.planTier,
+            dashboardUrl: `${protocol}://${appDomain}/settings`,
+          }).catch(() => {}),
+        )
+      }
 
       revalidatePath('/settings')
       return { success: true, proratedValue, proratedInvoiceUrl }

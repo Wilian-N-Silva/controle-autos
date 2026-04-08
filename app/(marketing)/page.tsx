@@ -1,5 +1,6 @@
 import FoundersSection from './sections/founders/founders'
 import LPHeader from './sections/header/header'
+import HelpSection from './sections/help/help'
 import HeroSection from './sections/hero/hero'
 import PlansSection from './sections/plans/plans'
 import ShowcaseSection from './sections/showcase/showcase'
@@ -15,6 +16,7 @@ export default function LandingPage() {
         <SolutionSection />
         <FoundersSection />
         <PlansSection />
+        <HelpSection />
       </main>
     </>
   )
