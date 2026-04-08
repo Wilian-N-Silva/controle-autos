@@ -145,20 +145,20 @@ export async function middleware(request: NextRequest) {
 
     // Admin routes → rewrite to /platform/admin/...
     if (pathname.startsWith('/admin')) {
-      return NextResponse.rewrite(
-        new URL(`/platform${pathname}`, request.url),
-      )
+      const url = request.nextUrl.clone()
+      url.pathname = `/platform${pathname}`
+      return NextResponse.rewrite(url)
     }
 
     if (pathname === '/') {
-      return NextResponse.rewrite(new URL('/platform', request.url))
+      const url = request.nextUrl.clone()
+      url.pathname = '/platform'
+      return NextResponse.rewrite(url)
     }
 
-    if (!pathname.startsWith('/platform')) {
-      return NextResponse.rewrite(new URL(`/platform${pathname}`, request.url))
-    }
-
-    return NextResponse.rewrite(new URL(`/platform${pathname}`, request.url))
+    const url = request.nextUrl.clone()
+    url.pathname = `/platform${pathname}`
+    return NextResponse.rewrite(url)
   }
 
   // === Tenant handling (e.g. unidadedojoao.localhost) ===
