@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**106 components** (react)
+**107 components** (react)
 
 ## Client Components
 
@@ -35,7 +35,6 @@
 - **ProfileSection** — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
-- **UserProfileSection** — props: user — `app\platform\(dashboard)\settings\user-profile-section.tsx`
 - **VehicleWizard** — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
 - **VehicleListClient** — props: vehicles — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
 - **AiActionsClient** — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
@@ -47,6 +46,7 @@
 - **NewsletterForm** — `app\platform\admin\newsletters\newsletter-form.tsx`
 - **TenantFilters** — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
 - **TenantActions** — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
+- **ProfileClient** — props: user, stores — `app\platform\profile\profile-client.tsx`
 - **LeadForm** — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **PhoneCta** — props: phone, tenantId, vehicleId — `app\s\[slug]\phone-cta.tsx`
 - **PhotoGallery** — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
@@ -107,6 +107,7 @@
 - **TenantsPage** — props: searchParams — `app\platform\admin\tenants\page.tsx`
 - **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
 - **RootLayout** — `app\platform\layout.tsx`
+- **ProfilePage** — `app\platform\profile\page.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`

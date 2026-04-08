@@ -56,7 +56,6 @@
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
-- **UserProfileSection** [client] — props: user — `app\platform\(dashboard)\settings\user-profile-section.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
 - **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
@@ -93,6 +92,8 @@
 - **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
 - **TenantActions** [client] — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
 - **RootLayout** — `app\platform\layout.tsx`
+- **ProfilePage** — `app\platform\profile\page.tsx`
+- **ProfileClient** [client] — props: user, stores — `app\platform\profile\profile-client.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **LeadForm** [client] — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`

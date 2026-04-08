@@ -36,9 +36,9 @@ export default function DashBoardHeader() {
       <h1>{title}</h1>
       <div className="flex flex-row gap-4 items-center">
         <NotificationDropdown />
-        <div className="flex flex-row gap-2 items-center">
+        <a href="/profile" className="flex flex-row gap-2 items-center hover:opacity-80 transition-opacity">
           {user.image ? (
-            <div className="rounded overflow-hidden">
+            <div className="rounded-full overflow-hidden">
               <Image
                 src={user.image}
                 alt={user.name}
@@ -47,13 +47,13 @@ export default function DashBoardHeader() {
               />
             </div>
           ) : (
-            <div className="w-10 h-10 rounded bg-blue-600 flex items-center justify-center text-sm font-medium text-white">
+            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-medium text-white">
               {initials}
             </div>
           )}
           <span>{user.name || user.email}</span>
           <ChevronDownIcon />
-        </div>
+        </a>
       </div>
     </div>
   )

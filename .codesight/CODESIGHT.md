@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 8 routes | 4 models | 106 components | 63 lib files | 23 env vars | 5 middleware
-> **Token savings:** this file is ~8.000 tokens. Without it, AI exploration would cost ~69.900 tokens. **Saves ~61.900 tokens per conversation.**
+> 9 routes | 4 models | 107 components | 64 lib files | 23 env vars | 5 middleware
+> **Token savings:** this file is ~8.100 tokens. Without it, AI exploration would cost ~71.000 tokens. **Saves ~63.000 tokens per conversation.**
 
 ---
 
@@ -13,6 +13,7 @@
 - `GET` `/api/cron/trial-expiring` → out: { error } [auth, db, email]
 - `GET` `/api/feed/[slug]` params(slug) [db, cache]
 - `GET` `/api/newsletter/unsubscribe` [auth, db]
+- `POST` `/api/profile/upload` → out: { error } [auth, upload]
 - `POST` `/api/vehicles/description` → out: { error }
 - `POST` `/api/vehicles/upload` → out: { error } [auth, db, upload]
 - `POST` `/api/webhooks/asaas` → out: { error } [auth, payment]
@@ -119,7 +120,6 @@
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
-- **UserProfileSection** [client] — props: user — `app\platform\(dashboard)\settings\user-profile-section.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
 - **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
@@ -156,6 +156,8 @@
 - **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
 - **TenantActions** [client] — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
 - **RootLayout** — `app\platform\layout.tsx`
+- **ProfilePage** — `app\platform\profile\page.tsx`
+- **ProfileClient** [client] — props: user, stores — `app\platform\profile\profile-client.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **LeadForm** [client] — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
@@ -178,6 +180,7 @@
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
+- `app\api\profile\upload\route.ts` — function POST: (request) => void
 - `app\api\vehicles\description\route.ts` — function POST: () => void
 - `app\api\vehicles\upload\route.ts` — function POST: (request) => void
 - `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
@@ -188,8 +191,8 @@
   - function saveOnboardingStep: (step, data) => Promise<
   - function saveOptionalStep: (step, data) => Promise<
   - function completeOnboarding: () => Promise<void>
-  - function skipToStep: (step) => Promise<void>
-  - _...1 more_
+  - function resetOnboardingForNewStore: () => Promise<void>
+  - _...2 more_
 - `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
 - `app\platform\(dashboard)\actions.ts` — function signOut: () => void
 - `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>

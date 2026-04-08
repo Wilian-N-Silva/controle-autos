@@ -1,13 +1,14 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState, useEffect, Suspense } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import {
   getOnboardingState,
   saveOnboardingStep,
   saveOptionalStep,
   skipToStep,
   completeOnboarding,
+  resetOnboardingForNewStore,
   type OnboardingData,
 } from './actions'
 import StepProfile from './steps/step-profile'
@@ -18,16 +19,20 @@ import StepContext from './steps/step-context'
 import StepActivation from './steps/step-activation'
 
 const TOTAL_STEPS = 6
-const STEP_LABELS = ['Perfil', 'Unidade', 'Comunicação', 'Identidade', 'Contexto', 'Ativação']
 
-export default function OnboardingPage() {
+function OnboardingContent() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const isNewStore = searchParams.get('new') === '1'
   const [currentStep, setCurrentStep] = useState(1)
   const [data, setData] = useState<OnboardingData>({})
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function load() {
+      if (isNewStore) {
+        await resetOnboardingForNewStore()
+      }
       const state = await getOnboardingState()
       setCurrentStep(state.currentStep)
       setData(state.data)
@@ -79,12 +84,19 @@ export default function OnboardingPage() {
 
   return (
     <div className="min-h-dvh flex items-center justify-center bg-nocturne-950 p-4">
-      {/* Blur backdrop */}
       <div className="fixed inset-0 bg-nocturne-950/80 backdrop-blur-sm" />
 
-      {/* Modal card */}
       <div className="relative z-10 w-full max-w-lg bg-nocturne-900 border border-white/10 rounded-2xl p-8">
-        {/* Progress indicator */}
+        {isNewStore && (
+          <div className="flex justify-end mb-4">
+            <button
+              onClick={() => router.push('/profile')}
+              className="text-sm text-white/40 hover:text-white/70 transition-colors"
+            >
+              Cancelar
+            </button>
+          </div>
+        )}
         <div className="flex items-center justify-between mb-8">
           <p className="text-sm text-white/50">
             Passo {currentStep} de {TOTAL_STEPS}
@@ -103,7 +115,6 @@ export default function OnboardingPage() {
           </div>
         </div>
 
-        {/* Steps */}
         {currentStep === 1 && (
           <StepProfile
             data={data}
@@ -149,5 +160,19 @@ export default function OnboardingPage() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function OnboardingPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-dvh flex items-center justify-center bg-nocturne-950">
+          <div className="animate-pulse text-white/40 text-sm">Carregando...</div>
+        </div>
+      }
+    >
+      <OnboardingContent />
+    </Suspense>
   )
 }

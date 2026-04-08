@@ -3,7 +3,6 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 
 const TABS = [
-  { key: 'perfil', label: 'Perfil' },
   { key: 'loja', label: 'Loja' },
   { key: 'assinatura', label: 'Assinatura' },
   { key: 'integracoes', label: 'Integrações' },

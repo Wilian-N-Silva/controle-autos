@@ -169,13 +169,15 @@ export async function saveOnboardingStep(
 
     mergedData.slug = slug
 
-    // Check if tenant already exists (resume scenario)
-    const existingTenant = await db.query.tenants.findFirst({
+    const isNewStore = !!(mergedData as Record<string, unknown>).isNewStore
+
+    // Check if tenant already exists (resume scenario — skip for new store creation)
+    const shouldCreate = isNewStore || !(await db.query.tenants.findFirst({
       where: eq(tenants.ownerId, session.user.id),
       columns: { id: true },
-    })
+    }))
 
-    if (!existingTenant) {
+    if (shouldCreate) {
       const now = new Date()
       const trialEndsAt = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
       const gracePeriodEndsAt = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000)
@@ -237,11 +239,17 @@ export async function saveOptionalStep(
   const currentData = (state.data ?? {}) as OnboardingData
   const mergedData = { ...currentData, ...data }
 
-  // Update tenant with optional data if tenant exists
-  const tenant = await db.query.tenants.findFirst({
-    where: eq(tenants.ownerId, session.user.id),
-    columns: { id: true },
-  })
+  // Update the tenant created during this onboarding flow
+  const tenantSlug = mergedData.slug
+  const tenant = tenantSlug
+    ? await db.query.tenants.findFirst({
+        where: eq(tenants.slug, tenantSlug),
+        columns: { id: true },
+      })
+    : await db.query.tenants.findFirst({
+        where: eq(tenants.ownerId, session.user.id),
+        columns: { id: true },
+      })
 
   if (tenant) {
     // Step 4: branding (logo + color)
@@ -330,6 +338,26 @@ export async function completeOnboarding(): Promise<void> {
   }
 
   redirect('/vehicles')
+}
+
+export async function resetOnboardingForNewStore(): Promise<void> {
+  const session = await getSession()
+
+  const state = await db.query.onboardingState.findFirst({
+    where: eq(onboardingState.userId, session.user.id),
+  })
+
+  if (state) {
+    await db
+      .update(onboardingState)
+      .set({
+        currentStep: 2,
+        data: { isNewStore: true } as unknown as OnboardingData,
+        completedAt: null,
+        updatedAt: sql`now()`,
+      })
+      .where(eq(onboardingState.id, state.id))
+  }
 }
 
 export async function skipToStep(step: number): Promise<void> {

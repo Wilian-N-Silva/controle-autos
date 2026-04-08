@@ -4,6 +4,7 @@
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
+- `app\api\profile\upload\route.ts` — function POST: (request) => void
 - `app\api\vehicles\description\route.ts` — function POST: () => void
 - `app\api\vehicles\upload\route.ts` — function POST: (request) => void
 - `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
@@ -14,8 +15,8 @@
   - function saveOnboardingStep: (step, data) => Promise<
   - function saveOptionalStep: (step, data) => Promise<
   - function completeOnboarding: () => Promise<void>
-  - function skipToStep: (step) => Promise<void>
-  - _...1 more_
+  - function resetOnboardingForNewStore: () => Promise<void>
+  - _...2 more_
 - `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
 - `app\platform\(dashboard)\actions.ts` — function signOut: () => void
 - `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>

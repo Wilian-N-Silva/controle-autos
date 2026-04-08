@@ -108,6 +108,11 @@ export async function middleware(request: NextRequest) {
     )
   }
 
+  // Reserved subdomains — rewrite to root-level routes
+  if (subdomain === 'ajuda') {
+    return NextResponse.rewrite(new URL(`/ajuda${pathname === '/' ? '' : pathname}`, request.url))
+  }
+
   // Allow internals and static directly
   if (
     pathname.startsWith('/_next') ||
