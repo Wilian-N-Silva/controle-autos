@@ -153,7 +153,7 @@
 - **TenantsPage** — props: searchParams — `app\platform\admin\tenants\page.tsx`
 - **TenantFilters** [client] — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
 - **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
-- **TenantActions** [client] — props: tenantId, currentPlan, currentStatus, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
+- **TenantActions** [client] — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
 - **RootLayout** — `app\platform\layout.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **LeadForm** [client] — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
@@ -253,8 +253,8 @@
   - function updateTenantPlan: (tenantId, planTier) => void
   - function updateTenantStatus: (tenantId, subscriptionStatus) => void
   - function updateSubscriptionMetadata: (tenantId, data) => void
-  - function adjustCredits: (tenantId, amount, description) => void
-  - _...1 more_
+  - function toggleDemoStore: (tenantId, isDemo) => void
+  - _...2 more_
 - `app\s\[slug]\actions.ts`
   - function getTenantBySlug: (slug) => void
   - function getPublicVehicles: (tenantId) => void

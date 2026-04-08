@@ -21,6 +21,15 @@ type SubmitLeadInput = {
 }
 
 export async function submitLead(input: SubmitLeadInput) {
+  // Block lead creation for demo stores
+  const tenant = await db.query.tenants.findFirst({
+    where: eq(tenants.id, input.tenantId),
+    columns: { isDemo: true },
+  })
+  if (tenant?.isDemo) {
+    return { success: true as const } // Silently succeed without saving
+  }
+
   const parsed = leadFormSchema.safeParse(input.formData)
   if (!parsed.success) {
     return { success: false as const, errors: parsed.error.flatten().fieldErrors }

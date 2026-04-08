@@ -97,6 +97,17 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const subdomain = extractSubdomain(request)
 
+  // Tenant subdomain XML feed: rewrite /api/feed → /api/feed/[slug]
+  if (
+    subdomain &&
+    subdomain !== 'app' &&
+    pathname === '/api/feed'
+  ) {
+    return NextResponse.rewrite(
+      new URL(`/api/feed/${subdomain}`, request.url),
+    )
+  }
+
   // Allow internals and static directly
   if (
     pathname.startsWith('/_next') ||

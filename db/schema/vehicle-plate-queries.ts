@@ -1,4 +1,5 @@
 import { pgTable, uuid, text, jsonb, timestamp } from 'drizzle-orm/pg-core'
+import { relations } from 'drizzle-orm'
 import { tenants } from './tenants'
 
 export const vehiclePlateQueries = pgTable('vehicle_plate_queries', {
@@ -18,3 +19,10 @@ export const vehiclePlateQueries = pgTable('vehicle_plate_queries', {
     .notNull()
     .defaultNow(),
 })
+
+export const vehiclePlateQueriesRelations = relations(vehiclePlateQueries, ({ one }) => ({
+  tenant: one(tenants, {
+    fields: [vehiclePlateQueries.tenantId],
+    references: [tenants.id],
+  }),
+}))

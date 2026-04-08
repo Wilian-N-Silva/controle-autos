@@ -80,8 +80,8 @@
   - function updateTenantPlan: (tenantId, planTier) => void
   - function updateTenantStatus: (tenantId, subscriptionStatus) => void
   - function updateSubscriptionMetadata: (tenantId, data) => void
-  - function adjustCredits: (tenantId, amount, description) => void
-  - _...1 more_
+  - function toggleDemoStore: (tenantId, isDemo) => void
+  - _...2 more_
 - `app\s\[slug]\actions.ts`
   - function getTenantBySlug: (slug) => void
   - function getPublicVehicles: (tenantId) => void

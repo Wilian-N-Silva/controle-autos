@@ -96,6 +96,9 @@ export const tenants = pgTable('tenants', {
   isLifetime: boolean('is_lifetime').notNull().default(false),
   adminNotes: text('admin_notes'),
 
+  // Demo store (admin-owned, no real notifications)
+  isDemo: boolean('is_demo').notNull().default(false),
+
   // Newsletter
   newsletterOptOut: boolean('newsletter_opt_out').notNull().default(false),
 

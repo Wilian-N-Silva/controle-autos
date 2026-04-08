@@ -230,6 +230,17 @@ export async function updateSubscriptionMetadata(
   revalidatePath(`/admin/tenants/${tenantId}`)
 }
 
+export async function toggleDemoStore(tenantId: string, isDemo: boolean) {
+  await requireAdmin()
+
+  await db
+    .update(tenants)
+    .set({ isDemo, updatedAt: new Date() })
+    .where(eq(tenants.id, tenantId))
+
+  revalidatePath(`/admin/tenants/${tenantId}`)
+}
+
 export async function adjustCredits(
   tenantId: string,
   amount: number,

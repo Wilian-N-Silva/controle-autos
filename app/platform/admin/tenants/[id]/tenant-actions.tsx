@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { updateTenantPlan, updateTenantStatus, adjustCredits, updateSubscriptionMetadata } from '../actions'
+import { updateTenantPlan, updateTenantStatus, adjustCredits, updateSubscriptionMetadata, toggleDemoStore } from '../actions'
 
 type SubscriptionMeta = {
   billingOrigin: string
@@ -15,11 +15,13 @@ export default function TenantActions({
   tenantId,
   currentPlan,
   currentStatus,
+  isDemo,
   subscriptionMeta,
 }: {
   tenantId: string
   currentPlan: string
   currentStatus: string
+  isDemo: boolean
   subscriptionMeta: SubscriptionMeta
 }) {
   return (
@@ -31,6 +33,7 @@ export default function TenantActions({
         <CreditAdjustForm tenantId={tenantId} />
       </div>
       <SubscriptionMetadataForm tenantId={tenantId} initial={subscriptionMeta} />
+      <DemoToggle tenantId={tenantId} initialIsDemo={isDemo} />
     </div>
   )
 }
@@ -279,5 +282,51 @@ function SubscriptionMetadataForm({
         {loading ? 'Salvando...' : 'Salvar metadados'}
       </button>
     </form>
+  )
+}
+
+function DemoToggle({
+  tenantId,
+  initialIsDemo,
+}: {
+  tenantId: string
+  initialIsDemo: boolean
+}) {
+  const [isDemo, setIsDemo] = useState(initialIsDemo)
+  const [loading, setLoading] = useState(false)
+
+  async function handleToggle() {
+    setLoading(true)
+    try {
+      const next = !isDemo
+      await toggleDemoStore(tenantId, next)
+      setIsDemo(next)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="bg-white/5 rounded-xl p-5 flex items-center justify-between">
+      <div>
+        <h3 className="text-sm font-medium text-white/60">Loja demo</h3>
+        <p className="text-xs text-white/40 mt-0.5">
+          Lojas demo não criam leads reais nem enviam notificações.
+        </p>
+      </div>
+      <button
+        onClick={handleToggle}
+        disabled={loading}
+        className={`relative w-11 h-6 rounded-full transition-colors ${
+          isDemo ? 'bg-blue-600' : 'bg-white/20'
+        } ${loading ? 'opacity-50' : ''}`}
+      >
+        <span
+          className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform ${
+            isDemo ? 'translate-x-5' : 'translate-x-0'
+          }`}
+        />
+      </button>
+    </div>
   )
 }

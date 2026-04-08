@@ -122,6 +122,7 @@ export default async function TenantDetailPage(props: {
         tenantId={tenant.id}
         currentPlan={tenant.planTier}
         currentStatus={tenant.subscriptionStatus}
+        isDemo={tenant.isDemo}
         subscriptionMeta={{
           billingOrigin: tenant.billingOrigin ?? '',
           discountPercent: tenant.discountPercent ?? null,

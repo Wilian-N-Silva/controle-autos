@@ -5,6 +5,7 @@ import {
   text,
   timestamp,
 } from 'drizzle-orm/pg-core'
+import { relations } from 'drizzle-orm'
 import { tenants } from './tenants'
 import { creditOperationTypeEnum } from './enums'
 
@@ -21,3 +22,10 @@ export const creditLedger = pgTable('credit_ledger', {
     .notNull()
     .defaultNow(),
 })
+
+export const creditLedgerRelations = relations(creditLedger, ({ one }) => ({
+  tenant: one(tenants, {
+    fields: [creditLedger.tenantId],
+    references: [tenants.id],
+  }),
+}))

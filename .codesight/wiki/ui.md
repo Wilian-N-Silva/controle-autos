@@ -44,7 +44,7 @@
 - **AdminSidebar** — `app\platform\admin\admin-sidebar.tsx`
 - **NewsletterForm** — `app\platform\admin\newsletters\newsletter-form.tsx`
 - **TenantFilters** — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
-- **TenantActions** — props: tenantId, currentPlan, currentStatus, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
+- **TenantActions** — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
 - **LeadForm** — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **PhoneCta** — props: phone, tenantId, vehicleId — `app\s\[slug]\phone-cta.tsx`
 - **PhotoGallery** — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
