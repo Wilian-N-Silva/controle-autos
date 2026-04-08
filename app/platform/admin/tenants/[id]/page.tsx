@@ -77,6 +77,9 @@ export default async function TenantDetailPage(props: {
           />
           <InfoRow label="Asaas customer" value={tenant.asaasCustomerId || '—'} />
           <InfoRow label="Asaas subscription" value={tenant.asaasSubscriptionId || '—'} />
+          <InfoRow label="Origem billing" value={tenant.billingOrigin || '—'} />
+          <InfoRow label="Desconto" value={tenant.discountPercent ? `${tenant.discountPercent}%` : '—'} />
+          <InfoRow label="Vitalício" value={tenant.isLifetime ? 'Sim' : 'Não'} />
         </InfoCard>
 
         <InfoCard title="Dados">
@@ -119,6 +122,13 @@ export default async function TenantDetailPage(props: {
         tenantId={tenant.id}
         currentPlan={tenant.planTier}
         currentStatus={tenant.subscriptionStatus}
+        subscriptionMeta={{
+          billingOrigin: tenant.billingOrigin ?? '',
+          discountPercent: tenant.discountPercent ?? null,
+          discountNotes: tenant.discountNotes ?? '',
+          isLifetime: tenant.isLifetime,
+          adminNotes: tenant.adminNotes ?? '',
+        }}
       />
 
       {/* Credit history */}

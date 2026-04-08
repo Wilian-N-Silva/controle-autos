@@ -6,6 +6,9 @@ import { eq, and, sql, gte, isNotNull } from 'drizzle-orm'
 import { Eye, Car, MessageCircle, UserPlus, TrendingUp } from 'lucide-react'
 import Button from '@/app/components/button'
 import Link from 'next/link'
+import UpgradeBanner from '@/app/components/upgrade-banner'
+import FirstVehicleBanner from '@/app/components/first-vehicle-banner'
+import CompleteProfileBanner from '@/app/components/complete-profile-banner'
 
 export default async function DashboardPage() {
   const { tenant } = await getTenant()
@@ -19,6 +22,9 @@ export default async function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl">
+      <UpgradeBanner />
+      <FirstVehicleBanner />
+      <CompleteProfileBanner />
       <h1 className="text-xl font-semibold">Início</h1>
 
       {/* Analytics summary */}

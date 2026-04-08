@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import ReactMarkdown from 'react-markdown'
 import { sendNewsletter, type AudienceFilter } from './actions'
 
 const audienceOptions: { label: string; filter: AudienceFilter }[] = [
@@ -123,9 +124,7 @@ export default function NewsletterForm() {
         <div className="bg-white rounded-lg p-6 text-nocturne-900">
           <h2 className="text-lg font-bold mb-4">{subject || '(sem assunto)'}</h2>
           <div className="prose prose-sm max-w-none">
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
-              {body}
-            </pre>
+            <ReactMarkdown>{body}</ReactMarkdown>
           </div>
         </div>
       )}

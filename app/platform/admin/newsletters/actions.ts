@@ -4,7 +4,7 @@ import { db } from '@/db'
 import { newsletters, tenants } from '@/db/schema'
 import { user } from '@/db/schema/auth-schema'
 import { requireAdmin } from '@/lib/auth/require-admin'
-import { sendNewsletterEmail } from '@/lib/resend/send-newsletter'
+import { sendNewsletterEmail, type NewsletterRecipient } from '@/lib/resend/send-newsletter'
 import { eq, and, desc, inArray } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 
@@ -13,8 +13,8 @@ export type AudienceFilter = {
   value?: string
 }
 
-async function getRecipientEmails(filter: AudienceFilter): Promise<string[]> {
-  const conditions = []
+async function getRecipients(filter: AudienceFilter): Promise<NewsletterRecipient[]> {
+  const conditions = [eq(tenants.newsletterOptOut, false)]
 
   if (filter.type === 'plan' && filter.value) {
     conditions.push(eq(tenants.planTier, filter.value as typeof tenants.planTier.enumValues[number]))
@@ -24,24 +24,27 @@ async function getRecipientEmails(filter: AudienceFilter): Promise<string[]> {
     conditions.push(eq(tenants.subscriptionStatus, filter.value as typeof tenants.subscriptionStatus.enumValues[number]))
   }
 
-  // Only send to tenants that have an email
-  // Join with user to get owner email as fallback
   const results = await db
     .select({
+      tenantId: tenants.id,
       tenantEmail: tenants.email,
       ownerEmail: user.email,
     })
     .from(tenants)
     .innerJoin(user, eq(tenants.ownerId, user.id))
-    .where(conditions.length > 0 ? and(...conditions) : undefined)
+    .where(and(...conditions))
 
-  const emails = new Set<string>()
+  const seen = new Set<string>()
+  const recipients: NewsletterRecipient[] = []
   for (const row of results) {
     const email = row.tenantEmail || row.ownerEmail
-    if (email) emails.add(email)
+    if (email && !seen.has(email)) {
+      seen.add(email)
+      recipients.push({ email, tenantId: row.tenantId })
+    }
   }
 
-  return Array.from(emails)
+  return recipients
 }
 
 export async function sendNewsletter(input: {
@@ -55,9 +58,9 @@ export async function sendNewsletter(input: {
     return { success: false, recipientCount: 0, error: 'Assunto e conteúdo são obrigatórios' }
   }
 
-  const emails = await getRecipientEmails(input.audience)
+  const recipients = await getRecipients(input.audience)
 
-  if (emails.length === 0) {
+  if (recipients.length === 0) {
     return { success: false, recipientCount: 0, error: 'Nenhum destinatário encontrado para este filtro' }
   }
 
@@ -67,7 +70,7 @@ export async function sendNewsletter(input: {
       : `${input.audience.type}:${input.audience.value}`
 
   const result = await sendNewsletterEmail({
-    to: emails,
+    recipients,
     subject: input.subject.trim(),
     body: input.body.trim(),
   })

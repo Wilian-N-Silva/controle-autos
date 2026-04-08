@@ -89,6 +89,16 @@ export const tenants = pgTable('tenants', {
   }),
   cancelsAt: timestamp('cancels_at', { withTimezone: true }), // graceful cancel: active until this date
 
+  // Admin-managed subscription metadata
+  billingOrigin: text('billing_origin'), // 'asaas' | 'admin_granted' | 'promotional'
+  discountPercent: integer('discount_percent'),
+  discountNotes: text('discount_notes'),
+  isLifetime: boolean('is_lifetime').notNull().default(false),
+  adminNotes: text('admin_notes'),
+
+  // Newsletter
+  newsletterOptOut: boolean('newsletter_opt_out').notNull().default(false),
+
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

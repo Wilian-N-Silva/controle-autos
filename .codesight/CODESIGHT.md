@@ -1,0 +1,467 @@
+# controle-autos — AI Context Map
+
+> **Stack:** next-app | drizzle | react | typescript
+
+> 8 routes | 4 models | 104 components | 62 lib files | 23 env vars | 4 middleware | 190 import links
+> **Token savings:** this file is ~6.900 tokens. Without it, AI exploration would cost ~68.800 tokens. **Saves ~61.900 tokens per conversation.**
+
+---
+
+# Routes
+
+- `GET` `/api/cron/renew-credits` → out: { error } [auth, db]
+- `GET` `/api/cron/trial-expiring` → out: { error } [auth, db, email]
+- `GET` `/api/feed/[slug]` params(slug) [db, cache]
+- `GET` `/api/newsletter/unsubscribe` [auth, db]
+- `POST` `/api/vehicles/description` → out: { error }
+- `POST` `/api/vehicles/upload` → out: { error } [auth, db, upload]
+- `POST` `/api/webhooks/asaas` → out: { error } [auth, payment]
+- `GET` `/v/[code]` params(code) [db]
+
+---
+
+# Schema
+
+### user
+- id: uuid (pk)
+- name: text (required)
+- email: text (unique, required)
+- emailVerified: boolean (required, default)
+- image: text
+- role: text (default, required)
+
+### session
+- id: text (pk)
+- expiresAt: timestamp (required)
+- token: text (unique, required)
+- ipAddress: text
+- userAgent: text
+- userId: uuid (fk, required)
+- _relations_: userId -> user.id
+
+### account
+- id: uuid (pk)
+- accountId: text (required, fk)
+- providerId: text (required, fk)
+- userId: uuid (fk, required)
+- accessToken: text
+- refreshToken: text
+- idToken: text
+- accessTokenExpiresAt: timestamp
+- refreshTokenExpiresAt: timestamp
+- scope: text
+- password: text
+- _relations_: userId -> user.id
+
+### verification
+- id: uuid (pk)
+- identifier: text (required)
+- value: text (required)
+- expiresAt: timestamp (required)
+
+---
+
+# Components
+
+- **HelpSearch** [client] — props: articles — `app\(marketing)\ajuda\help-search.tsx`
+- **HelpHomePage** — `app\(marketing)\ajuda\page.tsx`
+- **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
+- **ArticlePage** — props: params — `app\(marketing)\ajuda\[categoria]\[slug]\page.tsx`
+- **RootLayout** — `app\(marketing)\layout.tsx`
+- **LandingPage** — `app\(marketing)\page.tsx`
+- **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
+- **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
+- **FoundersSection** — `app\(marketing)\sections\founders\founders.tsx`
+- **LPHeader** — `app\(marketing)\sections\header\header.tsx`
+- **HelpSection** — `app\(marketing)\sections\help\help.tsx`
+- **HeroSection** — `app\(marketing)\sections\hero\hero.tsx`
+- **PlanCard** — props: cardIndex, data — `app\(marketing)\sections\plans\planCard.tsx`
+- **PlansSection** — `app\(marketing)\sections\plans\plans.tsx`
+- **ShowcaseSection** — `app\(marketing)\sections\showcase\showcase.tsx`
+- **LPSolutionCard** — props: data — `app\(marketing)\sections\solutions\solutionCard.tsx`
+- **SolutionSection** — `app\(marketing)\sections\solutions\solutions.tsx`
+- **CompleteProfileBanner** [client] — `app\components\complete-profile-banner.tsx`
+- **CreditBadge** [client] — `app\components\credit-badge.tsx`
+- **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
+- **FirstVehicleBanner** [client] — `app\components\first-vehicle-banner.tsx`
+- **LeadBadge** [client] — `app\components\lead-badge.tsx`
+- **Callout** — props: type — `app\components\mdx\callout.tsx`
+- **RelatedArticles** — props: slugs — `app\components\mdx\related-articles.tsx`
+- **Steps** — `app\components\mdx\steps.tsx`
+- **Video** — props: url — `app\components\mdx\video.tsx`
+- **Modal** [client] — props: open, onClose, title, size — `app\components\modal.tsx`
+- **NotificationDropdown** [client] — `app\components\notification-dropdown.tsx`
+- **UpgradeBanner** [client] — `app\components\upgrade-banner.tsx`
+- **LoginPage** [client] — `app\platform\(auth)\login\page.tsx`
+- **OnboardingPage** [client] — `app\platform\(auth)\onboarding\page.tsx`
+- **StepActivation** [client] — props: onRegisterVehicle, onSkip — `app\platform\(auth)\onboarding\steps\step-activation.tsx`
+- **StepBranding** [client] — props: data, onNext, onSkip — `app\platform\(auth)\onboarding\steps\step-branding.tsx`
+- **StepCommunication** [client] — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-communication.tsx`
+- **StepContext** [client] — props: data, onNext, onSkip — `app\platform\(auth)\onboarding\steps\step-context.tsx`
+- **StepProfile** [client] — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-profile.tsx`
+- **StepStore** [client] — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-store.tsx`
+- **SignupPage** [client] — `app\platform\(auth)\signup\page.tsx`
+- **AnalyticsClient** [client] — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
+- **AnalyticsPage** — `app\platform\(dashboard)\analytics\page.tsx`
+- **CreditChart** [client] — props: data — `app\platform\(dashboard)\credits\credit-chart.tsx`
+- **CreditsPage** — `app\platform\(dashboard)\credits\page.tsx`
+- **TopupSection** [client] — props: planTier — `app\platform\(dashboard)\credits\topup-section.tsx`
+- **FinancePage** — `app\platform\(dashboard)\finance\page.tsx`
+- **DashboardLayout** — `app\platform\(dashboard)\layout.tsx`
+- **LeadDetailModal** [client] — props: lead, open, onClose — `app\platform\(dashboard)\leads\lead-detail-modal.tsx`
+- **LeadFilters** [client] — props: vehicles — `app\platform\(dashboard)\leads\lead-filters.tsx`
+- **LeadRow** [client] — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
+- **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
+- **DashboardPage** — `app\platform\(dashboard)\page.tsx`
+- **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
+- **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
+- **SettingsPage** — `app\platform\(dashboard)\settings\page.tsx`
+- **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
+- **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
+- **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
+- **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
+- **StepPhotos** — props: onUpdate, onNext, onBack, initialData — `app\platform\(dashboard)\vehicles\new\steps\StepPhotos.tsx`
+- **StepPlate** — props: onUpdate, onNext, initialData — `app\platform\(dashboard)\vehicles\new\steps\StepPlate.tsx`
+- **StepPricing** — props: onUpdate, onNext, onBack, initialData — `app\platform\(dashboard)\vehicles\new\steps\StepPricing.tsx`
+- **StepReview** — props: onBack, goToStep, initialData, mode, vehicleId — `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`
+- **VehicleConfirmationCard** — props: data, loading, isImported — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCard.tsx`
+- **VehicleConfirmationCardLoading** — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCardLoading.tsx`
+- **VehicleWizard** [client] — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
+- **VehiclesPage** — `app\platform\(dashboard)\vehicles\page.tsx`
+- **VehicleCard** — props: vehicle — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
+- **VehicleListClient** [client] — props: vehicles — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
+- **AiActionsClient** [client] — props: vehicleId, currentDescription — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
+- **VehicleDetailClient** [client] — props: vehicleId, currentStatus — `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`
+- **EditVehiclePage** — props: params — `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`
+- **VehicleDetailPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\page.tsx`
+- **QrPrintPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\qr\page.tsx`
+- **PdfViewer** [client] — props: vehicle, qrUrl, templateName — `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`
+- **QrPrintClient** [client] — props: vehicle — `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`
+- **QrSvg** — props: value, size — `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx`
+- **Classico** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`
+- **Etiqueta** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`
+- **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+- **AdminSidebar** [client] — `app\platform\admin\admin-sidebar.tsx`
+- **AdminLayout** — `app\platform\admin\layout.tsx`
+- **AdminLeadsPage** — `app\platform\admin\leads\page.tsx`
+- **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
+- **NewsletterForm** [client] — `app\platform\admin\newsletters\newsletter-form.tsx`
+- **NewslettersPage** — `app\platform\admin\newsletters\page.tsx`
+- **AdminOverviewPage** — `app\platform\admin\page.tsx`
+- **TenantsPage** — props: searchParams — `app\platform\admin\tenants\page.tsx`
+- **TenantFilters** [client] — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
+- **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
+- **TenantActions** [client] — props: tenantId, currentPlan, currentStatus, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
+- **RootLayout** — `app\platform\layout.tsx`
+- **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
+- **LeadForm** [client] — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
+- **StorePage** — props: params — `app\s\[slug]\page.tsx`
+- **PhoneCta** [client] — props: phone, tenantId, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
+- **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
+- **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
+- **WhatsAppCta** [client] — props: phone, vehicleTitle, tenantId, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
+- **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
+- **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
+- **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
+- **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
+
+---
+
+# Libraries
+
+- `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
+- `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
+- `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
+- `app\api\vehicles\description\route.ts` — function POST: () => void
+- `app\api\vehicles\upload\route.ts` — function POST: (request) => void
+- `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
+- `app\platform\(auth)\login\actions.ts` — function login: (formData) => void
+- `app\platform\(auth)\onboarding\actions.ts`
+  - function checkSlug: (slug) => Promise<
+  - function getOnboardingState: () => void
+  - function saveOnboardingStep: (step, data) => Promise<
+  - function saveOptionalStep: (step, data) => Promise<
+  - function completeOnboarding: () => Promise<void>
+  - function skipToStep: (step) => Promise<void>
+  - _...1 more_
+- `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
+- `app\platform\(dashboard)\actions.ts` — function signOut: () => void
+- `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>
+- `app\platform\(dashboard)\credits\actions.ts`
+  - function getCreditHistory: () => Promise<CreditLedgerEntry[]>
+  - function getCreditUsageChart: () => Promise<DailyUsage[]>
+  - function purchaseTopup: (packageId) => Promise<
+  - type DailyUsage
+- `app\platform\(dashboard)\finance\actions.ts` — function getBillingHistory: () => void
+- `app\platform\(dashboard)\leads\actions.ts`
+  - function getLeads: (filters?) => void
+  - function getNewLeadCount: () => Promise<number>
+  - function getTenantVehiclesForFilter: () => void
+  - function updateLeadStatus: (leadId, status) => void
+  - function updateLeadNotes: (leadId, notes) => void
+  - function updateLeadAssignment: (leadId, assignedTo) => void
+- `app\platform\(dashboard)\notification-actions.ts`
+  - function fetchNotifications: () => void
+  - function readNotification: (notificationId) => void
+  - function readAllNotifications: () => void
+- `app\platform\(dashboard)\settings\actions.ts` — function updateProfile: (data, string>
+}) => Promise<, function updateTrackingTags: (data) => Promise<
+- `app\platform\(dashboard)\settings\billing-actions.ts`
+  - function activateSubscription: (data) => Promise<
+  - function cancelSubscriptionAction: () => Promise<
+  - function reactivateSubscription: (data) => Promise<
+  - function changePlanAction: (data) => Promise<
+  - function getSubscriptionInfo: () => void
+  - function getSubscriptionStatus: () => Promise<string>
+  - _...1 more_
+- `app\platform\(dashboard)\settings\domains-actions.ts`
+  - function getDomains: (tenantId) => Promise<TenantDomain[]>
+  - function addDomain: (domain) => Promise<
+  - function removeDomain: (domainId) => Promise<
+- `app\platform\(dashboard)\vehicles\actions-ai.ts`
+  - function generateDescription: (vehicleId) => Promise<GenerateResult>
+  - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
+  - function getCreditBalance: () => Promise<CreditBalance>
+  - function generatePostText: (vehicleId) => Promise<
+  - function generateAiPostText: (vehicleId, platform) => Promise<AiPostResult>
+- `app\platform\(dashboard)\vehicles\actions-plate.ts` — function lookupPlate: (plate) => Promise<LookupPlateResult>, type LookupPlateResult
+- `app\platform\(dashboard)\vehicles\actions.ts`
+  - function createVehicle: (data) => void
+  - function updateVehicle: (id, data) => void
+  - function updateVehicleStatus: (id, status) => void
+  - function deleteVehicle: (id) => void
+  - function getVehicles: () => void
+  - function getVehicle: (id) => void
+  - _...1 more_
+- `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts`
+  - function formatBrl: (value) => string
+  - function formatKm: (value) => string
+  - function capitalize: (s?) => string
+  - function buildShortLinkUrl: (shortCode) => string
+- `app\platform\admin\newsletters\actions.ts`
+  - function sendNewsletter: (input) => Promise<
+  - function getNewsletterHistory: (opts?) => void
+  - type AudienceFilter
+- `app\platform\admin\tenants\actions.ts`
+  - function listTenants: (opts) => Promise<
+  - function getTenantDetails: (tenantId) => void
+  - function updateTenantPlan: (tenantId, planTier) => void
+  - function updateTenantStatus: (tenantId, subscriptionStatus) => void
+  - function updateSubscriptionMetadata: (tenantId, data) => void
+  - function adjustCredits: (tenantId, amount, description) => void
+  - _...1 more_
+- `app\s\[slug]\actions.ts`
+  - function getTenantBySlug: (slug) => void
+  - function getPublicVehicles: (tenantId) => void
+  - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
+- `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
+- `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (tenantId, vehicleId) => void, function trackPhoneClick: (tenantId, vehicleId) => void
+- `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\track.ts` — function track: (params) => Promise<void>
+- `lib\asaas\client.ts`
+  - function createCustomer: (data) => void
+  - function getCustomer: (customerId) => void
+  - function createSubscription: (data) => void
+  - function getSubscription: (subscriptionId) => void
+  - function updateSubscription: (subscriptionId, data) => void
+  - function cancelSubscription: (subscriptionId) => void
+  - _...2 more_
+- `lib\asaas\webhook.ts`
+  - function verifyWebhookToken: (token) => boolean
+  - function isEventProcessed: (eventId) => Promise<boolean>
+  - function persistEvent: (payload, tenantId) => void
+  - function markEventProcessed: (eventId) => void
+  - function handlePaymentConfirmed: (payload) => void
+  - function handlePaymentOverdue: (payload) => void
+  - _...1 more_
+- `lib\auth\get-tenant.ts` — function getTenant: () => void
+- `lib\auth\require-admin.ts` — function requireAdmin: () => void
+- `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
+- `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
+- `lib\credits\debit.ts` — function debitCredits: (tenantId, operationType, cost, description) => Promise<DebitResult>
+- `lib\credits\renewal.ts` — function renewMonthlyCredits: (tenantId, planTier) => Promise<
+- `lib\entitlements\plans.ts`
+  - function getEntitlements: (planTier) => PlanEntitlements
+  - type CrmMode
+  - type PostTemplateMode
+  - type MetricsMode
+  - type PlateSearchCycle
+  - type PlanEntitlements
+  - _...1 more_
+- `lib\entitlements\plate-search.ts`
+  - function getPlateSearchBalance: (tenant, 'plateSearchesUsed' | 'plateSearchesLimit'>) => PlateSearchBalance
+  - function resetPlateSearchCycleIfNeeded: (tenant, 'id' | 'planTier' | 'plateSearchCycleStart'>) => Promise<void>
+  - function assertCanSearchPlate: (tenant, | 'id'
+    | 'planTier'
+    | 'trialEndsAt'
+    | 'subscriptionStatus'
+    | 'cancelsAt'
+    | 'plateSearchesUsed'
+    | 'plateSearchesLimit'
+    | 'plateSearchCycleStart'
+  >) => Promise<void>
+  - function consumePlateSearch: (tenantId) => Promise<void>
+  - type PlateSearchBalance
+- `lib\entitlements\pricing.ts`
+  - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
+  - const PLAN_LABELS: Record<PlanTier, string>
+  - const UPSELL_PRICES
+- `lib\entitlements\trial.ts`
+  - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
+  - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
+  - function isInGracePeriod: (tenant, 'planTier' | 'trialEndsAt' | 'trialGracePeriodEndsAt'>) => boolean
+  - function isDataRetentionExpired: (tenant, 'dataRetentionDeadline'>) => boolean
+  - function isReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => boolean
+  - function assertNotReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => void
+  - _...1 more_
+- `lib\help\articles.ts`
+  - function getAllArticles: () => ArticleMeta[]
+  - function getArticlesByCategory: (category) => ArticleMeta[]
+  - function getArticle: (category, slug) => Article | null
+  - function getSearchIndex: () => Pick<
+  - type ArticleMeta
+  - type Article
+- `lib\help\categories.ts`
+  - function getCategoryBySlug: (slug) => HelpCategory | undefined
+  - type HelpCategory
+  - const HELP_CATEGORIES: HelpCategory[]
+- `lib\hooks\use-browser-notifications.ts` — function useBrowserNotifications: () => void
+- `lib\newsletter\unsubscribe-token.ts`
+  - function generateUnsubscribeToken: (tenantId) => string
+  - function verifyUnsubscribeToken: (token) => void
+  - function buildUnsubscribeUrl: (tenantId) => string
+- `lib\notifications\index.ts`
+  - function createNotification: (input) => void
+  - function getNotifications: (tenantId, limit) => void
+  - function getUnreadCount: (tenantId) => Promise<number>
+  - function markAsRead: (notificationId, tenantId) => void
+  - function markAllAsRead: (tenantId) => void
+- `lib\plans\enforcement.ts`
+  - function getActiveVehicleCount: (tenantId) => Promise<number>
+  - function getVehicleCapacity: (tenantId, planTier) => Promise<VehicleCapacity>
+  - function assertCanAddVehicle: (tenantId, tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => Promise<void>
+  - type VehicleCapacity
+- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle) => void
+- `lib\r2\delete.ts` — function deleteFromR2: (key) => Promise<void>, function extractR2Key: (url) => string | null
+- `lib\r2\upload.ts` — function uploadToR2: (key, body, contentType) => Promise<string>
+- `lib\resend\send-lead-notification.ts` — function sendLeadNotification: (input) => Promise<
+- `lib\resend\send-newsletter.ts` — function sendNewsletterEmail: (input) => Promise<, type NewsletterRecipient
+- `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
+- `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
+- `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
+- `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
+- `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
+- `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
+- `lib\utils\vehicle.ts`
+  - function generateShortCode: () => string
+  - function generateSlug: (brand, model, yearModel) => string
+  - function generateTitle: (brand, model, version, yearModel) => string
+- `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
+- `middleware.ts` — function middleware: (request) => void, const config
+
+---
+
+# Config
+
+## Environment Variables
+
+- `API_PLACAS_ENDPOINT` **required** — .env.example
+- `API_PLACAS_KEY` **required** — .env.example
+- `API_PLACAS_USE_MOCK` **required** — .env.example
+- `ASAAS_API_KEY` **required** — .env.example
+- `ASAAS_SANDBOX` **required** — .env.example
+- `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
+- `BETTER_AUTH_SECRET` **required** — .env.example
+- `BETTER_AUTH_URL` **required** — .env.example
+- `CRON_SECRET` **required** — .env.example
+- `DATABASE_URL` **required** — .env.example
+- `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — lib\newsletter\unsubscribe-token.ts
+- `NEXT_PUBLIC_APP_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
+- `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
+- `OPENAI_API_KEY` **required** — .env.example
+- `R2_ACCESS_KEY_ID` **required** — .env.example
+- `R2_ACCOUNT_ID` **required** — .env.example
+- `R2_BUCKET_NAME` **required** — .env.example
+- `R2_PUBLIC_URL` **required** — .env.example
+- `R2_SECRET_ACCESS_KEY` **required** — .env.example
+- `RESEND_API_KEY` **required** — .env.example
+- `RESEND_FROM_EMAIL` **required** — .env.example
+
+## Config Files
+
+- `.env.example`
+- `drizzle.config.ts`
+- `next.config.ts`
+- `tsconfig.json`
+
+## Key Dependencies
+
+- better-auth: ^1.5.6
+- drizzle-orm: ^0.45.2
+- next: 16.1.4
+- openai: ^6.33.0
+- react: 19.2.3
+- resend: ^6.10.0
+- zod: ^4.3.6
+
+---
+
+# Middleware
+
+## auth
+- auth-schema — `db\schema\auth-schema.ts`
+- auth-client — `lib\auth-client.ts`
+- auth — `lib\auth.ts`
+
+## custom
+- middleware — `middleware.ts`
+
+---
+
+# Dependency Graph
+
+## Most Imported Files (change these carefully)
+
+- `db\schema\tenants.ts` — imported by **10** files
+- `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
+- `app\platform\(dashboard)\vehicles\actions.ts` — imported by **6** files
+- `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
+- `lib\resend\client.ts` — imported by **6** files
+- `db\schema\enums.ts` — imported by **5** files
+- `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **4** files
+- `app\platform\(dashboard)\leads\actions.ts` — imported by **4** files
+- `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — imported by **4** files
+- `db\schema\vehicles.ts` — imported by **4** files
+- `app\platform\(dashboard)\analytics\actions.ts` — imported by **3** files
+- `app\platform\(dashboard)\credits\actions.ts` — imported by **3** files
+- `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
+- `app\platform\admin\tenants\actions.ts` — imported by **3** files
+- `app\s\[slug]\actions.ts` — imported by **3** files
+- `db\schema\auth-schema.ts` — imported by **3** files
+- `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
+- `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
+- `app\(marketing)\sections\solutions\solution.types.ts` — imported by **2** files
+- `app\components\button.tsx` — imported by **2** files
+
+## Import Map (who imports what)
+
+- `db\schema\tenants.ts` ← `db\schema\analytics-events.ts`, `db\schema\billing-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts` +5 more
+- `app\platform\(auth)\onboarding\actions.ts` ← `app\platform\(auth)\onboarding\steps\step-branding.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-context.tsx`, `app\platform\(auth)\onboarding\steps\step-profile.tsx` +1 more
+- `app\platform\(dashboard)\vehicles\actions.ts` ← `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`, `app\platform\(dashboard)\vehicles\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx` +1 more
+- `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\index.ts` +1 more
+- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-trial-expiring.ts` +1 more
+- `db\schema\enums.ts` ← `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `db\schema\tenant-domains.ts`
+- `app\platform\(dashboard)\vehicles\actions-ai.ts` ← `app\components\credit-badge.tsx`, `app\platform\(dashboard)\credits\page.tsx`, `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`, `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
+- `app\platform\(dashboard)\leads\actions.ts` ← `app\components\lead-badge.tsx`, `app\platform\(dashboard)\leads\lead-detail-modal.tsx`, `app\platform\(dashboard)\leads\lead-row.tsx`, `app\platform\(dashboard)\leads\page.tsx`
+- `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+- `db\schema\vehicles.ts` ← `db\schema\analytics-events.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `types\vehicles.ts`
+
+---
+
+_Generated by [codesight](https://github.com/Houseofmvps/codesight) — see your codebase clearly_

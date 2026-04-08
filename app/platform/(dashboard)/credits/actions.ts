@@ -88,6 +88,10 @@ export async function purchaseTopup(
   }
 
   if (!tenant.asaasCustomerId) {
+    // Admin-granted plans don't have Asaas billing — can't purchase via payment
+    if (tenant.billingOrigin === 'admin_granted') {
+      return { success: false, error: 'Seu plano foi concedido pelo administrador. Entre em contato para recargas.' }
+    }
     return { success: false, error: 'Cliente de pagamento não encontrado. Ative uma assinatura primeiro.' }
   }
 

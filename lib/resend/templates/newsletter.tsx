@@ -13,11 +13,13 @@ import {
 type NewsletterEmailProps = {
   subject: string
   body: string
+  unsubscribeUrl?: string
 }
 
 export default function NewsletterEmail({
   subject,
   body,
+  unsubscribeUrl,
 }: NewsletterEmailProps) {
   return (
     <Html>
@@ -45,6 +47,14 @@ export default function NewsletterEmail({
           <Text style={footer}>
             Você recebeu este e-mail porque sua unidade está cadastrada no
             Controle.autos.
+            {unsubscribeUrl && (
+              <>
+                {' '}
+                <a href={unsubscribeUrl} style={unsubscribeLink}>
+                  Cancelar inscrição
+                </a>
+              </>
+            )}
           </Text>
         </Container>
       </Body>
@@ -82,4 +92,9 @@ const footer = {
   fontSize: '12px',
   color: '#9ca3af',
   lineHeight: '18px',
+}
+
+const unsubscribeLink = {
+  color: '#9ca3af',
+  textDecoration: 'underline',
 }

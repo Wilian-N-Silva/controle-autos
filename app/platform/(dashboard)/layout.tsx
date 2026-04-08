@@ -3,9 +3,6 @@ import { Inter } from 'next/font/google'
 import '../../globals.css'
 import Sidebar from '@/app/components/sidebar'
 import DashBoardHeader from '@/app/components/DashboardHeader'
-import UpgradeBanner from '@/app/components/upgrade-banner'
-import FirstVehicleBanner from '@/app/components/first-vehicle-banner'
-import CompleteProfileBanner from '@/app/components/complete-profile-banner'
 import { TenantProvider } from '@/lib/contexts/tenant-context'
 import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
@@ -81,9 +78,6 @@ export default async function DashboardLayout({
         <Sidebar />
         <div className="flex flex-col w-full p-6 gap-4">
           <DashBoardHeader />
-          <UpgradeBanner />
-          <FirstVehicleBanner />
-          <CompleteProfileBanner />
           <div className="h-full w-full">{children}</div>
         </div>
       </div>

@@ -1,0 +1,192 @@
+# Libraries
+
+- `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
+- `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
+- `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
+- `app\api\vehicles\description\route.ts` — function POST: () => void
+- `app\api\vehicles\upload\route.ts` — function POST: (request) => void
+- `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
+- `app\platform\(auth)\login\actions.ts` — function login: (formData) => void
+- `app\platform\(auth)\onboarding\actions.ts`
+  - function checkSlug: (slug) => Promise<
+  - function getOnboardingState: () => void
+  - function saveOnboardingStep: (step, data) => Promise<
+  - function saveOptionalStep: (step, data) => Promise<
+  - function completeOnboarding: () => Promise<void>
+  - function skipToStep: (step) => Promise<void>
+  - _...1 more_
+- `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
+- `app\platform\(dashboard)\actions.ts` — function signOut: () => void
+- `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>
+- `app\platform\(dashboard)\credits\actions.ts`
+  - function getCreditHistory: () => Promise<CreditLedgerEntry[]>
+  - function getCreditUsageChart: () => Promise<DailyUsage[]>
+  - function purchaseTopup: (packageId) => Promise<
+  - type DailyUsage
+- `app\platform\(dashboard)\finance\actions.ts` — function getBillingHistory: () => void
+- `app\platform\(dashboard)\leads\actions.ts`
+  - function getLeads: (filters?) => void
+  - function getNewLeadCount: () => Promise<number>
+  - function getTenantVehiclesForFilter: () => void
+  - function updateLeadStatus: (leadId, status) => void
+  - function updateLeadNotes: (leadId, notes) => void
+  - function updateLeadAssignment: (leadId, assignedTo) => void
+- `app\platform\(dashboard)\notification-actions.ts`
+  - function fetchNotifications: () => void
+  - function readNotification: (notificationId) => void
+  - function readAllNotifications: () => void
+- `app\platform\(dashboard)\settings\actions.ts` — function updateProfile: (data, string>
+}) => Promise<, function updateTrackingTags: (data) => Promise<
+- `app\platform\(dashboard)\settings\billing-actions.ts`
+  - function activateSubscription: (data) => Promise<
+  - function cancelSubscriptionAction: () => Promise<
+  - function reactivateSubscription: (data) => Promise<
+  - function changePlanAction: (data) => Promise<
+  - function getSubscriptionInfo: () => void
+  - function getSubscriptionStatus: () => Promise<string>
+  - _...1 more_
+- `app\platform\(dashboard)\settings\domains-actions.ts`
+  - function getDomains: (tenantId) => Promise<TenantDomain[]>
+  - function addDomain: (domain) => Promise<
+  - function removeDomain: (domainId) => Promise<
+- `app\platform\(dashboard)\vehicles\actions-ai.ts`
+  - function generateDescription: (vehicleId) => Promise<GenerateResult>
+  - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
+  - function getCreditBalance: () => Promise<CreditBalance>
+  - function generatePostText: (vehicleId) => Promise<
+  - function generateAiPostText: (vehicleId, platform) => Promise<AiPostResult>
+- `app\platform\(dashboard)\vehicles\actions-plate.ts` — function lookupPlate: (plate) => Promise<LookupPlateResult>, type LookupPlateResult
+- `app\platform\(dashboard)\vehicles\actions.ts`
+  - function createVehicle: (data) => void
+  - function updateVehicle: (id, data) => void
+  - function updateVehicleStatus: (id, status) => void
+  - function deleteVehicle: (id) => void
+  - function getVehicles: () => void
+  - function getVehicle: (id) => void
+  - _...1 more_
+- `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts`
+  - function formatBrl: (value) => string
+  - function formatKm: (value) => string
+  - function capitalize: (s?) => string
+  - function buildShortLinkUrl: (shortCode) => string
+- `app\platform\admin\newsletters\actions.ts`
+  - function sendNewsletter: (input) => Promise<
+  - function getNewsletterHistory: (opts?) => void
+  - type AudienceFilter
+- `app\platform\admin\tenants\actions.ts`
+  - function listTenants: (opts) => Promise<
+  - function getTenantDetails: (tenantId) => void
+  - function updateTenantPlan: (tenantId, planTier) => void
+  - function updateTenantStatus: (tenantId, subscriptionStatus) => void
+  - function updateSubscriptionMetadata: (tenantId, data) => void
+  - function adjustCredits: (tenantId, amount, description) => void
+  - _...1 more_
+- `app\s\[slug]\actions.ts`
+  - function getTenantBySlug: (slug) => void
+  - function getPublicVehicles: (tenantId) => void
+  - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
+- `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
+- `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (tenantId, vehicleId) => void, function trackPhoneClick: (tenantId, vehicleId) => void
+- `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\track.ts` — function track: (params) => Promise<void>
+- `lib\asaas\client.ts`
+  - function createCustomer: (data) => void
+  - function getCustomer: (customerId) => void
+  - function createSubscription: (data) => void
+  - function getSubscription: (subscriptionId) => void
+  - function updateSubscription: (subscriptionId, data) => void
+  - function cancelSubscription: (subscriptionId) => void
+  - _...2 more_
+- `lib\asaas\webhook.ts`
+  - function verifyWebhookToken: (token) => boolean
+  - function isEventProcessed: (eventId) => Promise<boolean>
+  - function persistEvent: (payload, tenantId) => void
+  - function markEventProcessed: (eventId) => void
+  - function handlePaymentConfirmed: (payload) => void
+  - function handlePaymentOverdue: (payload) => void
+  - _...1 more_
+- `lib\auth\get-tenant.ts` — function getTenant: () => void
+- `lib\auth\require-admin.ts` — function requireAdmin: () => void
+- `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
+- `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
+- `lib\credits\debit.ts` — function debitCredits: (tenantId, operationType, cost, description) => Promise<DebitResult>
+- `lib\credits\renewal.ts` — function renewMonthlyCredits: (tenantId, planTier) => Promise<
+- `lib\entitlements\plans.ts`
+  - function getEntitlements: (planTier) => PlanEntitlements
+  - type CrmMode
+  - type PostTemplateMode
+  - type MetricsMode
+  - type PlateSearchCycle
+  - type PlanEntitlements
+  - _...1 more_
+- `lib\entitlements\plate-search.ts`
+  - function getPlateSearchBalance: (tenant, 'plateSearchesUsed' | 'plateSearchesLimit'>) => PlateSearchBalance
+  - function resetPlateSearchCycleIfNeeded: (tenant, 'id' | 'planTier' | 'plateSearchCycleStart'>) => Promise<void>
+  - function assertCanSearchPlate: (tenant, | 'id'
+    | 'planTier'
+    | 'trialEndsAt'
+    | 'subscriptionStatus'
+    | 'cancelsAt'
+    | 'plateSearchesUsed'
+    | 'plateSearchesLimit'
+    | 'plateSearchCycleStart'
+  >) => Promise<void>
+  - function consumePlateSearch: (tenantId) => Promise<void>
+  - type PlateSearchBalance
+- `lib\entitlements\pricing.ts`
+  - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
+  - const PLAN_LABELS: Record<PlanTier, string>
+  - const UPSELL_PRICES
+- `lib\entitlements\trial.ts`
+  - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
+  - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
+  - function isInGracePeriod: (tenant, 'planTier' | 'trialEndsAt' | 'trialGracePeriodEndsAt'>) => boolean
+  - function isDataRetentionExpired: (tenant, 'dataRetentionDeadline'>) => boolean
+  - function isReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => boolean
+  - function assertNotReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => void
+  - _...1 more_
+- `lib\help\articles.ts`
+  - function getAllArticles: () => ArticleMeta[]
+  - function getArticlesByCategory: (category) => ArticleMeta[]
+  - function getArticle: (category, slug) => Article | null
+  - function getSearchIndex: () => Pick<
+  - type ArticleMeta
+  - type Article
+- `lib\help\categories.ts`
+  - function getCategoryBySlug: (slug) => HelpCategory | undefined
+  - type HelpCategory
+  - const HELP_CATEGORIES: HelpCategory[]
+- `lib\hooks\use-browser-notifications.ts` — function useBrowserNotifications: () => void
+- `lib\newsletter\unsubscribe-token.ts`
+  - function generateUnsubscribeToken: (tenantId) => string
+  - function verifyUnsubscribeToken: (token) => void
+  - function buildUnsubscribeUrl: (tenantId) => string
+- `lib\notifications\index.ts`
+  - function createNotification: (input) => void
+  - function getNotifications: (tenantId, limit) => void
+  - function getUnreadCount: (tenantId) => Promise<number>
+  - function markAsRead: (notificationId, tenantId) => void
+  - function markAllAsRead: (tenantId) => void
+- `lib\plans\enforcement.ts`
+  - function getActiveVehicleCount: (tenantId) => Promise<number>
+  - function getVehicleCapacity: (tenantId, planTier) => Promise<VehicleCapacity>
+  - function assertCanAddVehicle: (tenantId, tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => Promise<void>
+  - type VehicleCapacity
+- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle) => void
+- `lib\r2\delete.ts` — function deleteFromR2: (key) => Promise<void>, function extractR2Key: (url) => string | null
+- `lib\r2\upload.ts` — function uploadToR2: (key, body, contentType) => Promise<string>
+- `lib\resend\send-lead-notification.ts` — function sendLeadNotification: (input) => Promise<
+- `lib\resend\send-newsletter.ts` — function sendNewsletterEmail: (input) => Promise<, type NewsletterRecipient
+- `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
+- `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
+- `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
+- `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
+- `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
+- `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
+- `lib\utils\vehicle.ts`
+  - function generateShortCode: () => string
+  - function generateSlug: (brand, model, yearModel) => string
+  - function generateTitle: (brand, model, version, yearModel) => string
+- `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
+- `middleware.ts` — function middleware: (request) => void, const config

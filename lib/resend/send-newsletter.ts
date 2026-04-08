@@ -1,8 +1,14 @@
 import { resend, EMAIL_FROM } from './client'
 import NewsletterEmail from './templates/newsletter'
+import { buildUnsubscribeUrl } from '@/lib/newsletter/unsubscribe-token'
+
+export type NewsletterRecipient = {
+  email: string
+  tenantId: string
+}
 
 type SendNewsletterInput = {
-  to: string[]
+  recipients: NewsletterRecipient[]
   subject: string
   body: string
 }
@@ -15,16 +21,17 @@ export async function sendNewsletterEmail(
   try {
     // Resend batch API supports up to 100 emails per call
     const batchSize = 100
-    for (let i = 0; i < input.to.length; i += batchSize) {
-      const batch = input.to.slice(i, i + batchSize)
+    for (let i = 0; i < input.recipients.length; i += batchSize) {
+      const batch = input.recipients.slice(i, i + batchSize)
 
-      const emails = batch.map((to) => ({
+      const emails = batch.map((recipient) => ({
         from: EMAIL_FROM,
-        to,
+        to: recipient.email,
         subject: input.subject,
         react: NewsletterEmail({
           subject: input.subject,
           body: input.body,
+          unsubscribeUrl: buildUnsubscribeUrl(recipient.tenantId),
         }),
       }))
 

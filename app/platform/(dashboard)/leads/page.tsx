@@ -1,8 +1,24 @@
-import { getLeads } from './actions'
+import { getLeads, getTenantVehiclesForFilter } from './actions'
 import LeadRow from './lead-row'
+import LeadFilters from './lead-filters'
 
-export default async function LeadsPage() {
-  const leads = await getLeads()
+type Props = {
+  searchParams: Promise<Record<string, string | undefined>>
+}
+
+export default async function LeadsPage({ searchParams }: Props) {
+  const params = await searchParams
+  const filters = {
+    status: params.status,
+    source: params.source,
+    vehicleId: params.vehicleId,
+    from: params.from,
+    to: params.to,
+  }
+  const [leads, vehicles] = await Promise.all([
+    getLeads(filters),
+    getTenantVehiclesForFilter(),
+  ])
 
   return (
     <div className="flex flex-col gap-6">
@@ -12,6 +28,8 @@ export default async function LeadsPage() {
           {leads.length} {leads.length === 1 ? 'lead' : 'leads'}
         </p>
       </div>
+
+      <LeadFilters vehicles={vehicles} />
 
       {leads.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">

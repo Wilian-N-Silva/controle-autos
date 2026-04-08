@@ -8,6 +8,7 @@ import {
   CircleQuestionMarkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  ReceiptTextIcon,
   SettingsIcon,
   SparklesIcon,
   UsersIcon,
@@ -16,6 +17,7 @@ import {
 import { usePathname } from 'next/navigation'
 import CreditBadge from './credit-badge'
 import LeadBadge from './lead-badge'
+import { useTenant } from '@/lib/contexts/tenant-context'
 
 const links: { href: string; label: string; icon: React.ReactNode; badge?: React.ReactNode }[] = [
   { href: '/', label: 'Dashboard', icon: <LayoutDashboardIcon /> },
@@ -23,9 +25,11 @@ const links: { href: string; label: string; icon: React.ReactNode; badge?: React
   { href: '/vehicles', label: 'Pátio', icon: <WarehouseIcon /> },
   { href: '/leads', label: 'Leads', icon: <UsersIcon />, badge: <LeadBadge /> },
   { href: '/credits', label: 'Créditos IA', icon: <SparklesIcon /> },
+  { href: '/finance', label: 'Financeiro', icon: <ReceiptTextIcon /> },
 ]
 
 export default function Sidebar() {
+  const { tenant } = useTenant()
 
   return (
     <aside className="w-70 h-full flex flex-col bg-linear-to-t from-nocturne-700 to-nocturne-900 rounded-tr-4xl rounded-br-4xl px-6 py-8 gap-8 justify-between">
@@ -66,7 +70,7 @@ export default function Sidebar() {
             Configurações
           </Button>
           <a
-            href="/ajuda"
+            href={`${(process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000').includes('localhost') ? 'http' : 'https'}://${process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'}/ajuda`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-medium rounded-full transition-colors px-4 py-2 text-base justify-start bg-transparent text-white hover:bg-slate-100 hover:text-nocturne-800"
@@ -87,17 +91,19 @@ export default function Sidebar() {
 
       <div className="flex flex-col gap-2">
         <CreditBadge />
-        <div className="flex flex-col gap-6 rounded-3xl p-6 bg-nocturne-800">
-          <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-xl">Seja Turbo</h3>
-            <p className="text-sm">
-              Contrate o plano Turbo e tenha mais benefícios
-            </p>
+        {tenant.planTier !== 'turbo' && (
+          <div className="flex flex-col gap-6 rounded-3xl p-6 bg-nocturne-800">
+            <div className="flex flex-col gap-2">
+              <h3 className="font-bold text-xl">Seja Turbo</h3>
+              <p className="text-sm">
+                Contrate o plano Turbo e tenha mais benefícios
+              </p>
+            </div>
+            <Button className="w-full" variant="secondary" href="/settings">
+              Saiba mais
+            </Button>
           </div>
-          <Button className="w-full" variant="secondary" href="/settings">
-            Saiba mais
-          </Button>
-        </div>
+        )}
         <div className="text-center">
           <span className="">v.0.0.1.a</span>
         </div>

@@ -164,12 +164,21 @@ export async function updateTenantPlan(tenantId: string, planTier: PlanTier) {
 
   const entitlements = PLAN_ENTITLEMENTS[planTier]
 
+  // When admin assigns a paid plan, also activate the subscription
+  // and mark billing origin so the tenant doesn't hit "customer not found" errors
+  const isPaid = planTier !== 'test_drive'
+
   await db
     .update(tenants)
     .set({
       planTier,
       aiMonthlyCredits: entitlements.monthlyAiCredits,
       plateSearchesLimit: entitlements.plateSearchLimit,
+      ...(isPaid && {
+        subscriptionStatus: 'active' as const,
+        billingOrigin: 'admin_granted',
+        billingCycle: 'monthly' as const,
+      }),
       updatedAt: new Date(),
     })
     .where(eq(tenants.id, tenantId))
@@ -187,6 +196,33 @@ export async function updateTenantStatus(
     .update(tenants)
     .set({
       subscriptionStatus,
+      updatedAt: new Date(),
+    })
+    .where(eq(tenants.id, tenantId))
+
+  revalidatePath(`/admin/tenants/${tenantId}`)
+}
+
+export async function updateSubscriptionMetadata(
+  tenantId: string,
+  data: {
+    billingOrigin: string
+    discountPercent: number | null
+    discountNotes: string
+    isLifetime: boolean
+    adminNotes: string
+  },
+) {
+  await requireAdmin()
+
+  await db
+    .update(tenants)
+    .set({
+      billingOrigin: data.billingOrigin || null,
+      discountPercent: data.discountPercent,
+      discountNotes: data.discountNotes.trim() || null,
+      isLifetime: data.isLifetime,
+      adminNotes: data.adminNotes.trim() || null,
       updatedAt: new Date(),
     })
     .where(eq(tenants.id, tenantId))
