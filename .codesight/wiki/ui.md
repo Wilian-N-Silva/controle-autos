@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**105 components** (react)
+**106 components** (react)
 
 ## Client Components
 
@@ -37,8 +37,9 @@
 - **TrackingTagsSection** — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
 - **VehicleWizard** — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
 - **VehicleListClient** — props: vehicles — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
-- **AiActionsClient** — props: vehicleId, currentDescription — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
+- **AiActionsClient** — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
 - **VehicleDetailClient** — props: vehicleId, currentStatus — `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`
+- **PhotoManager** — props: vehicleId, initialPhotos — `app\platform\(dashboard)\vehicles\[id]\photo-manager.tsx`
 - **PdfViewer** — props: vehicle, qrUrl, templateName — `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`
 - **QrPrintClient** — props: vehicle — `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`
 - **AdminSidebar** — `app\platform\admin\admin-sidebar.tsx`

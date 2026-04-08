@@ -69,10 +69,11 @@
 - **VehiclesPage** — `app\platform\(dashboard)\vehicles\page.tsx`
 - **VehicleCard** — props: vehicle — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
 - **VehicleListClient** [client] — props: vehicles — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
-- **AiActionsClient** [client] — props: vehicleId, currentDescription — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
+- **AiActionsClient** [client] — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
 - **VehicleDetailClient** [client] — props: vehicleId, currentStatus — `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`
 - **EditVehiclePage** — props: params — `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`
 - **VehicleDetailPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\page.tsx`
+- **PhotoManager** [client] — props: vehicleId, initialPhotos — `app\platform\(dashboard)\vehicles\[id]\photo-manager.tsx`
 - **QrPrintPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\qr\page.tsx`
 - **PdfViewer** [client] — props: vehicle, qrUrl, templateName — `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`
 - **QrPrintClient** [client] — props: vehicle — `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`

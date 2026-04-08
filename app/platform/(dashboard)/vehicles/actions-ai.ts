@@ -1,14 +1,14 @@
 'use server'
 
 import { db } from '@/db'
-import { vehicles } from '@/db/schema'
+import { vehicles, aiGeneratedTexts } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
 import { debitCredits } from '@/lib/credits'
 import { CREDIT_COSTS } from '@/lib/credits/constants'
 import { getBalance } from '@/lib/credits/balance'
 import { buildDescriptionPrompt } from '@/lib/prompts/build-description-prompt'
 import { renderPostTemplate } from '@/lib/templates/post-template'
-import { eq, and } from 'drizzle-orm'
+import { eq, and, desc } from 'drizzle-orm'
 import { assertNotReadOnly } from '@/lib/entitlements'
 import { revalidatePath } from 'next/cache'
 import OpenAI from 'openai'
@@ -199,11 +199,38 @@ Link: ${shortLink}`
       return { success: false, error: 'Falha ao gerar texto de post' }
     }
 
+    // Persist generated text for later reuse
+    await db.insert(aiGeneratedTexts).values({
+      vehicleId,
+      tenantId: tenant.id,
+      platform,
+      text,
+    })
+
     return { success: true, text, balanceAfter: debit.balanceAfter }
   } catch (err) {
     console.error('[ai-post] generation error:', err)
     return { success: false, error: 'Erro ao gerar texto com IA' }
   }
+}
+
+/**
+ * Get saved AI-generated post texts for a vehicle.
+ */
+export async function getSavedPostTexts(vehicleId: string) {
+  const { tenant } = await getTenant()
+
+  return db
+    .select()
+    .from(aiGeneratedTexts)
+    .where(
+      and(
+        eq(aiGeneratedTexts.vehicleId, vehicleId),
+        eq(aiGeneratedTexts.tenantId, tenant.id),
+      ),
+    )
+    .orderBy(desc(aiGeneratedTexts.createdAt))
+    .limit(10)
 }
 
 // --- Internal ---

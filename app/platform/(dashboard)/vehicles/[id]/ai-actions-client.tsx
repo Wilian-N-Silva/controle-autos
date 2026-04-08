@@ -5,12 +5,21 @@ import Button from '@/app/components/button'
 import { generateDescription, generatePostText, generateAiPostText } from '../actions-ai'
 import { Sparkles, Loader2, Copy, Check, FileText, Wand2 } from 'lucide-react'
 
+type SavedText = {
+  id: string
+  platform: string
+  text: string
+  createdAt: Date
+}
+
 export default function AiActionsClient({
   vehicleId,
   currentDescription,
+  savedTexts = [],
 }: {
   vehicleId: string
   currentDescription: string | null
+  savedTexts?: SavedText[]
 }) {
   const [isPending, startTransition] = useTransition()
   const [aiError, setAiError] = useState<string | null>(null)
@@ -33,6 +42,8 @@ export default function AiActionsClient({
       const result = await generateDescription(vehicleId)
       if (!result.success) {
         setAiError(result.error)
+      } else {
+        window.dispatchEvent(new Event('credit-update'))
       }
     })
   }
@@ -59,6 +70,7 @@ export default function AiActionsClient({
       const result = await generateAiPostText(vehicleId, aiPostPlatform)
       if (result.success) {
         setAiPostText(result.text)
+        window.dispatchEvent(new Event('credit-update'))
       } else {
         setAiPostError(result.error)
       }
@@ -203,6 +215,67 @@ export default function AiActionsClient({
         )}
         {aiPostError && <p className="text-sm text-red-400">{aiPostError}</p>}
       </div>
+
+      {/* Saved AI texts */}
+      {savedTexts.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <h3 className="text-sm text-white/40">Textos gerados anteriormente</h3>
+          <div className="flex flex-col gap-2">
+            {savedTexts.map((item) => (
+              <SavedTextCard key={item.id} item={item} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const PLATFORM_LABELS: Record<string, string> = {
+  instagram: 'Instagram',
+  olx: 'OLX',
+  whatsapp: 'WhatsApp',
+}
+
+function SavedTextCard({ item }: { item: SavedText }) {
+  const [copied, setCopied] = useState(false)
+
+  function handleCopy() {
+    navigator.clipboard.writeText(item.text)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <div className="relative bg-white/5 border border-white/10 rounded-lg p-3">
+      <div className="flex items-center gap-2 mb-1.5">
+        <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white/50">
+          {PLATFORM_LABELS[item.platform] ?? item.platform}
+        </span>
+        <span className="text-[10px] text-white/30">
+          {new Date(item.createdAt).toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
+        </span>
+      </div>
+      <pre className="text-sm text-white/60 whitespace-pre-wrap font-sans line-clamp-4">
+        {item.text}
+      </pre>
+      <button
+        type="button"
+        onClick={handleCopy}
+        className="absolute top-2 right-2 p-1.5 rounded-md bg-white/10 hover:bg-white/20 transition-colors"
+        title="Copiar"
+      >
+        {copied ? (
+          <Check className="w-3.5 h-3.5 text-green-400" />
+        ) : (
+          <Copy className="w-3.5 h-3.5 text-white/60" />
+        )}
+      </button>
     </div>
   )
 }

@@ -149,6 +149,19 @@ export async function deleteVehicle(id: string) {
   redirect('/vehicles')
 }
 
+export async function updateVehiclePhotos(id: string, photos: string[]) {
+  const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
+
+  await db
+    .update(vehicles)
+    .set({ photos, updatedAt: new Date() })
+    .where(and(eq(vehicles.id, id), eq(vehicles.tenantId, tenant.id)))
+
+  revalidatePath('/vehicles')
+  revalidatePath(`/vehicles/${id}`)
+}
+
 export async function getVehicles() {
   const { tenant } = await getTenant()
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { getCreditBalance } from '../platform/(dashboard)/vehicles/actions-ai'
 import { Sparkles } from 'lucide-react'
 import type { CreditBalance } from '@/types'
@@ -8,9 +8,18 @@ import type { CreditBalance } from '@/types'
 export default function CreditBadge() {
   const [balance, setBalance] = useState<CreditBalance | null>(null)
 
-  useEffect(() => {
+  const refresh = useCallback(() => {
     getCreditBalance().then(setBalance).catch(() => {})
   }, [])
+
+  useEffect(() => {
+    refresh()
+
+    // Listen for credit-consuming events to refresh
+    const handler = () => refresh()
+    window.addEventListener('credit-update', handler)
+    return () => window.removeEventListener('credit-update', handler)
+  }, [refresh])
 
   if (!balance) return null
 

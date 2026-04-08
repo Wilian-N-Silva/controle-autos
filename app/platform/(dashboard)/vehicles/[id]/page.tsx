@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation'
 import { getVehicle } from '../actions'
+import { getSavedPostTexts } from '../actions-ai'
 import Button from '@/app/components/button'
 import VehicleDetailClient from './detail-client'
 import AiActionsClient from './ai-actions-client'
+import PhotoManager from './photo-manager'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -50,7 +52,10 @@ export default async function VehicleDetailPage({ params }: Props) {
 
   if (!vehicle) notFound()
 
-  const photos = (vehicle.photos as string[]) ?? []
+  const [photos, savedTexts] = await Promise.all([
+    Promise.resolve((vehicle.photos as string[]) ?? []),
+    getSavedPostTexts(id),
+  ])
   const details = (vehicle.details as string[]) ?? []
   const options = (vehicle.options as string[]) ?? []
   const badge = STATUS_BADGE[vehicle.status] ?? STATUS_BADGE.hidden
@@ -79,20 +84,7 @@ export default async function VehicleDetailPage({ params }: Props) {
       </div>
 
       {/* Photos */}
-      {photos.length > 0 && (
-        <div className="flex gap-2 overflow-x-auto">
-          {photos.map((url, i) => (
-            <img
-              key={url}
-              src={url}
-              alt={`Foto ${i + 1}`}
-              className={`rounded-lg object-cover flex-shrink-0 ${
-                i === 0 ? 'w-80 h-60' : 'w-40 h-60'
-              }`}
-            />
-          ))}
-        </div>
-      )}
+      <PhotoManager vehicleId={id} initialPhotos={photos} />
 
       {/* Details grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -172,6 +164,12 @@ export default async function VehicleDetailPage({ params }: Props) {
       <AiActionsClient
         vehicleId={id}
         currentDescription={vehicle.aiDescription}
+        savedTexts={savedTexts.map((t) => ({
+          id: t.id,
+          platform: t.platform,
+          text: t.text,
+          createdAt: t.createdAt,
+        }))}
       />
     </div>
   )

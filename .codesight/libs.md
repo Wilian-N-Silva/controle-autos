@@ -56,15 +56,16 @@
   - function getCreditBalance: () => Promise<CreditBalance>
   - function generatePostText: (vehicleId) => Promise<
   - function generateAiPostText: (vehicleId, platform) => Promise<AiPostResult>
+  - function getSavedPostTexts: (vehicleId) => void
 - `app\platform\(dashboard)\vehicles\actions-plate.ts` — function lookupPlate: (plate) => Promise<LookupPlateResult>, type LookupPlateResult
 - `app\platform\(dashboard)\vehicles\actions.ts`
   - function createVehicle: (data) => void
   - function updateVehicle: (id, data) => void
   - function updateVehicleStatus: (id, status) => void
   - function deleteVehicle: (id) => void
+  - function updateVehiclePhotos: (id, photos) => void
   - function getVehicles: () => void
-  - function getVehicle: (id) => void
-  - _...1 more_
+  - _...2 more_
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts`
   - function formatBrl: (value) => string
   - function formatKm: (value) => string
