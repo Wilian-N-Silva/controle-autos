@@ -93,6 +93,32 @@ function hasSessionCookie(request: NextRequest): boolean {
   return !!request.cookies.get('better-auth.session_token')?.value
 }
 
+// In-memory cache for custom domain → slug resolution (5-minute TTL)
+const domainCache = new Map<string, { slug: string | null; expiresAt: number }>()
+const CACHE_TTL = 5 * 60 * 1000 // 5 minutes
+
+async function resolveCustomDomain(
+  host: string,
+  request: NextRequest,
+): Promise<string | null> {
+  const now = Date.now()
+  const cached = domainCache.get(host)
+  if (cached && cached.expiresAt > now) {
+    return cached.slug
+  }
+
+  try {
+    const resolveUrl = new URL('/api/domains/resolve', request.url)
+    resolveUrl.searchParams.set('domain', host)
+    const res = await fetch(resolveUrl.toString())
+    const { slug } = await res.json()
+    domainCache.set(host, { slug, expiresAt: now + CACHE_TTL })
+    return slug
+  } catch {
+    return null
+  }
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const subdomain = extractSubdomain(request)
@@ -184,6 +210,25 @@ export async function middleware(request: NextRequest) {
       new URL(`/s/${subdomain}${pathname}`, request.url),
     )
     return attachStorefrontCookies(request, res)
+  }
+
+  // === Custom domain resolution (e.g. www.minhaloja.com.br) ===
+  if (!subdomain) {
+    const host = request.headers.get('host')?.split(':')[0] || ''
+    const rootDomain = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000').split(':')[0]
+
+    // Only attempt resolution for non-root, non-localhost hosts
+    if (host && host !== rootDomain && host !== `www.${rootDomain}` && !host.includes('localhost')) {
+      const slug = await resolveCustomDomain(host, request)
+      if (slug) {
+        if (pathname === '/') {
+          const res = NextResponse.rewrite(new URL(`/s/${slug}`, request.url))
+          return attachStorefrontCookies(request, res)
+        }
+        const res = NextResponse.rewrite(new URL(`/s/${slug}${pathname}`, request.url))
+        return attachStorefrontCookies(request, res)
+      }
+    }
   }
 
   // Default (no subdomain):

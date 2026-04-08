@@ -1,13 +1,16 @@
 'use client'
 
-import { useState } from 'react'
-import { addDomain, removeDomain } from './domains-actions'
+import { useState, useEffect } from 'react'
+import { addDomain, removeDomain, verifyDomain, getDomainEntitlement } from './domains-actions'
+import type { VerifyResult } from './domains-actions'
 import Button from '@/app/components/button'
 import {
   GlobeIcon,
   TrashIcon,
-  CopyIcon,
-  CheckIcon,
+  CheckCircleIcon,
+  AlertCircleIcon,
+  LoaderIcon,
+  LockIcon,
 } from 'lucide-react'
 import type { TenantDomain } from '@/types'
 
@@ -33,7 +36,13 @@ export default function DomainsSection({
   const [domainInput, setDomainInput] = useState('')
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [copiedToken, setCopiedToken] = useState<string | null>(null)
+  const [verifying, setVerifying] = useState<string | null>(null)
+  const [verifyResult, setVerifyResult] = useState<Record<string, VerifyResult>>({})
+  const [entitlement, setEntitlement] = useState<'included' | 'addon' | 'locked' | null>(null)
+
+  useEffect(() => {
+    getDomainEntitlement().then(setEntitlement)
+  }, [])
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault()
@@ -46,7 +55,6 @@ export default function DomainsSection({
 
     if (result.success) {
       setDomainInput('')
-      // Refresh will come from revalidatePath, but update local state optimistically
       window.location.reload()
     } else {
       setError(result.error ?? 'Erro ao adicionar')
@@ -59,22 +67,66 @@ export default function DomainsSection({
     const result = await removeDomain(domainId)
     if (result.success) {
       setDomains((prev) => prev.filter((d) => d.id !== domainId))
+      setVerifyResult((prev) => {
+        const next = { ...prev }
+        delete next[domainId]
+        return next
+      })
     }
   }
 
-  function copyToClipboard(text: string, id: string) {
-    navigator.clipboard.writeText(text)
-    setCopiedToken(id)
-    setTimeout(() => setCopiedToken(null), 2000)
+  async function handleVerify(domainId: string) {
+    setVerifying(domainId)
+    const result = await verifyDomain(domainId)
+    setVerifyResult((prev) => ({ ...prev, [domainId]: result }))
+
+    if (result.status === 'active') {
+      setDomains((prev) =>
+        prev.map((d) => (d.id === domainId ? { ...d, status: 'active' } : d)),
+      )
+    }
+
+    setVerifying(null)
+  }
+
+  if (entitlement === null) return null
+
+  if (entitlement === 'locked') {
+    return (
+      <section className="flex flex-col gap-4 bg-white/5 rounded-xl p-6">
+        <div>
+          <h2 className="text-lg font-semibold">Dominio personalizado</h2>
+          <p className="text-sm text-white/50 mt-1">
+            Configure um dominio proprio para sua vitrine.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 bg-white/5 rounded-lg p-4 border border-white/10">
+          <LockIcon className="w-5 h-5 text-white/30 shrink-0" />
+          <div>
+            <p className="text-sm font-medium text-white/70">
+              Disponivel nos planos Start e Turbo
+            </p>
+            <p className="text-xs text-white/40 mt-0.5">
+              Faca upgrade do seu plano para usar um dominio personalizado.
+            </p>
+          </div>
+        </div>
+      </section>
+    )
   }
 
   return (
     <section className="flex flex-col gap-4 bg-white/5 rounded-xl p-6">
       <div>
-        <h2 className="text-lg font-semibold">Domínio personalizado</h2>
+        <h2 className="text-lg font-semibold">Dominio personalizado</h2>
         <p className="text-sm text-white/50 mt-1">
-          Configure um domínio próprio para sua vitrine.
+          Configure um dominio proprio para sua vitrine.
         </p>
+        {entitlement === 'addon' && (
+          <p className="text-xs text-blue-400 mt-1">
+            Addon disponivel — R$29,90/mes
+          </p>
+        )}
       </div>
 
       <form onSubmit={handleAdd} className="flex gap-2">
@@ -96,7 +148,8 @@ export default function DomainsSection({
         <div className="flex flex-col gap-3 mt-2">
           {domains.map((d) => {
             const status = statusConfig[d.status] ?? statusConfig.pending
-            const cnameTarget = `${d.verificationToken}.verify.controle.autos`
+            const vr = verifyResult[d.id]
+            const isVerifying = verifying === d.id
 
             return (
               <div
@@ -113,41 +166,81 @@ export default function DomainsSection({
                       {status.label}
                     </span>
                   </div>
-                  <button
-                    onClick={() => handleRemove(d.id)}
-                    className="text-white/30 hover:text-red-400 transition-colors"
-                    title="Remover domínio"
-                  >
-                    <TrashIcon className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {d.status === 'pending' && (
-                  <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-3 text-sm">
-                    <p className="text-yellow-400 font-medium mb-2">
-                      Configure o registro DNS
-                    </p>
-                    <p className="text-white/60 mb-2">
-                      Aponte um registro <code className="text-white/80">CNAME</code> no seu provedor de DNS:
-                    </p>
-                    <div className="flex items-center gap-2 bg-white/5 rounded-md px-3 py-2 font-mono text-xs">
-                      <span className="text-white/50">
-                        {d.domain} →
-                      </span>
-                      <span className="text-white flex-1">{cnameTarget}</span>
+                  <div className="flex items-center gap-2">
+                    {d.status !== 'active' && (
                       <button
-                        onClick={() => copyToClipboard(cnameTarget, d.id)}
-                        className="text-white/30 hover:text-white transition-colors"
-                        title="Copiar"
+                        onClick={() => handleVerify(d.id)}
+                        disabled={isVerifying}
+                        className="text-sm text-blue-400 hover:text-blue-300 transition-colors disabled:opacity-50"
                       >
-                        {copiedToken === d.id ? (
-                          <CheckIcon className="w-3.5 h-3.5 text-green-400" />
+                        {isVerifying ? (
+                          <span className="flex items-center gap-1">
+                            <LoaderIcon className="w-3.5 h-3.5 animate-spin" />
+                            Verificando...
+                          </span>
                         ) : (
-                          <CopyIcon className="w-3.5 h-3.5" />
+                          'Verificar agora'
                         )}
                       </button>
-                    </div>
+                    )}
+                    <button
+                      onClick={() => handleRemove(d.id)}
+                      className="text-white/30 hover:text-red-400 transition-colors"
+                      title="Remover dominio"
+                    >
+                      <TrashIcon className="w-4 h-4" />
+                    </button>
                   </div>
+                </div>
+
+                {/* Verified successfully */}
+                {d.status === 'active' && (
+                  <div className="flex items-center gap-2 text-green-400 text-sm">
+                    <CheckCircleIcon className="w-4 h-4" />
+                    Dominio verificado e ativo
+                  </div>
+                )}
+
+                {/* Verification result with DNS records */}
+                {vr && vr.status === 'pending' && vr.dnsRecords && (
+                  <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-3 text-sm">
+                    <p className="text-yellow-400 font-medium mb-2">
+                      Configure os registros DNS
+                    </p>
+                    <p className="text-white/60 mb-3">
+                      Adicione os seguintes registros no painel do seu provedor de DNS:
+                    </p>
+                    <div className="flex flex-col gap-2">
+                      {vr.dnsRecords.map((record, i) => (
+                        <div
+                          key={i}
+                          className="flex items-center gap-3 bg-white/5 rounded-md px-3 py-2 font-mono text-xs"
+                        >
+                          <span className="text-white/50 w-14 shrink-0">{record.type}</span>
+                          <span className="text-white/50 flex-1 truncate">{record.name}</span>
+                          <span className="text-white flex-1 truncate">{record.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-white/40 text-xs mt-3">
+                      Alteracoes de DNS podem levar ate 48h para propagar. Clique em &quot;Verificar agora&quot; para checar novamente.
+                    </p>
+                  </div>
+                )}
+
+                {/* Verification failed */}
+                {vr && vr.status === 'failed' && (
+                  <div className="flex items-center gap-2 text-red-400 text-sm">
+                    <AlertCircleIcon className="w-4 h-4" />
+                    {vr.error || 'Falha na verificacao'}
+                  </div>
+                )}
+
+                {/* Initial pending state (before first verify click) */}
+                {d.status === 'pending' && !vr && (
+                  <p className="text-sm text-white/40">
+                    Clique em &quot;Verificar agora&quot; para ver as instrucoes de DNS.
+                  </p>
                 )}
               </div>
             )

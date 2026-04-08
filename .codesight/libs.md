@@ -2,6 +2,7 @@
 
 - `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\domains\resolve\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
 - `app\api\profile\upload\route.ts` — function POST: (request) => void
@@ -49,8 +50,11 @@
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
   - function getDomains: (tenantId) => Promise<TenantDomain[]>
+  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
+  - function verifyDomain: (domainId) => Promise<VerifyResult>
+  - type VerifyResult
 - `app\platform\(dashboard)\vehicles\actions-ai.ts`
   - function generateDescription: (vehicleId) => Promise<GenerateResult>
   - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
@@ -191,5 +195,13 @@
   - function generateShortCode: () => string
   - function generateSlug: (brand, model, yearModel) => string
   - function generateTitle: (brand, model, version, yearModel) => string
+- `lib\vercel\domains.ts`
+  - function addDomainToVercel: (domain) => Promise<VercelDomainInfo>
+  - function removeDomainFromVercel: (domain) => Promise<void>
+  - function getDomainConfig: (domain) => Promise<VercelDomainConfig>
+  - function verifyDomainOnVercel: (domain) => Promise<VercelDomainInfo>
+  - function getDomainFromVercel: (domain) => Promise<VercelDomainInfo | null>
+  - type VercelDomainConfig
+  - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config

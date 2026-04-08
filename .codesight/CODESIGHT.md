@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 9 routes | 4 models | 107 components | 64 lib files | 23 env vars | 5 middleware
-> **Token savings:** this file is ~8.100 tokens. Without it, AI exploration would cost ~71.000 tokens. **Saves ~63.000 tokens per conversation.**
+> 10 routes | 4 models | 107 components | 66 lib files | 26 env vars | 5 middleware
+> **Token savings:** this file is ~8.300 tokens. Without it, AI exploration would cost ~72.500 tokens. **Saves ~64.100 tokens per conversation.**
 
 ---
 
@@ -11,6 +11,7 @@
 
 - `GET` `/api/cron/renew-credits` → out: { error } [auth, db]
 - `GET` `/api/cron/trial-expiring` → out: { error } [auth, db, email]
+- `GET` `/api/domains/resolve` → out: { slug } [db, cache]
 - `GET` `/api/feed/[slug]` params(slug) [db, cache]
 - `GET` `/api/newsletter/unsubscribe` [auth, db]
 - `POST` `/api/profile/upload` → out: { error } [auth, upload]
@@ -178,6 +179,7 @@
 
 - `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\domains\resolve\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
 - `app\api\profile\upload\route.ts` — function POST: (request) => void
@@ -225,8 +227,11 @@
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
   - function getDomains: (tenantId) => Promise<TenantDomain[]>
+  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
+  - function verifyDomain: (domainId) => Promise<VerifyResult>
+  - type VerifyResult
 - `app\platform\(dashboard)\vehicles\actions-ai.ts`
   - function generateDescription: (vehicleId) => Promise<GenerateResult>
   - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
@@ -367,6 +372,14 @@
   - function generateShortCode: () => string
   - function generateSlug: (brand, model, yearModel) => string
   - function generateTitle: (brand, model, version, yearModel) => string
+- `lib\vercel\domains.ts`
+  - function addDomainToVercel: (domain) => Promise<VercelDomainInfo>
+  - function removeDomainFromVercel: (domain) => Promise<void>
+  - function getDomainConfig: (domain) => Promise<VercelDomainConfig>
+  - function verifyDomainOnVercel: (domain) => Promise<VercelDomainInfo>
+  - function getDomainFromVercel: (domain) => Promise<VercelDomainInfo | null>
+  - type VercelDomainConfig
+  - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config
 
@@ -399,6 +412,9 @@
 - `R2_SECRET_ACCESS_KEY` **required** — .env.example
 - `RESEND_API_KEY` **required** — .env.example
 - `RESEND_FROM_EMAIL` **required** — .env.example
+- `VERCEL_API_TOKEN` (has default) — .env
+- `VERCEL_PROJECT_ID` (has default) — .env
+- `VERCEL_TEAM_ID` (has default) — .env
 
 ## Config Files
 
@@ -448,6 +464,7 @@
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — imported by **4** files
 - `app\platform\(dashboard)\analytics\actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\credits\actions.ts` — imported by **3** files
+- `app\platform\(dashboard)\settings\domains-actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
 - `app\s\[slug]\actions.ts` — imported by **3** files
@@ -455,7 +472,6 @@
 - `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
 - `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
 - `app\(marketing)\sections\solutions\solution.types.ts` — imported by **2** files
-- `app\components\button.tsx` — imported by **2** files
 
 ## Import Map (who imports what)
 
