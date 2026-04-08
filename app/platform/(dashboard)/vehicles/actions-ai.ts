@@ -117,6 +117,95 @@ export async function generatePostText(
   return { success: true, text }
 }
 
+type AiPostResult =
+  | { success: true; text: string; balanceAfter: number }
+  | { success: false; error: string }
+
+/**
+ * Generate social-media-ready post text using LLM. Costs 1 AI credit.
+ */
+export async function generateAiPostText(
+  vehicleId: string,
+  platform: 'instagram' | 'olx' | 'whatsapp' = 'instagram',
+): Promise<AiPostResult> {
+  const { tenant } = await getTenant()
+  assertNotReadOnly(tenant)
+
+  const vehicle = await db.query.vehicles.findFirst({
+    where: and(eq(vehicles.id, vehicleId), eq(vehicles.tenantId, tenant.id)),
+  })
+
+  if (!vehicle) return { success: false, error: 'Veículo não encontrado' }
+
+  const cost = CREDIT_COSTS.ai_post!
+  const debit = await debitCredits(
+    tenant.id,
+    'ai_post',
+    cost,
+    `Post IA (${platform}): ${vehicle.brand} ${vehicle.model} ${vehicle.yearModel}`,
+  )
+
+  if (!debit.success) return debit
+
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'localhost:3000'
+  const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+  const shortLink = `${protocol}://${rootDomain}/v/${vehicle.shortCode}`
+  const price = Number(vehicle.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+  const km = vehicle.usageValue?.toLocaleString('pt-BR') ?? '0'
+
+  const platformGuide: Record<string, string> = {
+    instagram: 'Instagram: até 200 palavras, use emojis com moderação, hashtags relevantes no final, tom vibrante e visual.',
+    olx: 'OLX: até 150 palavras, direto ao ponto, sem emojis excessivos, foco nos dados técnicos e diferenciais.',
+    whatsapp: 'WhatsApp: até 100 palavras, tom pessoal e amigável, inclua o link e convite para conversa.',
+  }
+
+  const systemPrompt = `Você é um copywriter especializado em anúncios de veículos para revendas brasileiras.
+Gere um texto de post para publicação em rede social.
+Plataforma-alvo: ${platformGuide[platform]}
+Regras:
+- Escreva em português brasileiro natural
+- Destaque os pontos fortes do veículo
+- Inclua o preço e quilometragem
+- Inclua o link curto no final
+- NÃO invente dados que não foram fornecidos
+- NÃO use markdown, apenas texto puro`
+
+  const userPrompt = `Veículo: ${vehicle.brand} ${vehicle.model} ${vehicle.version}
+Ano: ${vehicle.yearManufacture}/${vehicle.yearModel}
+Cor: ${vehicle.color}
+Combustível: ${vehicle.fuelType}
+Câmbio: ${vehicle.transmissionType}
+KM: ${km}
+Preço: ${price}
+Blindado: ${vehicle.armored ? 'Sim' : 'Não'}
+Opcionais: ${Array.isArray(vehicle.options) ? (vehicle.options as string[]).join(', ') || 'N/A' : 'N/A'}
+Descrição existente: ${vehicle.aiDescription || 'N/A'}
+Link: ${shortLink}`
+
+  try {
+    const completion = await openai.chat.completions.create({
+      model: 'gpt-4o-mini',
+      temperature: 0.8,
+      max_tokens: 400,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt },
+      ],
+    })
+
+    const text = completion.choices[0]?.message?.content?.trim()
+
+    if (!text) {
+      return { success: false, error: 'Falha ao gerar texto de post' }
+    }
+
+    return { success: true, text, balanceAfter: debit.balanceAfter }
+  } catch (err) {
+    console.error('[ai-post] generation error:', err)
+    return { success: false, error: 'Erro ao gerar texto com IA' }
+  }
+}
+
 // --- Internal ---
 
 async function callAiDescription(

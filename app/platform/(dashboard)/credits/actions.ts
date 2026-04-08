@@ -3,7 +3,8 @@
 import { db } from '@/db'
 import { creditLedger } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
-import { eq, desc } from 'drizzle-orm'
+import { eq, desc, and, gte, lt } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import type { CreditLedgerEntry } from '@/types'
 
 export async function getCreditHistory(): Promise<CreditLedgerEntry[]> {
@@ -15,4 +16,61 @@ export async function getCreditHistory(): Promise<CreditLedgerEntry[]> {
     .where(eq(creditLedger.tenantId, tenant.id))
     .orderBy(desc(creditLedger.createdAt))
     .limit(50)
+}
+
+export type DailyUsage = {
+  date: string // YYYY-MM-DD
+  total: number
+  byType: Record<string, number>
+}
+
+export async function getCreditUsageChart(): Promise<DailyUsage[]> {
+  const { tenant } = await getTenant()
+
+  const thirtyDaysAgo = new Date()
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+  thirtyDaysAgo.setHours(0, 0, 0, 0)
+
+  // Get all debit entries (negative amounts) in last 30 days
+  const entries = await db
+    .select({
+      operationType: creditLedger.operationType,
+      amount: creditLedger.amount,
+      createdAt: creditLedger.createdAt,
+    })
+    .from(creditLedger)
+    .where(
+      and(
+        eq(creditLedger.tenantId, tenant.id),
+        lt(creditLedger.amount, 0),
+        gte(creditLedger.createdAt, thirtyDaysAgo),
+      ),
+    )
+    .orderBy(creditLedger.createdAt)
+
+  // Group by date
+  const byDate = new Map<string, { total: number; byType: Record<string, number> }>()
+
+  // Initialize all 30 days
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(thirtyDaysAgo)
+    d.setDate(d.getDate() + i)
+    const key = d.toISOString().split('T')[0]
+    byDate.set(key, { total: 0, byType: {} })
+  }
+
+  for (const entry of entries) {
+    const key = new Date(entry.createdAt).toISOString().split('T')[0]
+    const day = byDate.get(key)
+    if (!day) continue
+
+    const used = Math.abs(entry.amount)
+    day.total += used
+    day.byType[entry.operationType] = (day.byType[entry.operationType] ?? 0) + used
+  }
+
+  return Array.from(byDate.entries()).map(([date, data]) => ({
+    date,
+    ...data,
+  }))
 }
