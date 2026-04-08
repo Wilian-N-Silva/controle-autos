@@ -5,8 +5,10 @@ import { tenants } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { nanoid } from 'nanoid'
 import { uploadToR2 } from '@/lib/r2/upload'
+import { optimizeImage } from '@/lib/images/optimize'
 
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/x-icon', 'image/svg+xml']
+const OPTIMIZABLE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_SIZE = 5 * 1024 * 1024 // 5MB
 
 export async function POST(request: NextRequest) {
@@ -47,12 +49,27 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const ext = file.name.split('.').pop() || 'jpg'
+  const raw = Buffer.from(await file.arrayBuffer())
+
+  let buffer: Buffer
+  let contentType: string
+  let ext: string
+
+  if (OPTIMIZABLE_TYPES.includes(file.type)) {
+    const optimized = await optimizeImage(raw)
+    buffer = optimized.buffer
+    contentType = optimized.contentType
+    ext = optimized.ext
+  } else {
+    buffer = raw
+    contentType = file.type
+    ext = file.name.split('.').pop() || 'bin'
+  }
+
   const filename = `${nanoid(12)}.${ext}`
   const key = `${tenant.slug}/${filename}`
 
-  const buffer = Buffer.from(await file.arrayBuffer())
-  const url = await uploadToR2(key, buffer, file.type)
+  const url = await uploadToR2(key, buffer, contentType)
 
   return NextResponse.json({ url })
 }

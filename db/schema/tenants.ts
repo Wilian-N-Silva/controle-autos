@@ -32,6 +32,7 @@ export const tenants = pgTable('tenants', {
   addressCity: text('address_city'),
   addressState: text('address_state'), // UF (2 chars)
   logoUrl: text('logo_url'),
+  faviconUrl: text('favicon_url'),
   primaryColor: text('primary_color'),
   config: jsonb('config').default({}), // lead_mode, post_template, etc.
 

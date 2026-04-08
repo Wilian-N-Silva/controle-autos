@@ -35,6 +35,7 @@
 - **ProfileSection** — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **UserProfileSection** — props: user — `app\platform\(dashboard)\settings\user-profile-section.tsx`
 - **VehicleWizard** — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
 - **VehicleListClient** — props: vehicles — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
 - **AiActionsClient** — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
@@ -100,7 +101,6 @@
 - **Etiqueta** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
-- **AdminLeadsPage** — `app\platform\admin\leads\page.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
 - **NewslettersPage** — `app\platform\admin\newsletters\page.tsx`
 - **AdminOverviewPage** — `app\platform\admin\page.tsx`

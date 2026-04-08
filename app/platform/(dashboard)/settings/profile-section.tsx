@@ -19,6 +19,8 @@ const inputClass =
 export default function ProfileSection({ tenant }: { tenant: Tenant }) {
   const [logoUrl, setLogoUrl] = useState(tenant.logoUrl ?? '')
   const [logoPreview, setLogoPreview] = useState(tenant.logoUrl ?? '')
+  const [faviconUrl, setFaviconUrl] = useState(tenant.faviconUrl ?? '')
+  const [faviconPreview, setFaviconPreview] = useState(tenant.faviconUrl ?? '')
   const [primaryColor, setPrimaryColor] = useState(tenant.primaryColor ?? '#3b82f6')
   const [phoneWhatsapp, setPhoneWhatsapp] = useState(
     tenant.phoneWhatsapp ? formatPhone(tenant.phoneWhatsapp) : '',
@@ -28,6 +30,8 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
   const [instagram, setInstagram] = useState(socialLinks.instagram ?? '')
   const [facebook, setFacebook] = useState(socialLinks.facebook ?? '')
 
+  const [uploadingFavicon, setUploadingFavicon] = useState(false)
+  const faviconRef = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
@@ -83,6 +87,55 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
     if (fileRef.current) fileRef.current.value = ''
   }
 
+  async function handleFaviconChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    if (!['image/png', 'image/x-icon', 'image/svg+xml', 'image/webp'].includes(file.type)) {
+      setUploadError('Formato inválido. Use PNG, ICO, SVG ou WebP.')
+      return
+    }
+    if (file.size > 1 * 1024 * 1024) {
+      setUploadError('Arquivo muito grande. Máximo 1MB.')
+      return
+    }
+
+    setUploadError(null)
+    setUploadingFavicon(true)
+
+    const reader = new FileReader()
+    reader.onload = (ev) => setFaviconPreview(ev.target?.result as string)
+    reader.readAsDataURL(file)
+
+    try {
+      const formData = new FormData()
+      formData.append('file', file)
+      const res = await fetch('/api/vehicles/upload', { method: 'POST', body: formData })
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}))
+        setUploadError(body.error ?? 'Falha ao enviar favicon')
+        setFaviconPreview(tenant.faviconUrl ?? '')
+        setUploadingFavicon(false)
+        return
+      }
+
+      const { url } = await res.json()
+      setFaviconUrl(url)
+    } catch {
+      setUploadError('Falha ao enviar favicon')
+      setFaviconPreview(tenant.faviconUrl ?? '')
+    }
+
+    setUploadingFavicon(false)
+  }
+
+  function removeFavicon() {
+    setFaviconUrl('')
+    setFaviconPreview('')
+    if (faviconRef.current) faviconRef.current.value = ''
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setSaving(true)
@@ -94,6 +147,7 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
 
     const result = await updateProfile({
       logoUrl: logoUrl || undefined,
+      faviconUrl: faviconUrl || undefined,
       primaryColor,
       phoneWhatsapp: phoneWhatsapp.replace(/\D/g, '') || undefined,
       email: email.trim() || undefined,
@@ -156,6 +210,45 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
             className="hidden"
           />
           {uploadError && <p className="text-xs text-red-400">{uploadError}</p>}
+        </div>
+
+        {/* Favicon */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm text-white/60">Favicon</label>
+          <p className="text-xs text-white/30">Ícone exibido na aba do navegador da sua vitrine. Use PNG, ICO ou SVG.</p>
+          {faviconPreview ? (
+            <div className="relative w-10 h-10">
+              <img
+                src={faviconPreview}
+                alt="Favicon"
+                className="w-10 h-10 rounded object-contain bg-white/5 border border-white/10"
+              />
+              <button
+                type="button"
+                onClick={removeFavicon}
+                className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
+              >
+                <X className="w-3 h-3 text-white" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => faviconRef.current?.click()}
+              disabled={uploadingFavicon}
+              className="flex items-center gap-3 w-fit px-4 py-2 bg-white/5 border border-dashed border-white/20 rounded-lg text-sm text-white/50 hover:bg-white/8 hover:border-white/30 transition-colors"
+            >
+              <Upload className="w-4 h-4 shrink-0" />
+              {uploadingFavicon ? 'Enviando...' : 'Enviar favicon'}
+            </button>
+          )}
+          <input
+            ref={faviconRef}
+            type="file"
+            accept="image/png,image/x-icon,image/svg+xml,image/webp"
+            onChange={handleFaviconChange}
+            className="hidden"
+          />
         </div>
 
         {/* Color */}

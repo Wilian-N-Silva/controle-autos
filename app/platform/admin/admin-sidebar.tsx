@@ -5,7 +5,6 @@ import Button from '@/app/components/button'
 import {
   LayoutDashboardIcon,
   StoreIcon,
-  UsersIcon,
   MailIcon,
   ArrowLeftIcon,
   LogOutIcon,
@@ -15,7 +14,6 @@ import { signOut } from '@/app/platform/(dashboard)/actions'
 const links = [
   { href: '/admin', label: 'Visão geral', icon: <LayoutDashboardIcon /> },
   { href: '/admin/tenants', label: 'Unidades', icon: <StoreIcon /> },
-  { href: '/admin/leads', label: 'Leads', icon: <UsersIcon /> },
   { href: '/admin/newsletters', label: 'Newsletters', icon: <MailIcon /> },
 ]
 

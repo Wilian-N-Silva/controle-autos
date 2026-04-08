@@ -10,6 +10,7 @@ import type { TenantConfig } from '@/types'
 
 export async function updateProfile(data: {
   logoUrl?: string
+  faviconUrl?: string
   primaryColor?: string
   phoneWhatsapp?: string
   email?: string
@@ -22,6 +23,7 @@ export async function updateProfile(data: {
       .update(tenants)
       .set({
         logoUrl: data.logoUrl?.trim() || null,
+        faviconUrl: data.faviconUrl?.trim() || null,
         primaryColor: data.primaryColor?.trim() || null,
         phoneWhatsapp: data.phoneWhatsapp?.trim() || null,
         email: data.email?.trim() || null,

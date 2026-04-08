@@ -33,6 +33,9 @@ export async function generateMetadata({
       template: `%s | ${tenant.businessName}`,
     },
     description,
+    ...(tenant.faviconUrl
+      ? { icons: { icon: tenant.faviconUrl } }
+      : {}),
     openGraph: {
       title: `${tenant.businessName}${location}`,
       description,

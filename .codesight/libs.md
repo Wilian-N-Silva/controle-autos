@@ -159,6 +159,7 @@
   - type HelpCategory
   - const HELP_CATEGORIES: HelpCategory[]
 - `lib\hooks\use-browser-notifications.ts` — function useBrowserNotifications: () => void
+- `lib\images\optimize.ts` — function optimizeImage: (buffer) => Promise<
 - `lib\newsletter\unsubscribe-token.ts`
   - function generateUnsubscribeToken: (tenantId) => string
   - function verifyUnsubscribeToken: (token) => void

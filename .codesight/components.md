@@ -56,6 +56,7 @@
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **UserProfileSection** [client] — props: user — `app\platform\(dashboard)\settings\user-profile-section.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
 - **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
@@ -83,7 +84,6 @@
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 - **AdminSidebar** [client] — `app\platform\admin\admin-sidebar.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
-- **AdminLeadsPage** — `app\platform\admin\leads\page.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
 - **NewsletterForm** [client] — `app\platform\admin\newsletters\newsletter-form.tsx`
 - **NewslettersPage** — `app\platform\admin\newsletters\page.tsx`

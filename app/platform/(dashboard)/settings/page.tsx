@@ -1,9 +1,12 @@
 import { db } from '@/db'
 import { tenants } from '@/db/schema'
 import { eq, sql } from 'drizzle-orm'
+import { headers } from 'next/headers'
+import { auth } from '@/lib/auth'
 import { getTenant } from '@/lib/auth/get-tenant'
 import { getDomains } from './domains-actions'
 import { getPaymentLink } from './billing-actions'
+import UserProfileSection from './user-profile-section'
 import ProfileSection from './profile-section'
 import TrackingTagsSection from './tracking-tags-section'
 import DomainsSection from './domains-section'
@@ -18,7 +21,7 @@ type Props = {
 
 export default async function SettingsPage({ searchParams }: Props) {
   const params = await searchParams
-  const activeTab = (params.tab ?? 'loja') as SettingsTab
+  const activeTab = (params.tab ?? 'perfil') as SettingsTab
 
   let { tenant } = await getTenant()
 
@@ -39,6 +42,13 @@ export default async function SettingsPage({ searchParams }: Props) {
     ;({ tenant } = await getTenant())
   }
 
+  const session = await auth.api.getSession({ headers: await headers() })
+  const userInfo = {
+    name: session?.user?.name ?? '',
+    email: session?.user?.email ?? '',
+    image: session?.user?.image ?? null,
+  }
+
   const [config, domains, paymentLink] = await Promise.all([
     Promise.resolve((tenant.config as TenantConfig) ?? {}),
     getDomains(tenant.id),
@@ -48,6 +58,7 @@ export default async function SettingsPage({ searchParams }: Props) {
   return (
     <div className="flex flex-col max-w-3xl">
       <SettingsTabs active={activeTab} />
+      {activeTab === 'perfil' && <UserProfileSection user={userInfo} />}
       {activeTab === 'loja' && <ProfileSection tenant={tenant} />}
       {activeTab === 'assinatura' && (
         <BillingSection tenant={tenant} paymentLink={paymentLink} />

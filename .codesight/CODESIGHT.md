@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 8 routes | 4 models | 106 components | 62 lib files | 23 env vars | 5 middleware | 198 import links
-> **Token savings:** this file is ~7.000 tokens. Without it, AI exploration would cost ~69.700 tokens. **Saves ~62.700 tokens per conversation.**
+> 8 routes | 4 models | 106 components | 63 lib files | 23 env vars | 5 middleware
+> **Token savings:** this file is ~8.000 tokens. Without it, AI exploration would cost ~69.900 tokens. **Saves ~61.900 tokens per conversation.**
 
 ---
 
@@ -119,6 +119,7 @@
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **UserProfileSection** [client] — props: user — `app\platform\(dashboard)\settings\user-profile-section.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
 - **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
@@ -146,7 +147,6 @@
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 - **AdminSidebar** [client] — `app\platform\admin\admin-sidebar.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
-- **AdminLeadsPage** — `app\platform\admin\leads\page.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
 - **NewsletterForm** [client] — `app\platform\admin\newsletters\newsletter-form.tsx`
 - **NewslettersPage** — `app\platform\admin\newsletters\page.tsx`
@@ -333,6 +333,7 @@
   - type HelpCategory
   - const HELP_CATEGORIES: HelpCategory[]
 - `lib\hooks\use-browser-notifications.ts` — function useBrowserNotifications: () => void
+- `lib\images\optimize.ts` — function optimizeImage: (buffer) => Promise<
 - `lib\newsletter\unsubscribe-token.ts`
   - function generateUnsubscribeToken: (tenantId) => string
   - function verifyUnsubscribeToken: (token) => void
