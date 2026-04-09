@@ -226,25 +226,31 @@ export default function DomainsSection({
 
                 {/* Verification result with DNS records */}
                 {vr && vr.status === 'pending' && vr.dnsRecords && (
-                  <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-3 text-sm">
+                  <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4 text-sm">
                     <p className="text-yellow-400 font-medium mb-2">
                       Configure os registros DNS
                     </p>
                     <p className="text-white/60 mb-3">
                       Adicione os seguintes registros no painel do seu provedor de DNS:
                     </p>
-                    <div className="flex flex-col gap-2">
-                      {vr.dnsRecords.map((record, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center gap-3 bg-white/5 rounded-md px-3 py-2 font-mono text-xs"
-                        >
-                          <span className="text-white/50 w-14 shrink-0">{record.type}</span>
-                          <span className="text-white/50 flex-1 truncate">{record.name}</span>
-                          <span className="text-white flex-1 truncate">{record.value}</span>
-                        </div>
-                      ))}
-                    </div>
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="text-left text-white/40 border-b border-white/10">
+                          <th className="pb-2 pr-3 font-medium w-16">Tipo</th>
+                          <th className="pb-2 pr-3 font-medium">Nome</th>
+                          <th className="pb-2 font-medium">Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody className="font-mono">
+                        {vr.dnsRecords.map((record, i) => (
+                          <tr key={i} className="border-b border-white/5 last:border-0">
+                            <td className="py-2 pr-3 text-white/50">{record.type}</td>
+                            <td className="py-2 pr-3 text-white/70">{record.name}</td>
+                            <td className="py-2 text-white">{record.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                     <p className="text-white/40 text-xs mt-3">
                       Alteracoes de DNS podem levar ate 48h para propagar. Clique em &quot;Verificar agora&quot; para checar novamente.
                     </p>
