@@ -45,7 +45,7 @@ export default async function VehiclesPage() {
           </div>
         )}
       </div>
-      <VehicleListClient vehicles={vehicles} />
+      <VehicleListClient vehicles={vehicles} tenantSlug={tenant.slug} />
     </div>
   )
 }

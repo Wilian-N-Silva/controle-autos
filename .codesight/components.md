@@ -67,8 +67,8 @@
 - **VehicleConfirmationCardLoading** — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCardLoading.tsx`
 - **VehicleWizard** [client] — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
 - **VehiclesPage** — `app\platform\(dashboard)\vehicles\page.tsx`
-- **VehicleCard** — props: vehicle — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
-- **VehicleListClient** [client] — props: vehicles — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
+- **VehicleCard** — props: vehicle, tenantSlug — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
+- **VehicleListClient** [client] — props: vehicles, tenantSlug — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
 - **AiActionsClient** [client] — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
 - **VehicleDetailClient** [client] — props: vehicleId, currentStatus — `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`
 - **EditVehiclePage** — props: params — `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`

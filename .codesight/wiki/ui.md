@@ -36,7 +36,7 @@
 - **SettingsTabs** — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
 - **VehicleWizard** — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
-- **VehicleListClient** — props: vehicles — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
+- **VehicleListClient** — props: vehicles, tenantSlug — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
 - **AiActionsClient** — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
 - **VehicleDetailClient** — props: vehicleId, currentStatus — `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`
 - **PhotoManager** — props: vehicleId, initialPhotos — `app\platform\(dashboard)\vehicles\[id]\photo-manager.tsx`
@@ -92,7 +92,7 @@
 - **VehicleConfirmationCard** — props: data, loading, isImported — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCard.tsx`
 - **VehicleConfirmationCardLoading** — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCardLoading.tsx`
 - **VehiclesPage** — `app\platform\(dashboard)\vehicles\page.tsx`
-- **VehicleCard** — props: vehicle — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
+- **VehicleCard** — props: vehicle, tenantSlug — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
 - **EditVehiclePage** — props: params — `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`
 - **VehicleDetailPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\page.tsx`
 - **QrPrintPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\qr\page.tsx`
