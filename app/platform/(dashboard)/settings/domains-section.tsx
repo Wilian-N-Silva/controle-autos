@@ -12,6 +12,8 @@ import {
   LoaderIcon,
   LockIcon,
   ExternalLinkIcon,
+  CopyIcon,
+  CheckIcon,
 } from 'lucide-react'
 import type { TenantDomain } from '@/types'
 
@@ -44,6 +46,13 @@ export default function DomainsSection({
   const [verifying, setVerifying] = useState<string | null>(null)
   const [verifyResult, setVerifyResult] = useState<Record<string, VerifyResult>>({})
   const [entitlement, setEntitlement] = useState<'included' | 'addon' | 'locked' | null>(null)
+  const [copiedValue, setCopiedValue] = useState<string | null>(null)
+
+  function copyToClipboard(value: string) {
+    navigator.clipboard.writeText(value)
+    setCopiedValue(value)
+    setTimeout(() => setCopiedValue(null), 2000)
+  }
 
   useEffect(() => {
     getDomainEntitlement().then(setEntitlement)
@@ -245,8 +254,40 @@ export default function DomainsSection({
                         {vr.dnsRecords.map((record, i) => (
                           <tr key={i} className="border-b border-white/5 last:border-0">
                             <td className="py-2 pr-3 text-white/50">{record.type}</td>
-                            <td className="py-2 pr-3 text-white/70">{record.name}</td>
-                            <td className="py-2 text-white">{record.value}</td>
+                            <td className="py-2 pr-3 text-white/70">
+                              <span className="flex items-center gap-1.5">
+                                {record.name}
+                                <button
+                                  type="button"
+                                  onClick={() => copyToClipboard(record.name)}
+                                  className="text-white/30 hover:text-white/70 transition-colors shrink-0"
+                                  title="Copiar"
+                                >
+                                  {copiedValue === record.name ? (
+                                    <CheckIcon className="w-3.5 h-3.5 text-green-400" />
+                                  ) : (
+                                    <CopyIcon className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              </span>
+                            </td>
+                            <td className="py-2 text-white">
+                              <span className="flex items-center gap-1.5">
+                                {record.value}
+                                <button
+                                  type="button"
+                                  onClick={() => copyToClipboard(record.value)}
+                                  className="text-white/30 hover:text-white/70 transition-colors shrink-0"
+                                  title="Copiar"
+                                >
+                                  {copiedValue === record.value ? (
+                                    <CheckIcon className="w-3.5 h-3.5 text-green-400" />
+                                  ) : (
+                                    <CopyIcon className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              </span>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
