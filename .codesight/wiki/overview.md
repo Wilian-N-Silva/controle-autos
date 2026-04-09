@@ -42,7 +42,7 @@ Changes to these files have the widest blast radius across the codebase:
 - `DATABASE_URL` — `.env.example`
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` — `lib\newsletter\unsubscribe-token.ts`
 - `NEXT_PUBLIC_APP_DOMAIN` — `.env.example`
-- _...11 more_
+- _...14 more_
 
 ---
 _Back to [index.md](./index.md) · Generated 2026-04-09_

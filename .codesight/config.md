@@ -25,9 +25,9 @@
 - `R2_SECRET_ACCESS_KEY` **required** — .env.example
 - `RESEND_API_KEY` **required** — .env.example
 - `RESEND_FROM_EMAIL` **required** — .env.example
-- `VERCEL_API_TOKEN` (has default) — .env
-- `VERCEL_PROJECT_ID` (has default) — .env
-- `VERCEL_TEAM_ID` (has default) — .env
+- `VERCEL_API_TOKEN` **required** — .env.example
+- `VERCEL_PROJECT_ID` **required** — .env.example
+- `VERCEL_TEAM_ID` **required** — .env.example
 
 ## Config Files
 

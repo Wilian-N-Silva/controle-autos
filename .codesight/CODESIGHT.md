@@ -3,7 +3,7 @@
 > **Stack:** next-app | drizzle | react | typescript
 
 > 10 routes | 4 models | 107 components | 66 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.300 tokens. Without it, AI exploration would cost ~72.500 tokens. **Saves ~64.100 tokens per conversation.**
+> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~72.500 tokens. **Saves ~64.100 tokens per conversation.**
 
 ---
 
@@ -412,9 +412,9 @@
 - `R2_SECRET_ACCESS_KEY` **required** — .env.example
 - `RESEND_API_KEY` **required** — .env.example
 - `RESEND_FROM_EMAIL` **required** — .env.example
-- `VERCEL_API_TOKEN` (has default) — .env
-- `VERCEL_PROJECT_ID` (has default) — .env
-- `VERCEL_TEAM_ID` (has default) — .env
+- `VERCEL_API_TOKEN` **required** — .env.example
+- `VERCEL_PROJECT_ID` **required** — .env.example
+- `VERCEL_TEAM_ID` **required** — .env.example
 
 ## Config Files
 
