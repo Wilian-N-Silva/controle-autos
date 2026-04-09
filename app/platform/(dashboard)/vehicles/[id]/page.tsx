@@ -1,10 +1,12 @@
 import { notFound } from 'next/navigation'
 import { getVehicle } from '../actions'
 import { getSavedPostTexts } from '../actions-ai'
+import { getTenant } from '@/lib/auth/get-tenant'
 import Button from '@/app/components/button'
 import VehicleDetailClient from './detail-client'
 import AiActionsClient from './ai-actions-client'
 import PhotoManager from './photo-manager'
+import { ExternalLinkIcon } from 'lucide-react'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -52,10 +54,15 @@ export default async function VehicleDetailPage({ params }: Props) {
 
   if (!vehicle) notFound()
 
-  const [photos, savedTexts] = await Promise.all([
+  const [photos, savedTexts, { tenant }] = await Promise.all([
     Promise.resolve((vehicle.photos as string[]) ?? []),
     getSavedPostTexts(id),
+    getTenant(),
   ])
+
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+  const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+  const publicUrl = `${protocol}://${tenant.slug}.${rootDomain}/veiculo/${vehicle.slug}`
   const details = (vehicle.details as string[]) ?? []
   const options = (vehicle.options as string[]) ?? []
   const badge = STATUS_BADGE[vehicle.status] ?? STATUS_BADGE.hidden
@@ -73,6 +80,15 @@ export default async function VehicleDetailPage({ params }: Props) {
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <a
+            href={publicUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-sm text-white/70 hover:text-white hover:border-white/20 transition-colors"
+          >
+            <ExternalLinkIcon className="w-3.5 h-3.5" />
+            Ver pagina
+          </a>
           <Button href={`/vehicles/${id}/qr`} variant="outline" size="sm">
             QR Code
           </Button>

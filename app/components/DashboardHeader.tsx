@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDownIcon } from 'lucide-react'
+import { ChevronDownIcon, ExternalLinkIcon } from 'lucide-react'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import NotificationDropdown from './notification-dropdown'
@@ -19,8 +19,12 @@ export const routeTitles: Record<string, string> = {
 
 export default function DashBoardHeader() {
   const pathname = usePathname()
-  const { user } = useTenant()
+  const { user, tenant } = useTenant()
   const title = routeTitles[pathname] ?? 'Dashboard'
+
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+  const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+  const storeUrl = `${protocol}://${tenant.slug}.${rootDomain}`
 
   const initials = user.name
     ? user.name
@@ -35,6 +39,15 @@ export default function DashBoardHeader() {
     <div className="flex flex-row justify-between items-center">
       <h1>{title}</h1>
       <div className="flex flex-row gap-4 items-center">
+        <a
+          href={storeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-sm text-white/40 hover:text-white/70 hover:border-white/20 transition-colors"
+        >
+          <ExternalLinkIcon className="w-3.5 h-3.5" />
+          Ver vitrine
+        </a>
         <NotificationDropdown />
         <a href="/profile" className="flex flex-row gap-2 items-center hover:opacity-80 transition-opacity">
           {user.image ? (
