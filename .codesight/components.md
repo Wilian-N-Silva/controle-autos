@@ -29,6 +29,7 @@
 - **Modal** [client] — props: open, onClose, title, size — `app\components\modal.tsx`
 - **NotificationDropdown** [client] — `app\components\notification-dropdown.tsx`
 - **UpgradeBanner** [client] — `app\components\upgrade-banner.tsx`
+- **ForgotPasswordPage** [client] — `app\platform\(auth)\forgot-password\page.tsx`
 - **LoginPage** [client] — `app\platform\(auth)\login\page.tsx`
 - **OnboardingPage** [client] — `app\platform\(auth)\onboarding\page.tsx`
 - **StepActivation** [client] — props: onRegisterVehicle, onSkip — `app\platform\(auth)\onboarding\steps\step-activation.tsx`
@@ -37,6 +38,8 @@
 - **StepContext** [client] — props: data, onNext, onSkip — `app\platform\(auth)\onboarding\steps\step-context.tsx`
 - **StepProfile** [client] — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-profile.tsx`
 - **StepStore** [client] — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-store.tsx`
+- **ResetPasswordPage** — props: searchParams — `app\platform\(auth)\reset-password\page.tsx`
+- **ResetPasswordForm** [client] — props: token — `app\platform\(auth)\reset-password\reset-password-form.tsx`
 - **SignupPage** [client] — `app\platform\(auth)\signup\page.tsx`
 - **AnalyticsClient** [client] — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
 - **AnalyticsPage** — `app\platform\(dashboard)\analytics\page.tsx`
@@ -105,5 +108,6 @@
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **ResetPasswordEmail** — props: resetUrl, expiresInMinutes — `lib\resend\templates\reset-password.tsx`
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`

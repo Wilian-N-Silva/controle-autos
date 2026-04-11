@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 4 models | 107 components | 69 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.500 tokens. Without it, AI exploration would cost ~73.300 tokens. **Saves ~64.700 tokens per conversation.**
+> 10 routes | 4 models | 111 components | 72 lib files | 26 env vars | 5 middleware
+> **Token savings:** this file is ~8.700 tokens. Without it, AI exploration would cost ~75.300 tokens. **Saves ~66.600 tokens per conversation.**
 
 ---
 
@@ -94,6 +94,7 @@
 - **Modal** [client] — props: open, onClose, title, size — `app\components\modal.tsx`
 - **NotificationDropdown** [client] — `app\components\notification-dropdown.tsx`
 - **UpgradeBanner** [client] — `app\components\upgrade-banner.tsx`
+- **ForgotPasswordPage** [client] — `app\platform\(auth)\forgot-password\page.tsx`
 - **LoginPage** [client] — `app\platform\(auth)\login\page.tsx`
 - **OnboardingPage** [client] — `app\platform\(auth)\onboarding\page.tsx`
 - **StepActivation** [client] — props: onRegisterVehicle, onSkip — `app\platform\(auth)\onboarding\steps\step-activation.tsx`
@@ -102,6 +103,8 @@
 - **StepContext** [client] — props: data, onNext, onSkip — `app\platform\(auth)\onboarding\steps\step-context.tsx`
 - **StepProfile** [client] — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-profile.tsx`
 - **StepStore** [client] — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-store.tsx`
+- **ResetPasswordPage** — props: searchParams — `app\platform\(auth)\reset-password\page.tsx`
+- **ResetPasswordForm** [client] — props: token — `app\platform\(auth)\reset-password\reset-password-form.tsx`
 - **SignupPage** [client] — `app\platform\(auth)\signup\page.tsx`
 - **AnalyticsClient** [client] — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
 - **AnalyticsPage** — `app\platform\(dashboard)\analytics\page.tsx`
@@ -170,6 +173,7 @@
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **ResetPasswordEmail** — props: resetUrl, expiresInMinutes — `lib\resend\templates\reset-password.tsx`
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
 
@@ -186,6 +190,7 @@
 - `app\api\vehicles\description\route.ts` — function POST: () => void
 - `app\api\vehicles\upload\route.ts` — function POST: (request) => void
 - `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
+- `app\platform\(auth)\forgot-password\actions.ts` — function requestPasswordReset: (formData) => void
 - `app\platform\(auth)\login\actions.ts` — function login: (formData) => void
 - `app\platform\(auth)\onboarding\actions.ts`
   - function checkSlug: (slug) => Promise<
@@ -195,6 +200,7 @@
   - function completeOnboarding: () => Promise<void>
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
+- `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
 - `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
 - `app\platform\(dashboard)\actions.ts` — function signOut: () => void
 - `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>
@@ -372,6 +378,7 @@
 - `lib\resend\send-newsletter.ts` — function sendNewsletterEmail: (input) => Promise<, type NewsletterRecipient
 - `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
 - `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
+- `lib\resend\send-reset-password.ts` — function sendResetPasswordEmail: (input) => Promise<
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
@@ -466,9 +473,9 @@
 
 - `db\schema\tenants.ts` — imported by **11** files
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
+- `lib\resend\client.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
-- `lib\resend\client.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **5** files
 - `db\schema\vehicles.ts` — imported by **5** files
 - `db\schema\enums.ts` — imported by **5** files
@@ -489,9 +496,9 @@
 
 - `db\schema\tenants.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\billing-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts` +6 more
 - `app\platform\(dashboard)\vehicles\actions.ts` ← `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`, `app\platform\(dashboard)\vehicles\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx` +2 more
+- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-reset-password.ts` +2 more
 - `app\platform\(auth)\onboarding\actions.ts` ← `app\platform\(auth)\onboarding\steps\step-branding.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-context.tsx`, `app\platform\(auth)\onboarding\steps\step-profile.tsx` +1 more
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\index.ts` +1 more
-- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-trial-expiring.ts` +1 more
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` ← `app\components\credit-badge.tsx`, `app\platform\(dashboard)\credits\page.tsx`, `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`, `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx`
 - `db\schema\vehicles.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `types\vehicles.ts`
 - `db\schema\enums.ts` ← `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `db\schema\tenant-domains.ts`

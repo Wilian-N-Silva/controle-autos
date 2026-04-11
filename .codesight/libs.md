@@ -9,6 +9,7 @@
 - `app\api\vehicles\description\route.ts` — function POST: () => void
 - `app\api\vehicles\upload\route.ts` — function POST: (request) => void
 - `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
+- `app\platform\(auth)\forgot-password\actions.ts` — function requestPasswordReset: (formData) => void
 - `app\platform\(auth)\login\actions.ts` — function login: (formData) => void
 - `app\platform\(auth)\onboarding\actions.ts`
   - function checkSlug: (slug) => Promise<
@@ -18,6 +19,7 @@
   - function completeOnboarding: () => Promise<void>
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
+- `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
 - `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
 - `app\platform\(dashboard)\actions.ts` — function signOut: () => void
 - `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>
@@ -195,6 +197,7 @@
 - `lib\resend\send-newsletter.ts` — function sendNewsletterEmail: (input) => Promise<, type NewsletterRecipient
 - `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
 - `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
+- `lib\resend\send-reset-password.ts` — function sendResetPasswordEmail: (input) => Promise<
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string

@@ -41,7 +41,15 @@ export default function LoginPage() {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className={labelClass}>Senha</span>
+            <div className="flex items-center justify-between">
+              <span className={labelClass}>Senha</span>
+              <Link
+                href="/forgot-password"
+                className="text-xs text-blue-400 hover:underline"
+              >
+                Esqueci minha senha
+              </Link>
+            </div>
             <input
               className={inputClass}
               type="password"
