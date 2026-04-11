@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 4 models | 107 components | 66 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~72.500 tokens. **Saves ~64.100 tokens per conversation.**
+> 10 routes | 4 models | 107 components | 67 lib files | 26 env vars | 5 middleware
+> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~72.700 tokens. **Saves ~64.300 tokens per conversation.**
 
 ---
 
@@ -227,7 +227,7 @@
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
   - function getDomains: (tenantId) => Promise<TenantDomain[]>
-  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
+  - function getDomainEntitlement: () => Promise<
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>
@@ -290,6 +290,13 @@
   - function handlePaymentOverdue: (payload) => void
   - _...1 more_
 - `lib\auth\get-tenant.ts` — function getTenant: () => void
+- `lib\auth\password-validation.ts`
+  - function validatePassword: (password) => PasswordValidationResult
+  - type PasswordRuleKey
+  - type PasswordRule
+  - type PasswordValidationResult
+  - const PASSWORD_MIN_LENGTH
+  - const PASSWORD_RULES: readonly PasswordRule[]
 - `lib\auth\require-admin.ts` — function requireAdmin: () => void
 - `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
 - `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
