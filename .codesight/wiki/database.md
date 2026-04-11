@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Schema shapes and field types extracted via AST. Read the actual schema source files before writing migrations or query logic.
 
-**drizzle** — 4 models
+**drizzle** — 5 models
 
 ### user
 
@@ -12,6 +12,7 @@ pk: `id` (uuid)
 - `name`: text _(required)_
 - `email`: text _(unique, required)_
 - `emailVerified`: boolean _(required, default)_
+- `twoFactorEnabled`: boolean _(default)_
 - `image`: text
 - `role`: text _(default, required)_
 
@@ -52,6 +53,16 @@ pk: `id` (uuid)
 - `identifier`: text _(required)_
 - `value`: text _(required)_
 - `expiresAt`: timestamp _(required)_
+
+### two_factor
+
+pk: `id` (text) · fk: userId
+
+- `id`: text _(pk)_
+- `secret`: text _(required)_
+- `backupCodes`: text _(required)_
+- `userId`: uuid _(fk, required)_
+- _relations_: userId -> user.id
 
 ## Schema Source Files
 

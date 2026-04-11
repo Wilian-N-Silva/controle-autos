@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**112 components** (react)
+**114 components** (react)
 
 ## Client Components
 
@@ -26,12 +26,14 @@
 - **StepStore** — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-store.tsx`
 - **ResetPasswordForm** — props: token — `app\platform\(auth)\reset-password\reset-password-form.tsx`
 - **SignupPage** — `app\platform\(auth)\signup\page.tsx`
+- **VerifyEmailPage** — `app\platform\(auth)\verify-email\page.tsx`
 - **AnalyticsClient** — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
 - **CreditChart** — props: data — `app\platform\(dashboard)\credits\credit-chart.tsx`
 - **TopupSection** — props: planTier — `app\platform\(dashboard)\credits\topup-section.tsx`
 - **LeadDetailModal** — props: lead, open, onClose — `app\platform\(dashboard)\leads\lead-detail-modal.tsx`
 - **LeadFilters** — props: vehicles — `app\platform\(dashboard)\leads\lead-filters.tsx`
 - **LeadRow** — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
+- **TwoFactorSection** — `app\platform\(dashboard)\settings\2fa-section.tsx`
 - **BillingSection** — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **ProfileSection** — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`

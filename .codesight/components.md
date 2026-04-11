@@ -41,6 +41,7 @@
 - **ResetPasswordPage** — props: searchParams — `app\platform\(auth)\reset-password\page.tsx`
 - **ResetPasswordForm** [client] — props: token — `app\platform\(auth)\reset-password\reset-password-form.tsx`
 - **SignupPage** [client] — `app\platform\(auth)\signup\page.tsx`
+- **VerifyEmailPage** [client] — `app\platform\(auth)\verify-email\page.tsx`
 - **AnalyticsClient** [client] — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
 - **AnalyticsPage** — `app\platform\(dashboard)\analytics\page.tsx`
 - **CreditChart** [client] — props: data — `app\platform\(dashboard)\credits\credit-chart.tsx`
@@ -53,6 +54,7 @@
 - **LeadRow** [client] — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
 - **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
+- **TwoFactorSection** [client] — `app\platform\(dashboard)\settings\2fa-section.tsx`
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`

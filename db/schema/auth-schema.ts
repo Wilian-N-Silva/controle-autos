@@ -12,6 +12,7 @@ export const user = pgTable('user', {
   name: text('name').notNull(),
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').default(false).notNull(),
+  twoFactorEnabled: boolean('two_factor_enabled').default(false),
   image: text('image'),
   role: text('role').notNull().default('user'), // 'user' | 'admin'
   createdAt: timestamp('created_at').defaultNow().notNull(),
@@ -75,4 +76,13 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updated_at')
     .defaultNow()
     .$onUpdate(() => new Date()),
+})
+
+export const twoFactor = pgTable('two_factor', {
+  id: text('id').primaryKey(),
+  secret: text('secret').notNull(),
+  backupCodes: text('backup_codes').notNull(),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
 })

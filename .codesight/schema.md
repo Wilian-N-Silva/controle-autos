@@ -5,6 +5,7 @@
 - name: text (required)
 - email: text (unique, required)
 - emailVerified: boolean (required, default)
+- twoFactorEnabled: boolean (default)
 - image: text
 - role: text (default, required)
 
@@ -36,3 +37,10 @@
 - identifier: text (required)
 - value: text (required)
 - expiresAt: timestamp (required)
+
+### two_factor
+- id: text (pk)
+- secret: text (required)
+- backupCodes: text (required)
+- userId: uuid (fk, required)
+- _relations_: userId -> user.id

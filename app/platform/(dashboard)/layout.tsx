@@ -75,6 +75,7 @@ export default async function DashboardLayout({
           name: session.user.name ?? '',
           email: session.user.email ?? '',
           image: session.user.image ?? null,
+          twoFactorEnabled: !!(session.user as any).twoFactorEnabled,
         },
         isReadOnly: readOnly,
         entitlements,

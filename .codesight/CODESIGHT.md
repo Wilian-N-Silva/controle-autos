@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 4 models | 112 components | 73 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.800 tokens. Without it, AI exploration would cost ~75.900 tokens. **Saves ~67.100 tokens per conversation.**
+> 10 routes | 5 models | 114 components | 73 lib files | 26 env vars | 5 middleware
+> **Token savings:** this file is ~8.900 tokens. Without it, AI exploration would cost ~77.000 tokens. **Saves ~68.100 tokens per conversation.**
 
 ---
 
@@ -29,6 +29,7 @@
 - name: text (required)
 - email: text (unique, required)
 - emailVerified: boolean (required, default)
+- twoFactorEnabled: boolean (default)
 - image: text
 - role: text (default, required)
 
@@ -60,6 +61,13 @@
 - identifier: text (required)
 - value: text (required)
 - expiresAt: timestamp (required)
+
+### two_factor
+- id: text (pk)
+- secret: text (required)
+- backupCodes: text (required)
+- userId: uuid (fk, required)
+- _relations_: userId -> user.id
 
 ---
 
@@ -106,6 +114,7 @@
 - **ResetPasswordPage** — props: searchParams — `app\platform\(auth)\reset-password\page.tsx`
 - **ResetPasswordForm** [client] — props: token — `app\platform\(auth)\reset-password\reset-password-form.tsx`
 - **SignupPage** [client] — `app\platform\(auth)\signup\page.tsx`
+- **VerifyEmailPage** [client] — `app\platform\(auth)\verify-email\page.tsx`
 - **AnalyticsClient** [client] — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
 - **AnalyticsPage** — `app\platform\(dashboard)\analytics\page.tsx`
 - **CreditChart** [client] — props: data — `app\platform\(dashboard)\credits\credit-chart.tsx`
@@ -118,6 +127,7 @@
 - **LeadRow** [client] — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
 - **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
+- **TwoFactorSection** [client] — `app\platform\(dashboard)\settings\2fa-section.tsx`
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`

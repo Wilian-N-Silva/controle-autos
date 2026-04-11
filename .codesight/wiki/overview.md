@@ -6,16 +6,16 @@
 
 ## Scale
 
-10 API routes · 4 database models · 112 UI components · 5 middleware layers · 26 environment variables
+10 API routes · 5 database models · 114 UI components · 5 middleware layers · 26 environment variables
 
 ## Subsystems
 
 - **[Payments](./payments.md)** — 1 routes — touches: auth, payment
 - **[Route](./route.md)** — 9 routes — touches: auth, db, email, cache, upload
 
-**Database:** drizzle, 4 models — see [database.md](./database.md)
+**Database:** drizzle, 5 models — see [database.md](./database.md)
 
-**UI:** 112 components (react) — see [ui.md](./ui.md)
+**UI:** 114 components (react) — see [ui.md](./ui.md)
 
 ## High-Impact Files
 
