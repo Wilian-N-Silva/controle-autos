@@ -158,12 +158,15 @@ export async function middleware(request: NextRequest) {
   if (subdomain === 'app') {
     const isAuthenticated = hasSessionCookie(request)
 
-    // Auth pages: /login, /signup
-    if (pathname === '/login' || pathname === '/signup') {
+    // Auth pages: /login, /signup, /forgot-password, /reset-password, /verify-email
+    const authPages = ['/login', '/signup', '/forgot-password', '/reset-password', '/verify-email']
+    if (authPages.includes(pathname)) {
       if (isAuthenticated) {
         return NextResponse.redirect(new URL('/', request.url))
       }
-      return NextResponse.rewrite(new URL(`/platform${pathname}`, request.url))
+      const url = request.nextUrl.clone()
+      url.pathname = `/platform${pathname}`
+      return NextResponse.rewrite(url)
     }
 
     // Onboarding: must be authenticated

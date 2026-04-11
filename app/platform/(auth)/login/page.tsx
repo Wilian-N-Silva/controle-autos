@@ -1,22 +1,136 @@
 'use client'
 
-import { useActionState } from 'react'
-import { login } from './actions'
+import { useState } from 'react'
 import Button from '@/app/components/button'
 import Link from 'next/link'
 
+type State = {
+  error?: string
+  verificationRequired?: boolean
+  email?: string
+} | null
+
 export default function LoginPage() {
-  const [state, formAction, pending] = useActionState(
-    async (_prev: { error: string } | null, formData: FormData) => {
-      const result = await login(formData)
-      return result ?? null
-    },
-    null,
-  )
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [totpCode, setTotpCode] = useState('')
+  const [pending, setPending] = useState(false)
+  const [state, setState] = useState<State>(null)
+  
+  // 'email' step or '2fa' step
+  const [step, setStep] = useState<'email' | '2fa'>('email')
 
   const inputClass =
     'bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500'
   const labelClass = 'text-sm text-white/60'
+
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault()
+    setPending(true)
+    setState(null)
+    
+    try {
+      const { authClient } = await import('@/lib/auth-client')
+      const res = await authClient.signIn.email({
+        email,
+        password,
+      })
+
+      if (res.error) {
+        if (res.error.message?.toLowerCase().includes('verif')) {
+          setState({
+            error: 'Por favor, verifique seu email antes de fazer login.',
+            verificationRequired: true,
+            email,
+          })
+        } else {
+          setState({ error: res.error.message || 'Email ou senha incorretos' })
+        }
+        setPending(false)
+        return
+      }
+
+      if (res.data?.twoFactorRedirect) {
+        setStep('2fa')
+        setPending(false)
+        return
+      }
+
+      // If no 2FA redirect, we are completely logged in
+      window.location.href = '/'
+    } catch (err: any) {
+      setState({ error: err.message || 'Ocorreu um erro' })
+      setPending(false)
+    }
+  }
+
+  async function handleVerify2FA(e: React.FormEvent) {
+    e.preventDefault()
+    setPending(true)
+    setState(null)
+
+    try {
+      const { authClient } = await import('@/lib/auth-client')
+      const res = await authClient.twoFactor.verifyTotp({
+        code: totpCode,
+      })
+
+      if (res.error) {
+        setState({ error: res.error.message || 'Código incorreto' })
+        setPending(false)
+        return
+      }
+
+      window.location.href = '/'
+    } catch (err: any) {
+      setState({ error: err.message || 'Ocorreu um erro' })
+      setPending(false)
+    }
+  }
+
+  if (step === '2fa') {
+    return (
+      <div className="h-full flex flex-col justify-center items-center px-4">
+        <div className="w-full max-w-sm flex flex-col gap-6">
+          <div className="text-center">
+            <h1 className="text-2xl font-semibold text-white">Verificação em Duas Etapas</h1>
+            <p className="text-white/50 text-sm mt-1">
+              Digite o código gerado pelo seu aplicativo autenticador
+            </p>
+          </div>
+
+          <form onSubmit={handleVerify2FA} className="flex flex-col gap-4">
+            <label className="flex flex-col gap-1">
+              <span className={labelClass}>Código de 6 dígitos</span>
+              <input
+                className={`${inputClass} text-center tracking-widest font-mono text-lg`}
+                type="text"
+                maxLength={6}
+                value={totpCode}
+                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ''))}
+                placeholder="000000"
+                required
+                autoFocus
+              />
+            </label>
+
+            {state?.error && (
+              <p className="text-red-400 text-sm text-center">{state.error}</p>
+            )}
+
+            <div className="flex gap-2">
+              <Button type="button" variant="ghost" onClick={() => setStep('email')}>
+                Voltar
+              </Button>
+              <Button type="submit" loading={pending} disabled={pending || totpCode.length !== 6}>
+                Verificar
+              </Button>
+            </div>
+          </form>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="h-full flex flex-col justify-center items-center px-4">
@@ -28,13 +142,14 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <form action={formAction} className="flex flex-col gap-4">
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
             <span className={labelClass}>Email</span>
             <input
               className={inputClass}
               type="email"
-              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="seu@email.com"
               required
             />
@@ -53,14 +168,30 @@ export default function LoginPage() {
             <input
               className={inputClass}
               type="password"
-              name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Sua senha"
               required
             />
           </label>
 
           {state?.error && (
-            <p className="text-red-400 text-sm text-center">{state.error}</p>
+            <div className="flex flex-col gap-2 items-center">
+              <p className="text-red-400 text-sm text-center">{state.error}</p>
+              {state.verificationRequired && state.email && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const { authClient } = await import('@/lib/auth-client')
+                    await authClient.sendVerificationEmail({ email: state.email as string })
+                    alert('Novo link enviado para ' + state.email)
+                  }}
+                  className="text-xs text-blue-400 hover:underline px-2 py-1 rounded"
+                >
+                  Me mande um novo link
+                </button>
+              )}
+            </div>
           )}
 
           <Button type="submit" loading={pending} disabled={pending}>
@@ -78,3 +209,4 @@ export default function LoginPage() {
     </div>
   )
 }
+

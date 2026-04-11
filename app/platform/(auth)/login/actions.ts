@@ -14,15 +14,24 @@ export async function login(formData: FormData) {
 
   let result
   try {
+    const { headers } = await import('next/headers')
     result = await auth.api.signInEmail({
+      headers: await headers(),
       body: { email, password },
     })
-  } catch {
-    return { error: 'Email ou senha incorretos' }
+  } catch (err: any) {
+    if (err.message && err.message.toLowerCase().includes('verif')) {
+      return { 
+        error: 'Por favor, verifique seu email antes de fazer login.', 
+        verificationRequired: true,
+        email 
+      }
+    }
+    return { error: err.message || 'Email ou senha incorretos' }
   }
 
   if (!result?.user) {
-    return { error: 'Email ou senha incorretos' }
+    return { error: 'Email ou senha incorretos.' }
   }
 
   revalidatePath('/platform')

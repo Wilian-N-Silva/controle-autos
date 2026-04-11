@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import NotificationDropdown from './notification-dropdown'
 import { useTenant } from '@/lib/contexts/tenant-context'
-import { buildStorefrontUrl } from '@/lib/tenant/public-url'
+import { buildStorefrontUrl } from '@/lib/tenant/url-builder'
 
 export const routeTitles: Record<string, string> = {
   '/': 'Início',

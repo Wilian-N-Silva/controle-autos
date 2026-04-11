@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { CheckIcon, CircleIcon } from 'lucide-react'
 import Button from '@/app/components/button'
@@ -9,23 +9,39 @@ import {
   PASSWORD_RULES,
   validatePassword,
 } from '@/lib/auth/password-validation'
-import { resetPassword } from './actions'
 
 type State = { error?: string; success?: boolean } | null
 
 export default function ResetPasswordForm({ token }: { token: string }) {
   const [password, setPassword] = useState('')
-  const [state, formAction, pending] = useActionState(
-    async (_prev: State, formData: FormData) => {
-      const result = await resetPassword(formData)
-      return (result ?? null) as State
-    },
-    null,
-  )
+  const [pending, setPending] = useState(false)
+  const [state, setState] = useState<State>(null)
 
   const check = validatePassword(password)
   const showRules = password.length > 0
   const success = state?.success === true
+
+  async function handleReset(e: React.FormEvent) {
+    e.preventDefault()
+    setPending(true)
+    setState(null)
+    try {
+      const { authClient } = await import('@/lib/auth-client')
+      const res = await authClient.resetPassword({
+        newPassword: password,
+        token: token,
+      })
+      if (res.error) {
+        setState({ error: res.error.message || 'Falha ao redefinir a senha' })
+      } else {
+        setState({ success: true })
+      }
+    } catch (err: any) {
+      setState({ error: err.message || 'Ocorreu um erro' })
+    } finally {
+      setPending(false)
+    }
+  }
 
   const inputClass =
     'bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500'
@@ -64,8 +80,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
           </p>
         </div>
 
-        <form action={formAction} className="flex flex-col gap-4">
-          <input type="hidden" name="token" value={token} />
+        <form onSubmit={handleReset} className="flex flex-col gap-4">
 
           <label className="flex flex-col gap-1">
             <span className={labelClass}>Nova senha</span>

@@ -23,9 +23,15 @@ export async function resetPassword(formData: FormData) {
   }
 
   try {
-    await auth.api.resetPassword({
+    const { headers } = await import('next/headers')
+    const res = await auth.api.resetPassword({
+      headers: await headers(),
       body: { token, newPassword: password },
     })
+
+    if (res?.status === false || (res as any)?.error) {
+      return { error: 'O token expirou. Por favor, solicite um novo link.' }
+    }
   } catch (err) {
     console.error('[reset-password] error:', err)
     return { error: 'Não foi possível redefinir a senha. Solicite um novo link.' }

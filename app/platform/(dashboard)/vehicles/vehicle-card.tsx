@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ExternalLinkIcon } from 'lucide-react'
 import type { Vehicle } from '@/types'
-import { buildStorefrontUrl } from '@/lib/tenant/public-url'
+import { buildStorefrontUrl } from '@/lib/tenant/url-builder'
 
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
   available: { label: 'Disponível', className: 'bg-green-500/20 text-green-400' },
