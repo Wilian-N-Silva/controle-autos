@@ -326,12 +326,15 @@ export async function completeOnboarding(): Promise<void> {
       const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
       const appDomain = process.env.NEXT_PUBLIC_APP_DOMAIN || `app.${rootDomain}`
 
+      const { getStorefrontUrl } = await import('@/lib/tenant/public-url')
+      const storefrontUrl = await getStorefrontUrl(tenant)
+
       import('@/lib/resend/send-welcome').then(({ sendWelcomeEmail }) =>
         sendWelcomeEmail({
           to: recipientEmail,
           businessName: tenant.businessName,
           dashboardUrl: `${protocol}://${appDomain}/vehicles`,
-          storefrontUrl: `${protocol}://${tenant.slug}.${rootDomain}`,
+          storefrontUrl,
         }).catch(() => {}),
       )
     }

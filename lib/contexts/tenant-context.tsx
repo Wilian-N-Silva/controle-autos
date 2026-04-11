@@ -16,6 +16,7 @@ type TenantContextValue = {
   isReadOnly: boolean
   entitlements: PlanEntitlements
   trialDaysRemaining: number | null
+  customDomain: string | null
 }
 
 const TenantContext = createContext<TenantContextValue | null>(null)

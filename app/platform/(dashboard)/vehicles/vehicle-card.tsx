@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ExternalLinkIcon } from 'lucide-react'
 import type { Vehicle } from '@/types'
+import { buildStorefrontUrl } from '@/lib/tenant/public-url'
 
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
   available: { label: 'Disponível', className: 'bg-green-500/20 text-green-400' },
@@ -15,14 +16,25 @@ function formatBrl(value: string): string {
   return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
-const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
-const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+type VehicleCardProps = {
+  vehicle: Vehicle
+  tenantSlug: string
+  customDomain: string | null
+}
 
-export default function VehicleCard({ vehicle, tenantSlug }: { vehicle: Vehicle; tenantSlug: string }) {
+export default function VehicleCard({
+  vehicle,
+  tenantSlug,
+  customDomain,
+}: VehicleCardProps) {
   const photos = (vehicle.photos as string[]) ?? []
   const coverPhoto = photos[0]
   const badge = STATUS_BADGE[vehicle.status] ?? STATUS_BADGE.hidden
-  const publicUrl = `${protocol}://${tenantSlug}.${rootDomain}/veiculo/${vehicle.slug}`
+  const publicUrl = buildStorefrontUrl({
+    customDomain,
+    slug: tenantSlug,
+    pathname: `/veiculo/${vehicle.slug}`,
+  })
 
   return (
     <div className="rounded-xl border border-white/10 bg-white/5 overflow-hidden hover:border-white/20 transition-colors relative">

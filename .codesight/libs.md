@@ -50,7 +50,7 @@
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
   - function getDomains: (tenantId) => Promise<TenantDomain[]>
-  - function getDomainEntitlement: () => Promise<
+  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>
@@ -190,6 +190,10 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
+- `lib\tenant\public-url.ts`
+  - function getTenantCustomDomain: (tenantId) => Promise<string | null>
+  - function buildStorefrontUrl: (opts) => string
+  - function getStorefrontUrl: (tenant, pathname?) => Promise<string>
 - `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
 - `lib\utils\vehicle.ts`
   - function generateShortCode: () => string
