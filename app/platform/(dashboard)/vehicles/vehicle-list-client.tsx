@@ -13,9 +13,17 @@ const STATUS_OPTIONS = [
   { value: 'hidden', label: 'Rascunho' },
 ]
 
-type Props = { vehicles: Vehicle[]; tenantSlug: string }
+type Props = {
+  vehicles: Vehicle[]
+  tenantSlug: string
+  customDomain: string | null
+}
 
-export default function VehicleListClient({ vehicles, tenantSlug }: Props) {
+export default function VehicleListClient({
+  vehicles,
+  tenantSlug,
+  customDomain,
+}: Props) {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
 
@@ -70,7 +78,12 @@ export default function VehicleListClient({ vehicles, tenantSlug }: Props) {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filtered.map((vehicle) => (
-            <VehicleCard key={vehicle.id} vehicle={vehicle} tenantSlug={tenantSlug} />
+            <VehicleCard
+              key={vehicle.id}
+              vehicle={vehicle}
+              tenantSlug={tenantSlug}
+              customDomain={customDomain}
+            />
           ))}
         </div>
       )}

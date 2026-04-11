@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 4 models | 107 components | 66 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~72.500 tokens. **Saves ~64.100 tokens per conversation.**
+> 10 routes | 4 models | 107 components | 67 lib files | 26 env vars | 5 middleware
+> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~72.700 tokens. **Saves ~64.300 tokens per conversation.**
 
 ---
 
@@ -132,8 +132,8 @@
 - **VehicleConfirmationCardLoading** — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCardLoading.tsx`
 - **VehicleWizard** [client] — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
 - **VehiclesPage** — `app\platform\(dashboard)\vehicles\page.tsx`
-- **VehicleCard** — props: vehicle, tenantSlug — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
-- **VehicleListClient** [client] — props: vehicles, tenantSlug — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
+- **VehicleCard** — props: vehicle, tenantSlug, customDomain — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
+- **VehicleListClient** [client] — props: vehicles, tenantSlug, customDomain — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
 - **AiActionsClient** [client] — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
 - **VehicleDetailClient** [client] — props: vehicleId, currentStatus — `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`
 - **EditVehiclePage** — props: params — `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`
@@ -227,7 +227,7 @@
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
   - function getDomains: (tenantId) => Promise<TenantDomain[]>
-  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
+  - function getDomainEntitlement: () => Promise<
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>
@@ -367,6 +367,10 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
+- `lib\tenant\public-url.ts`
+  - function getTenantCustomDomain: (tenantId) => Promise<string | null>
+  - function buildStorefrontUrl: (opts) => string
+  - function getStorefrontUrl: (tenant, pathname?) => Promise<string>
 - `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
 - `lib\utils\vehicle.ts`
   - function generateShortCode: () => string

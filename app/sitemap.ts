@@ -1,20 +1,30 @@
 import type { MetadataRoute } from 'next'
 import { db } from '@/db'
 import { tenants, vehicles } from '@/db/schema'
+import { tenantDomains } from '@/db/schema/tenant-domains'
 import { eq, and, inArray } from 'drizzle-orm'
+import { buildStorefrontUrl } from '@/lib/tenant/public-url'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
-  const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
-
   const allTenants = await db.query.tenants.findMany({
     where: eq(tenants.subscriptionStatus, 'active'),
   })
 
+  const activeDomains = await db.query.tenantDomains.findMany({
+    where: eq(tenantDomains.status, 'active'),
+    columns: { tenantId: true, domain: true },
+  })
+  const domainByTenant = new Map(
+    activeDomains.map((d) => [d.tenantId, d.domain]),
+  )
+
   const entries: MetadataRoute.Sitemap = []
 
   for (const tenant of allTenants) {
-    const baseUrl = `${protocol}://${tenant.slug}.${rootDomain}`
+    const baseUrl = buildStorefrontUrl({
+      customDomain: domainByTenant.get(tenant.id) ?? null,
+      slug: tenant.slug,
+    })
 
     entries.push({
       url: baseUrl,

@@ -12,6 +12,7 @@ import { eq } from 'drizzle-orm'
 import { redirect } from 'next/navigation'
 import { getEntitlements } from '@/lib/entitlements'
 import { isReadOnly, getTrialDaysRemaining } from '@/lib/entitlements'
+import { getTenantCustomDomain } from '@/lib/tenant/public-url'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -64,6 +65,7 @@ export default async function DashboardLayout({
   const readOnly = isReadOnly(tenant)
   const entitlements = getEntitlements(tenant.planTier)
   const trialDaysRemaining = getTrialDaysRemaining(tenant)
+  const customDomain = await getTenantCustomDomain(tenant.id)
 
   return (
     <TenantProvider
@@ -77,6 +79,7 @@ export default async function DashboardLayout({
         isReadOnly: readOnly,
         entitlements,
         trialDaysRemaining,
+        customDomain,
       }}
     >
       <div className={`${inter.className} bg-nocturne-950 bg-cover flex h-dvh`}>

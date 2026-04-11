@@ -3,17 +3,16 @@ import { getVehicles } from './actions'
 import { getTenant } from '@/lib/auth/get-tenant'
 import { getVehicleCapacity } from '@/lib/plans'
 import { getPlateSearchBalance, isReadOnly } from '@/lib/entitlements'
+import { getTenantCustomDomain } from '@/lib/tenant/public-url'
 import VehicleListClient from './vehicle-list-client'
 import Button from '@/app/components/button'
 
 export default async function VehiclesPage() {
-  const [vehicles, { tenant }] = await Promise.all([
-    getVehicles(),
-    getTenant(),
-  ])
+  const [vehicles, { tenant }] = await Promise.all([getVehicles(), getTenant()])
   const capacity = await getVehicleCapacity(tenant.id, tenant.planTier)
   const plateBalance = getPlateSearchBalance(tenant)
   const readOnly = isReadOnly(tenant)
+  const customDomain = await getTenantCustomDomain(tenant.id)
 
   return (
     <div className="flex flex-col gap-6">
@@ -33,7 +32,11 @@ export default async function VehiclesPage() {
             Fazer upgrade
           </Button>
         ) : capacity.canAdd ? (
-          <Button href="/vehicles/new" size="sm" icon={<PlusIcon className="w-4 h-4" />}>
+          <Button
+            href="/vehicles/new"
+            size="sm"
+            icon={<PlusIcon className="w-4 h-4" />}
+          >
             Novo veículo
           </Button>
         ) : (
@@ -45,7 +48,11 @@ export default async function VehiclesPage() {
           </div>
         )}
       </div>
-      <VehicleListClient vehicles={vehicles} tenantSlug={tenant.slug} />
+      <VehicleListClient
+        vehicles={vehicles}
+        tenantSlug={tenant.slug}
+        customDomain={customDomain}
+      />
     </div>
   )
 }

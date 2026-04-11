@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import NotificationDropdown from './notification-dropdown'
 import { useTenant } from '@/lib/contexts/tenant-context'
+import { buildStorefrontUrl } from '@/lib/tenant/public-url'
 
 export const routeTitles: Record<string, string> = {
   '/': 'Início',
@@ -19,12 +20,10 @@ export const routeTitles: Record<string, string> = {
 
 export default function DashBoardHeader() {
   const pathname = usePathname()
-  const { user, tenant } = useTenant()
+  const { user, tenant, customDomain } = useTenant()
   const title = routeTitles[pathname] ?? 'Dashboard'
 
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
-  const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
-  const storeUrl = `${protocol}://${tenant.slug}.${rootDomain}`
+  const storeUrl = buildStorefrontUrl({ customDomain, slug: tenant.slug })
 
   const initials = user.name
     ? user.name
