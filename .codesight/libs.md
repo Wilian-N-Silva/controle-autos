@@ -199,6 +199,7 @@
 - `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
 - `lib\resend\send-reset-password.ts` — function sendResetPasswordEmail: (input) => Promise<
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
+- `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
 - `lib\tenant\public-url.ts`

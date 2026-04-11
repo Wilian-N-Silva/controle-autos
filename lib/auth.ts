@@ -1,10 +1,12 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { nextCookies } from 'better-auth/next-js'
+import { twoFactor } from 'better-auth/plugins'
 import { db } from '@/db'
 import * as authSchema from '@/db/schema/auth-schema'
 import { PASSWORD_MIN_LENGTH } from '@/lib/auth/password-validation'
 import { sendResetPasswordEmail } from '@/lib/resend/send-reset-password'
+import { sendVerificationEmail } from '@/lib/resend/send-verification-email'
 
 const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
 const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
@@ -21,6 +23,7 @@ export const auth = betterAuth({
     minPasswordLength: PASSWORD_MIN_LENGTH,
     resetPasswordTokenExpiresIn: RESET_PASSWORD_TOKEN_EXPIRES_IN_SECONDS,
     revokeSessionsOnPasswordReset: true,
+    requireEmailVerification: true,
     sendResetPassword: async ({ user, url }) => {
       await sendResetPasswordEmail({
         to: user.email,
@@ -28,6 +31,16 @@ export const auth = betterAuth({
         expiresInMinutes: Math.round(
           RESET_PASSWORD_TOKEN_EXPIRES_IN_SECONDS / 60,
         ),
+      })
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
+    sendVerificationEmail: async ({ user, url, token }) => {
+      await sendVerificationEmail({
+        to: user.email,
+        url,
       })
     },
   },
@@ -40,5 +53,10 @@ export const auth = betterAuth({
       generateId: () => crypto.randomUUID(),
     },
   },
-  plugins: [nextCookies()],
+  plugins: [
+    nextCookies(),
+    twoFactor({
+      issuer: 'Controle Autos',
+    }),
+  ],
 })

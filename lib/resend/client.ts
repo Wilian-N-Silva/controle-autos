@@ -1,6 +1,6 @@
 import { Resend } from 'resend'
+import { env } from '../env'
 
-export const resend = new Resend(process.env.RESEND_API_KEY)
+export const resend = new Resend(env.RESEND_API_KEY)
 
-export const EMAIL_FROM =
-  process.env.RESEND_FROM_EMAIL ?? 'Controle.autos <noreply@controle.autos>'
+export const EMAIL_FROM = env.RESEND_FROM_EMAIL
