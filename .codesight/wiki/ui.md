@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**107 components** (react)
+**111 components** (react)
 
 ## Client Components
 
@@ -15,6 +15,7 @@
 - **Modal** — props: open, onClose, title, size — `app\components\modal.tsx`
 - **NotificationDropdown** — `app\components\notification-dropdown.tsx`
 - **UpgradeBanner** — `app\components\upgrade-banner.tsx`
+- **ForgotPasswordPage** — `app\platform\(auth)\forgot-password\page.tsx`
 - **LoginPage** — `app\platform\(auth)\login\page.tsx`
 - **OnboardingPage** — `app\platform\(auth)\onboarding\page.tsx`
 - **StepActivation** — props: onRegisterVehicle, onSkip — `app\platform\(auth)\onboarding\steps\step-activation.tsx`
@@ -23,6 +24,7 @@
 - **StepContext** — props: data, onNext, onSkip — `app\platform\(auth)\onboarding\steps\step-context.tsx`
 - **StepProfile** — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-profile.tsx`
 - **StepStore** — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-store.tsx`
+- **ResetPasswordForm** — props: token — `app\platform\(auth)\reset-password\reset-password-form.tsx`
 - **SignupPage** — `app\platform\(auth)\signup\page.tsx`
 - **AnalyticsClient** — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
 - **CreditChart** — props: data — `app\platform\(dashboard)\credits\credit-chart.tsx`
@@ -75,6 +77,7 @@
 - **RelatedArticles** — props: slugs — `app\components\mdx\related-articles.tsx`
 - **Steps** — `app\components\mdx\steps.tsx`
 - **Video** — props: url — `app\components\mdx\video.tsx`
+- **ResetPasswordPage** — props: searchParams — `app\platform\(auth)\reset-password\page.tsx`
 - **AnalyticsPage** — `app\platform\(dashboard)\analytics\page.tsx`
 - **CreditsPage** — `app\platform\(dashboard)\credits\page.tsx`
 - **FinancePage** — `app\platform\(dashboard)\finance\page.tsx`
@@ -114,6 +117,7 @@
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **ResetPasswordEmail** — props: resetUrl, expiresInMinutes — `lib\resend\templates\reset-password.tsx`
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
 
