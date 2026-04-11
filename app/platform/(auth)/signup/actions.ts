@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
 import { db } from '@/db'
 import { onboardingState } from '@/db/schema'
+import { validatePassword } from '@/lib/auth/password-validation'
 
 export async function signup(formData: FormData) {
   const email = formData.get('email') as string
@@ -11,6 +12,11 @@ export async function signup(formData: FormData) {
 
   if (!email || !password) {
     return { error: 'Preencha todos os campos' }
+  }
+
+  const passwordCheck = validatePassword(password)
+  if (!passwordCheck.valid) {
+    return { error: `Senha fraca: ${passwordCheck.errors.join(', ').toLowerCase()}` }
   }
 
   let result

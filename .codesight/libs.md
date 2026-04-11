@@ -113,6 +113,13 @@
   - function handlePaymentOverdue: (payload) => void
   - _...1 more_
 - `lib\auth\get-tenant.ts` — function getTenant: () => void
+- `lib\auth\password-validation.ts`
+  - function validatePassword: (password) => PasswordValidationResult
+  - type PasswordRuleKey
+  - type PasswordRule
+  - type PasswordValidationResult
+  - const PASSWORD_MIN_LENGTH
+  - const PASSWORD_RULES: readonly PasswordRule[]
 - `lib\auth\require-admin.ts` — function requireAdmin: () => void
 - `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
 - `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>

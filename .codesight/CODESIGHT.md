@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 4 models | 107 components | 68 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~73.000 tokens. **Saves ~64.500 tokens per conversation.**
+> 10 routes | 4 models | 107 components | 69 lib files | 26 env vars | 5 middleware
+> **Token savings:** this file is ~8.500 tokens. Without it, AI exploration would cost ~73.300 tokens. **Saves ~64.700 tokens per conversation.**
 
 ---
 
@@ -290,6 +290,13 @@
   - function handlePaymentOverdue: (payload) => void
   - _...1 more_
 - `lib\auth\get-tenant.ts` — function getTenant: () => void
+- `lib\auth\password-validation.ts`
+  - function validatePassword: (password) => PasswordValidationResult
+  - type PasswordRuleKey
+  - type PasswordRule
+  - type PasswordValidationResult
+  - const PASSWORD_MIN_LENGTH
+  - const PASSWORD_RULES: readonly PasswordRule[]
 - `lib\auth\require-admin.ts` — function requireAdmin: () => void
 - `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
 - `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
