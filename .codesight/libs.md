@@ -50,7 +50,7 @@
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
   - function getDomains: (tenantId) => Promise<TenantDomain[]>
-  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
+  - function getDomainEntitlement: () => Promise<
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>

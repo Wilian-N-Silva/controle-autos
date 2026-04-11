@@ -45,6 +45,7 @@ export default function VehicleConfirmationCard({
             alt=""
             width={64}
             height={64}
+            unoptimized
           />
         ) : (
           <span className="text-neutral-400 text-xs">?</span>
