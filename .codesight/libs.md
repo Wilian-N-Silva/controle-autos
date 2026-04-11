@@ -116,6 +116,7 @@
 - `lib\auth\require-admin.ts` — function requireAdmin: () => void
 - `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
 - `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
+- `lib\credits\client.ts` — function refreshCreditBadge: () => void, const CREDIT_UPDATE_EVENT
 - `lib\credits\debit.ts` — function debitCredits: (tenantId, operationType, cost, description) => Promise<DebitResult>
 - `lib\credits\renewal.ts` — function renewMonthlyCredits: (tenantId, planTier) => Promise<
 - `lib\entitlements\plans.ts`

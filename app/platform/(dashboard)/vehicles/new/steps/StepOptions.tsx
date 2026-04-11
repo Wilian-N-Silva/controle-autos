@@ -3,6 +3,7 @@ import { ToggleButton } from '@/app/components/Toggle'
 import type { VehicleInsert } from '@/types'
 import { useState, useTransition } from 'react'
 import { generateDescriptionFromDraft, getCreditBalance } from '../../actions-ai'
+import { refreshCreditBadge } from '@/lib/credits/client'
 import { Sparkles, Loader2 } from 'lucide-react'
 
 type StepOptionsProps = {
@@ -73,6 +74,7 @@ export default function StepOptions({
       const result = await generateDescriptionFromDraft(merged)
       if (result.success) {
         setDescription(result.description)
+        refreshCreditBadge()
       } else {
         setAiError(result.error)
       }

@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 4 models | 107 components | 67 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~72.700 tokens. **Saves ~64.300 tokens per conversation.**
+> 10 routes | 4 models | 107 components | 68 lib files | 26 env vars | 5 middleware
+> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~73.000 tokens. **Saves ~64.500 tokens per conversation.**
 
 ---
 
@@ -293,6 +293,7 @@
 - `lib\auth\require-admin.ts` — function requireAdmin: () => void
 - `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
 - `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
+- `lib\credits\client.ts` — function refreshCreditBadge: () => void, const CREDIT_UPDATE_EVENT
 - `lib\credits\debit.ts` — function debitCredits: (tenantId, operationType, cost, description) => Promise<DebitResult>
 - `lib\credits\renewal.ts` — function renewMonthlyCredits: (tenantId, planTier) => Promise<
 - `lib\entitlements\plans.ts`
