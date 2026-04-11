@@ -3,7 +3,7 @@
 > **Stack:** next-app | drizzle | react | typescript
 
 > 10 routes | 4 models | 107 components | 66 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.400 tokens. Without it, AI exploration would cost ~72.500 tokens. **Saves ~64.100 tokens per conversation.**
+> **Token savings:** this file is ~8.300 tokens. Without it, AI exploration would cost ~72.500 tokens. **Saves ~64.100 tokens per conversation.**
 
 ---
 
@@ -227,7 +227,7 @@
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
   - function getDomains: (tenantId) => Promise<TenantDomain[]>
-  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
+  - function getDomainEntitlement: () => Promise<
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>
