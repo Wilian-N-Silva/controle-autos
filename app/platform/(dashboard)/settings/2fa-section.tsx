@@ -63,7 +63,7 @@ export default function TwoFactorSection() {
       alert('Autenticação de 2 Fatores ativada com sucesso!')
       window.location.reload()
     } catch (e: any) {
-      setError(e.message)
+      setError(e.message || 'Ocorreu um erro inesperado')
     } finally {
       setLoading(false)
     }
