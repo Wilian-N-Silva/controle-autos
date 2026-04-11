@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 import Button from '@/app/components/button'
 import { generateDescription, generatePostText, generateAiPostText } from '../actions-ai'
+import { refreshCreditBadge } from '@/lib/credits/client'
 import { Sparkles, Loader2, Copy, Check, FileText, Wand2 } from 'lucide-react'
 
 type SavedText = {
@@ -43,7 +44,7 @@ export default function AiActionsClient({
       if (!result.success) {
         setAiError(result.error)
       } else {
-        window.dispatchEvent(new Event('credit-update'))
+        refreshCreditBadge()
       }
     })
   }
@@ -70,7 +71,7 @@ export default function AiActionsClient({
       const result = await generateAiPostText(vehicleId, aiPostPlatform)
       if (result.success) {
         setAiPostText(result.text)
-        window.dispatchEvent(new Event('credit-update'))
+        refreshCreditBadge()
       } else {
         setAiPostError(result.error)
       }
