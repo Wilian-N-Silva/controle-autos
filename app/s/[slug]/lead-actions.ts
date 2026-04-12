@@ -4,6 +4,11 @@ import { db } from '@/db'
 import { leads, tenants, vehicles } from '@/db/schema'
 import { track } from '@/lib/analytics/track'
 import { leadFormSchema } from '@/lib/schemas/lead'
+import {
+  enforcePublicActionRateLimit,
+  getPublicClientContext,
+  isLikelyAutomatedLeadSubmission,
+} from '@/lib/security/public-abuse'
 import { createNotification } from '@/lib/notifications'
 import { sendLeadNotification } from '@/lib/resend/send-lead-notification'
 import { and, eq, inArray } from 'drizzle-orm'
@@ -17,6 +22,8 @@ type SubmitLeadInput = {
     phone: string
     email?: string
     message?: string
+    website?: string
+    startedAt?: number
   }
 }
 
@@ -35,9 +42,36 @@ export async function submitLead(input: SubmitLeadInput) {
     return { success: true as const } // Silently succeed without saving
   }
 
+  if (
+    isLikelyAutomatedLeadSubmission({
+      honeypot: input.formData.website,
+      startedAt: input.formData.startedAt,
+    })
+  ) {
+    return { success: true as const }
+  }
+
+  const publicClientContext = await getPublicClientContext()
+
   const parsed = leadFormSchema.safeParse(input.formData)
   if (!parsed.success) {
     return { success: false as const, errors: parsed.error.flatten().fieldErrors }
+  }
+
+  const rateLimit = await enforcePublicActionRateLimit(
+    'lead_submit',
+    tenant.id,
+    publicClientContext,
+  )
+  if (!rateLimit.allowed) {
+    return {
+      success: false as const,
+      errors: {
+        form: [
+          `Aguarde ${rateLimit.retryAfterSeconds}s antes de enviar outra mensagem.`,
+        ],
+      },
+    }
   }
 
   const cookieStore = await cookies()
@@ -75,6 +109,10 @@ export async function submitLead(input: SubmitLeadInput) {
       utmSource: utm.utm_source ?? null,
       utmMedium: utm.utm_medium ?? null,
       utmCampaign: utm.utm_campaign ?? null,
+      metadata: {
+        sessionId: publicClientContext.sessionId,
+        fingerprintHash: publicClientContext.fingerprintHash,
+      },
     })
     .returning({ id: leads.id })
 

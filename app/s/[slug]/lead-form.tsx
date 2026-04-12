@@ -12,6 +12,7 @@ type LeadFormProps = {
 export default function LeadForm({ slug, vehicleId }: LeadFormProps) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errors, setErrors] = useState<Record<string, string[]>>({})
+  const [startedAt] = useState(() => Date.now())
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -27,6 +28,8 @@ export default function LeadForm({ slug, vehicleId }: LeadFormProps) {
         phone: form.get('phone') as string,
         email: (form.get('email') as string) || undefined,
         message: (form.get('message') as string) || undefined,
+        website: (form.get('website') as string) || undefined,
+        startedAt,
       },
     })
 
@@ -52,6 +55,28 @@ export default function LeadForm({ slug, vehicleId }: LeadFormProps) {
   return (
     <form onSubmit={handleSubmit} className="rounded-xl border border-gray-200 p-6 flex flex-col gap-4">
       <h3 className="font-semibold text-gray-900">Enviar mensagem</h3>
+
+      {errors.form && (
+        <p className="text-xs text-red-500">{errors.form[0]}</p>
+      )}
+
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          left: '-9999px',
+          width: '1px',
+          height: '1px',
+          overflow: 'hidden',
+        }}
+      >
+        <input
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
 
       <div className="flex flex-col gap-1">
         <input

@@ -3,6 +3,10 @@
 import { db } from '@/db'
 import { tenants, vehicles } from '@/db/schema'
 import { track } from '@/lib/analytics/track'
+import {
+  enforcePublicActionRateLimit,
+  getPublicClientContext,
+} from '@/lib/security/public-abuse'
 import { and, eq, inArray } from 'drizzle-orm'
 
 export async function trackWhatsAppClick(
@@ -15,6 +19,14 @@ export async function trackWhatsAppClick(
   })
 
   if (!tenant) return
+
+  const publicClientContext = await getPublicClientContext()
+  const rateLimit = await enforcePublicActionRateLimit(
+    'whatsapp_click',
+    tenant.id,
+    publicClientContext,
+  )
+  if (!rateLimit.allowed) return
 
   let safeVehicleId: string | null = null
   if (vehicleId) {
@@ -47,6 +59,14 @@ export async function trackPhoneClick(
   })
 
   if (!tenant) return
+
+  const publicClientContext = await getPublicClientContext()
+  const rateLimit = await enforcePublicActionRateLimit(
+    'phone_click',
+    tenant.id,
+    publicClientContext,
+  )
+  if (!rateLimit.allowed) return
 
   let safeVehicleId: string | null = null
   if (vehicleId) {
