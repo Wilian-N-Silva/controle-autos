@@ -1,5 +1,6 @@
 import Button from '@/app/components/button'
-import { ToggleButton } from '@/app/components/Toggle'
+import { ToggleButton } from '@/app/components/toggle'
+
 import type { VehicleInsert } from '@/types'
 import { useState } from 'react'
 
@@ -59,9 +60,7 @@ export default function StepPricing({
   const [transmissionType, setTransmissionType] = useState<string>(
     initialData?.transmissionType ?? '',
   )
-  const [armored, setArmored] = useState<boolean>(
-    initialData?.armored ?? false,
-  )
+  const [armored, setArmored] = useState<boolean>(initialData?.armored ?? false)
   const [details, setDetails] = useState<string[]>(
     (initialData?.details as string[]) ?? [],
   )
@@ -70,8 +69,10 @@ export default function StepPricing({
 
   function validate(): boolean {
     const errors: Record<string, string> = {}
-    if (!price || !price.replace(/\D/g, '')) errors.price = 'Preço é obrigatório'
-    if (!usage || !usage.replace(/\D/g, '')) errors.usage = 'Quilometragem é obrigatória'
+    if (!price || !price.replace(/\D/g, ''))
+      errors.price = 'Preço é obrigatório'
+    if (!usage || !usage.replace(/\D/g, ''))
+      errors.usage = 'Quilometragem é obrigatória'
     if (!color.trim()) errors.color = 'Cor é obrigatória'
     if (!fuelType) errors.fuelType = 'Selecione o combustível'
     if (!transmissionType) errors.transmissionType = 'Selecione o câmbio'
@@ -90,7 +91,8 @@ export default function StepPricing({
       usageValue: usageDigits ? Number(usageDigits) : undefined,
       color: color || undefined,
       fuelType: (fuelType || undefined) as VehicleInsert['fuelType'],
-      transmissionType: (transmissionType || undefined) as VehicleInsert['transmissionType'],
+      transmissionType: (transmissionType ||
+        undefined) as VehicleInsert['transmissionType'],
       armored,
       details,
     })
@@ -183,7 +185,11 @@ export default function StepPricing({
               Selecione
             </option>
             {FUEL_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-neutral-900">
+              <option
+                key={opt.value}
+                value={opt.value}
+                className="bg-neutral-900"
+              >
                 {opt.label}
               </option>
             ))}
@@ -203,7 +209,11 @@ export default function StepPricing({
               Selecione
             </option>
             {TRANSMISSION_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-neutral-900">
+              <option
+                key={opt.value}
+                value={opt.value}
+                className="bg-neutral-900"
+              >
                 {opt.label}
               </option>
             ))}

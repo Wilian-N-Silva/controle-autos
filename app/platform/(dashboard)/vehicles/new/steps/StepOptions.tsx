@@ -1,5 +1,5 @@
 import Button from '@/app/components/button'
-import { ToggleButton } from '@/app/components/Toggle'
+import { ToggleButton } from '@/app/components/toggle'
 import type { VehicleInsert } from '@/types'
 import { useState, useTransition } from 'react'
 import { generateDescriptionFromDraft, getCreditBalance } from '../../actions-ai'
