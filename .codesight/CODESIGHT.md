@@ -2,8 +2,8 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 114 components | 74 lib files | 26 env vars | 5 middleware
-> **Token savings:** this file is ~8.900 tokens. Without it, AI exploration would cost ~77.200 tokens. **Saves ~68.300 tokens per conversation.**
+> 10 routes | 5 models | 114 components | 74 lib files | 29 env vars | 5 middleware
+> **Token savings:** this file is ~8.900 tokens. Without it, AI exploration would cost ~77.600 tokens. **Saves ~68.700 tokens per conversation.**
 
 ---
 
@@ -11,7 +11,7 @@
 
 - `GET` `/api/cron/renew-credits` → out: { error } [auth, db]
 - `GET` `/api/cron/trial-expiring` → out: { error } [auth, db, email]
-- `GET` `/api/domains/resolve` → out: { slug } [db, cache]
+- `GET` `/api/domains/resolve` → out: { slug } [auth, db, cache]
 - `GET` `/api/feed/[slug]` params(slug) [db, cache]
 - `GET` `/api/newsletter/unsubscribe` [auth, db]
 - `POST` `/api/profile/upload` → out: { error } [auth, upload]
@@ -173,13 +173,13 @@
 - **ProfilePage** — `app\platform\profile\page.tsx`
 - **ProfileClient** [client] — props: user, stores — `app\platform\profile\profile-client.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
-- **LeadForm** [client] — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
+- **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
-- **PhoneCta** [client] — props: phone, tenantId, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
-- **WhatsAppCta** [client] — props: phone, vehicleTitle, tenantId, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
+- **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
@@ -287,7 +287,7 @@
   - function getPublicVehicles: (tenantId) => void
   - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
-- `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (tenantId, vehicleId) => void, function trackPhoneClick: (tenantId, vehicleId) => void
+- `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
@@ -420,6 +420,7 @@
 
 - `API_PLACAS_ENDPOINT` **required** — .env.example
 - `API_PLACAS_KEY` **required** — .env.example
+- `API_PLACAS_LOGO_HOSTS` **required** — .env.example
 - `API_PLACAS_USE_MOCK` **required** — .env.example
 - `ASAAS_API_KEY` **required** — .env.example
 - `ASAAS_SANDBOX` **required** — .env.example
@@ -428,11 +429,13 @@
 - `BETTER_AUTH_URL` **required** — .env.example
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` **required** — .env.example
-- `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — lib\newsletter\unsubscribe-token.ts
+- `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
+- `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
 - `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
+- `NODE_ENV` **required** — middleware.ts
 - `OPENAI_API_KEY` **required** — .env.example
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
@@ -468,12 +471,12 @@
 
 ## custom
 - ai-generated-texts — `db\schema\ai-generated-texts.ts`
-- middleware — `middleware.ts`
 
 ## auth
 - auth-schema — `db\schema\auth-schema.ts`
 - auth-client — `lib\auth-client.ts`
 - auth — `lib\auth.ts`
+- middleware — `middleware.ts`
 
 ---
 

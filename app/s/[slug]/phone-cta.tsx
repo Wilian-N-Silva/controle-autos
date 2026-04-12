@@ -5,16 +5,16 @@ import { trackPhoneClick } from './track-actions'
 
 type PhoneCtaProps = {
   phone: string
-  tenantId: string
+  slug: string
   vehicleId?: string
 }
 
-export default function PhoneCta({ phone, tenantId, vehicleId }: PhoneCtaProps) {
+export default function PhoneCta({ phone, slug, vehicleId }: PhoneCtaProps) {
   const cleanPhone = phone.replace(/\D/g, '')
   const href = `tel:+55${cleanPhone}`
 
   function handleClick() {
-    trackPhoneClick(tenantId, vehicleId ?? null)
+    trackPhoneClick(slug, vehicleId ?? null)
   }
 
   return (

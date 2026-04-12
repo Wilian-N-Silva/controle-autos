@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { timingSafeEqual } from 'crypto'
 import { db } from '@/db'
-import { tenantDomains, tenants } from '@/db/schema'
+import { tenantDomains } from '@/db/schema'
 import { eq, and } from 'drizzle-orm'
 
 /**
@@ -8,10 +9,35 @@ import { eq, and } from 'drizzle-orm'
  * Not meant for public use — called by middleware only.
  */
 export async function GET(request: NextRequest) {
-  const domain = request.nextUrl.searchParams.get('domain')
+  const expectedToken =
+    process.env.INTERNAL_DOMAIN_RESOLVE_TOKEN ?? process.env.BETTER_AUTH_SECRET
+  const internalToken = request.headers.get('x-internal-token') ?? ''
+
+  if (!expectedToken) {
+    return NextResponse.json({ slug: null }, { status: 503 })
+  }
+
+  const internalTokenBuffer = Buffer.from(internalToken)
+  const expectedTokenBuffer = Buffer.from(expectedToken)
+  const validToken =
+    internalTokenBuffer.length === expectedTokenBuffer.length &&
+    timingSafeEqual(internalTokenBuffer, expectedTokenBuffer)
+
+  if (!validToken) {
+    return NextResponse.json({ slug: null }, { status: 401 })
+  }
+
+  const domain = request.nextUrl.searchParams.get('domain')?.trim().toLowerCase()
 
   if (!domain) {
     return NextResponse.json({ slug: null })
+  }
+
+  const isValidDomain = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(
+    domain,
+  )
+  if (!isValidDomain) {
+    return NextResponse.json({ slug: null }, { status: 400 })
   }
 
   const record = await db.query.tenantDomains.findFirst({
@@ -34,7 +60,7 @@ export async function GET(request: NextRequest) {
     { slug: record.tenant.slug },
     {
       headers: {
-        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=60',
+        'Cache-Control': 'no-store',
       },
     },
   )

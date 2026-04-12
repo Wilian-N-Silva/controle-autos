@@ -5,11 +5,11 @@ import { Send } from 'lucide-react'
 import { submitLead } from './lead-actions'
 
 type LeadFormProps = {
-  tenantId: string
+  slug: string
   vehicleId?: string
 }
 
-export default function LeadForm({ tenantId, vehicleId }: LeadFormProps) {
+export default function LeadForm({ slug, vehicleId }: LeadFormProps) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errors, setErrors] = useState<Record<string, string[]>>({})
 
@@ -20,7 +20,7 @@ export default function LeadForm({ tenantId, vehicleId }: LeadFormProps) {
 
     const form = new FormData(e.currentTarget)
     const result = await submitLead({
-      tenantId,
+      slug,
       vehicleId,
       formData: {
         name: form.get('name') as string,

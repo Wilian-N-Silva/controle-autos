@@ -3,6 +3,23 @@ import { nanoid } from 'nanoid'
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 const COOKIE_MAX_AGE = 30 * 24 * 60 * 60 // 30 days
+const INTERNAL_DOMAIN_RESOLVE_TOKEN =
+  process.env.INTERNAL_DOMAIN_RESOLVE_TOKEN ?? process.env.BETTER_AUTH_SECRET ?? ''
+
+function withSecurityHeaders(response: NextResponse): NextResponse {
+  response.headers.set('X-Content-Type-Options', 'nosniff')
+  response.headers.set('X-Frame-Options', 'DENY')
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  response.headers.set(
+    'Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(), payment=()',
+  )
+  response.headers.set(
+    'Content-Security-Policy',
+    "base-uri 'self'; frame-ancestors 'none'; object-src 'none'",
+  )
+  return response
+}
 
 function detectDeviceType(ua: string): 'mobile' | 'tablet' | 'desktop' {
   if (/Mobile|Android.*Mobile|iPhone|iPod/.test(ua)) return 'mobile'
@@ -11,7 +28,13 @@ function detectDeviceType(ua: string): 'mobile' | 'tablet' | 'desktop' {
 }
 
 function attachStorefrontCookies(request: NextRequest, response: NextResponse) {
-  const cookieOpts = { httpOnly: true, sameSite: 'lax' as const, maxAge: COOKIE_MAX_AGE, path: '/' }
+  const cookieOpts = {
+    httpOnly: true,
+    sameSite: 'lax' as const,
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: COOKIE_MAX_AGE,
+    path: '/',
+  }
 
   // Session ID
   const existingSession = request.cookies.get('_ca_sid')?.value
@@ -110,7 +133,12 @@ async function resolveCustomDomain(
   try {
     const resolveUrl = new URL('/api/domains/resolve', request.url)
     resolveUrl.searchParams.set('domain', host)
-    const res = await fetch(resolveUrl.toString())
+    const res = await fetch(resolveUrl.toString(), {
+      headers: {
+        'x-internal-token': INTERNAL_DOMAIN_RESOLVE_TOKEN,
+      },
+    })
+    if (!res.ok) return null
     const { slug } = await res.json()
     domainCache.set(host, { slug, expiresAt: now + CACHE_TTL })
     return slug
@@ -129,9 +157,9 @@ export async function middleware(request: NextRequest) {
     subdomain !== 'app' &&
     pathname === '/api/feed'
   ) {
-    return NextResponse.rewrite(
+    return withSecurityHeaders(NextResponse.rewrite(
       new URL(`/api/feed/${subdomain}`, request.url),
-    )
+    ))
   }
 
   // Reserved subdomains — rewrite to root-level routes
@@ -139,9 +167,11 @@ export async function middleware(request: NextRequest) {
     // Strip /ajuda prefix from URL so it stays clean (redirect, not rewrite)
     if (pathname.startsWith('/ajuda')) {
       const cleanPath = pathname.replace(/^\/ajuda/, '') || '/'
-      return NextResponse.redirect(new URL(cleanPath, request.url))
+      return withSecurityHeaders(NextResponse.redirect(new URL(cleanPath, request.url)))
     }
-    return NextResponse.rewrite(new URL(`/ajuda${pathname === '/' ? '' : pathname}`, request.url))
+    return withSecurityHeaders(
+      NextResponse.rewrite(new URL(`/ajuda${pathname === '/' ? '' : pathname}`, request.url)),
+    )
   }
 
   // Allow internals and static directly
@@ -151,7 +181,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/api') ||
     pathname.startsWith('/uploads')
   ) {
-    return NextResponse.next()
+    return withSecurityHeaders(NextResponse.next())
   }
 
   // === Special handling for the admin subdomain "app" ===
@@ -162,62 +192,62 @@ export async function middleware(request: NextRequest) {
     const authPages = ['/login', '/signup', '/forgot-password', '/reset-password', '/verify-email']
     if (authPages.includes(pathname)) {
       if (isAuthenticated) {
-        return NextResponse.redirect(new URL('/', request.url))
+        return withSecurityHeaders(NextResponse.redirect(new URL('/', request.url)))
       }
       const url = request.nextUrl.clone()
       url.pathname = `/platform${pathname}`
-      return NextResponse.rewrite(url)
+      return withSecurityHeaders(NextResponse.rewrite(url))
     }
 
     // Onboarding: must be authenticated
     if (pathname === '/onboarding') {
       if (!isAuthenticated) {
-        return NextResponse.redirect(new URL('/login', request.url))
+        return withSecurityHeaders(NextResponse.redirect(new URL('/login', request.url)))
       }
-      return NextResponse.rewrite(new URL('/platform/onboarding', request.url))
+      return withSecurityHeaders(NextResponse.rewrite(new URL('/platform/onboarding', request.url)))
     }
 
     // All other app routes: require authentication
     if (!isAuthenticated) {
-      return NextResponse.redirect(new URL('/login', request.url))
+      return withSecurityHeaders(NextResponse.redirect(new URL('/login', request.url)))
     }
 
     // Admin routes → rewrite to /platform/admin/...
     if (pathname.startsWith('/admin')) {
       const url = request.nextUrl.clone()
       url.pathname = `/platform${pathname}`
-      return NextResponse.rewrite(url)
+      return withSecurityHeaders(NextResponse.rewrite(url))
     }
 
     if (pathname === '/') {
       const url = request.nextUrl.clone()
       url.pathname = '/platform'
-      return NextResponse.rewrite(url)
+      return withSecurityHeaders(NextResponse.rewrite(url))
     }
 
     const url = request.nextUrl.clone()
     url.pathname = `/platform${pathname}`
-    return NextResponse.rewrite(url)
+    return withSecurityHeaders(NextResponse.rewrite(url))
   }
 
   // === Tenant handling (e.g. unidadedojoao.localhost) ===
   if (subdomain) {
     // Block access to admin page from tenant subdomains (if needed)
     if (pathname.startsWith('/admin')) {
-      return NextResponse.redirect(new URL('/', request.url))
+      return withSecurityHeaders(NextResponse.redirect(new URL('/', request.url)))
     }
 
     // If root tenant domain, send to tenant page
     if (pathname === '/') {
       const res = NextResponse.rewrite(new URL(`/s/${subdomain}`, request.url))
-      return attachStorefrontCookies(request, res)
+      return withSecurityHeaders(attachStorefrontCookies(request, res))
     }
 
     // For other tenant paths, you can rewrite to /s/{tenant}{path} so tenant app reads original path
     const res = NextResponse.rewrite(
       new URL(`/s/${subdomain}${pathname}`, request.url),
     )
-    return attachStorefrontCookies(request, res)
+    return withSecurityHeaders(attachStorefrontCookies(request, res))
   }
 
   // === Custom domain resolution (e.g. www.minhaloja.com.br) ===
@@ -231,17 +261,17 @@ export async function middleware(request: NextRequest) {
       if (slug) {
         if (pathname === '/') {
           const res = NextResponse.rewrite(new URL(`/s/${slug}`, request.url))
-          return attachStorefrontCookies(request, res)
+          return withSecurityHeaders(attachStorefrontCookies(request, res))
         }
         const res = NextResponse.rewrite(new URL(`/s/${slug}${pathname}`, request.url))
-        return attachStorefrontCookies(request, res)
+        return withSecurityHeaders(attachStorefrontCookies(request, res))
       }
     }
   }
 
   // Default (no subdomain):
   if (pathname === '/') {
-    return NextResponse.next()
+    return withSecurityHeaders(NextResponse.next())
   }
 
   // If accessing /platform without subdomain, redirect to app subdomain
@@ -249,8 +279,10 @@ export async function middleware(request: NextRequest) {
     const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
     const protocol = request.url.startsWith('https') ? 'https' : 'http'
     const redirectUrl = `${protocol}://app.${rootDomain}${pathname}`
-    return NextResponse.redirect(new URL(redirectUrl))
+    return withSecurityHeaders(NextResponse.redirect(new URL(redirectUrl)))
   }
+
+  return withSecurityHeaders(NextResponse.next())
 }
 
 export const config = {

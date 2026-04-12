@@ -210,18 +210,18 @@ export default async function VehicleDetailPage({ params }: Props) {
               <WhatsAppCta
                 phone={tenant.phoneWhatsapp}
                 vehicleTitle={vehicle.title}
-                tenantId={tenant.id}
+                slug={slug}
                 vehicleId={vehicle.id}
               />
             )}
             {tenant.phoneWhatsapp && (
               <PhoneCta
                 phone={tenant.phoneWhatsapp}
-                tenantId={tenant.id}
+                slug={slug}
                 vehicleId={vehicle.id}
               />
             )}
-            <LeadForm tenantId={tenant.id} vehicleId={vehicle.id} />
+            <LeadForm slug={slug} vehicleId={vehicle.id} />
           </div>
         </div>
       </div>

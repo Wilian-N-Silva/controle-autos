@@ -100,13 +100,13 @@
 - **ProfilePage** — `app\platform\profile\page.tsx`
 - **ProfileClient** [client] — props: user, stores — `app\platform\profile\profile-client.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
-- **LeadForm** [client] — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
+- **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
-- **PhoneCta** [client] — props: phone, tenantId, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
-- **WhatsAppCta** [client] — props: phone, vehicleTitle, tenantId, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
+- **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`

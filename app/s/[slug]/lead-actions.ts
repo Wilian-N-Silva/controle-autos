@@ -6,11 +6,11 @@ import { track } from '@/lib/analytics/track'
 import { leadFormSchema } from '@/lib/schemas/lead'
 import { createNotification } from '@/lib/notifications'
 import { sendLeadNotification } from '@/lib/resend/send-lead-notification'
-import { eq } from 'drizzle-orm'
+import { and, eq, inArray } from 'drizzle-orm'
 import { cookies } from 'next/headers'
 
 type SubmitLeadInput = {
-  tenantId: string
+  slug: string
   vehicleId?: string
   formData: {
     name: string
@@ -21,12 +21,17 @@ type SubmitLeadInput = {
 }
 
 export async function submitLead(input: SubmitLeadInput) {
-  // Block lead creation for demo stores
   const tenant = await db.query.tenants.findFirst({
-    where: eq(tenants.id, input.tenantId),
-    columns: { isDemo: true },
+    where: eq(tenants.slug, input.slug),
+    columns: { id: true, isDemo: true },
   })
-  if (tenant?.isDemo) {
+
+  if (!tenant) {
+    return { success: false as const, errors: { name: ['Loja nao encontrada'] } }
+  }
+
+  // Block lead creation for demo stores
+  if (tenant.isDemo) {
     return { success: true as const } // Silently succeed without saving
   }
 
@@ -44,11 +49,24 @@ export async function submitLead(input: SubmitLeadInput) {
     } catch {}
   }
 
+  let safeVehicleId: string | null = null
+  if (input.vehicleId) {
+    const vehicle = await db.query.vehicles.findFirst({
+      where: and(
+        eq(vehicles.id, input.vehicleId),
+        eq(vehicles.tenantId, tenant.id),
+        inArray(vehicles.status, ['available', 'reserved']),
+      ),
+      columns: { id: true },
+    })
+    safeVehicleId = vehicle?.id ?? null
+  }
+
   const [lead] = await db
     .insert(leads)
     .values({
-      tenantId: input.tenantId,
-      vehicleId: input.vehicleId ?? null,
+      tenantId: tenant.id,
+      vehicleId: safeVehicleId,
       name: parsed.data.name,
       phone: parsed.data.phone,
       email: parsed.data.email || null,
@@ -61,16 +79,16 @@ export async function submitLead(input: SubmitLeadInput) {
     .returning({ id: leads.id })
 
   track({
-    tenantId: input.tenantId,
+    tenantId: tenant.id,
     eventType: 'lead_submit',
-    vehicleId: input.vehicleId ?? null,
+    vehicleId: safeVehicleId,
     metadata: { leadId: lead.id },
   })
 
   // Fire notifications asynchronously — don't block the form response
   notifyTenantOfLead({
-    tenantId: input.tenantId,
-    vehicleId: input.vehicleId ?? null,
+    tenantId: tenant.id,
+    vehicleId: safeVehicleId,
     leadId: lead.id,
     leadName: parsed.data.name,
     leadPhone: parsed.data.phone,
@@ -94,7 +112,10 @@ async function notifyTenantOfLead(input: {
   let vehicleTitle: string | null = null
   if (input.vehicleId) {
     const vehicle = await db.query.vehicles.findFirst({
-      where: eq(vehicles.id, input.vehicleId),
+      where: and(
+        eq(vehicles.id, input.vehicleId),
+        eq(vehicles.tenantId, input.tenantId),
+      ),
       columns: { title: true },
     })
     vehicleTitle = vehicle?.title ?? null

@@ -10,7 +10,7 @@ The Route subsystem handles **9 routes** and touches: auth, db, email, cache.
   `app/api/cron/renew-credits/route.ts`
 - `GET` `/api/cron/trial-expiring` → out: { error } [auth, db, email]
   `app/api/cron/trial-expiring/route.ts`
-- `GET` `/api/domains/resolve` → out: { slug } [db, cache]
+- `GET` `/api/domains/resolve` → out: { slug } [auth, db, cache]
   `app/api/domains/resolve/route.ts`
 - `GET` `/api/feed/[slug]` params(slug) [db, cache]
   `app/api/feed/[slug]/route.ts`

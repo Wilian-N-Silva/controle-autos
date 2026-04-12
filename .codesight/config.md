@@ -4,6 +4,7 @@
 
 - `API_PLACAS_ENDPOINT` **required** — .env.example
 - `API_PLACAS_KEY` **required** — .env.example
+- `API_PLACAS_LOGO_HOSTS` **required** — .env.example
 - `API_PLACAS_USE_MOCK` **required** — .env.example
 - `ASAAS_API_KEY` **required** — .env.example
 - `ASAAS_SANDBOX` **required** — .env.example
@@ -12,11 +13,13 @@
 - `BETTER_AUTH_URL` **required** — .env.example
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` **required** — .env.example
-- `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — lib\newsletter\unsubscribe-token.ts
+- `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
+- `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
 - `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
+- `NODE_ENV` **required** — middleware.ts
 - `OPENAI_API_KEY` **required** — .env.example
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example

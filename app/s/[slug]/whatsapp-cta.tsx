@@ -6,14 +6,14 @@ import { trackWhatsAppClick } from './track-actions'
 type WhatsAppCtaProps = {
   phone: string
   vehicleTitle: string
-  tenantId: string
+  slug: string
   vehicleId?: string
 }
 
 export default function WhatsAppCta({
   phone,
   vehicleTitle,
-  tenantId,
+  slug,
   vehicleId,
 }: WhatsAppCtaProps) {
   const cleanPhone = phone.replace(/\D/g, '')
@@ -23,7 +23,7 @@ export default function WhatsAppCta({
   const href = `https://wa.me/55${cleanPhone}?text=${message}`
 
   function handleClick() {
-    trackWhatsAppClick(tenantId, vehicleId ?? null)
+    trackWhatsAppClick(slug, vehicleId ?? null)
   }
 
   return (

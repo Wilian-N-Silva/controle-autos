@@ -51,10 +51,10 @@
 - **TenantFilters** — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
 - **TenantActions** — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
 - **ProfileClient** — props: user, stores — `app\platform\profile\profile-client.tsx`
-- **LeadForm** — props: tenantId, vehicleId — `app\s\[slug]\lead-form.tsx`
-- **PhoneCta** — props: phone, tenantId, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **LeadForm** — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
+- **PhoneCta** — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
 - **PhotoGallery** — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
-- **WhatsAppCta** — props: phone, vehicleTitle, tenantId, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
+- **WhatsAppCta** — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** — props: value — `lib\contexts\tenant-context.tsx`
 
 ## Components

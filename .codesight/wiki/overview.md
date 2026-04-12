@@ -6,7 +6,7 @@
 
 ## Scale
 
-10 API routes · 5 database models · 114 UI components · 5 middleware layers · 26 environment variables
+10 API routes · 5 database models · 114 UI components · 5 middleware layers · 29 environment variables
 
 ## Subsystems
 
@@ -32,6 +32,7 @@ Changes to these files have the widest blast radius across the codebase:
 
 - `API_PLACAS_ENDPOINT` — `.env.example`
 - `API_PLACAS_KEY` — `.env.example`
+- `API_PLACAS_LOGO_HOSTS` — `.env.example`
 - `API_PLACAS_USE_MOCK` — `.env.example`
 - `ASAAS_API_KEY` — `.env.example`
 - `ASAAS_SANDBOX` — `.env.example`
@@ -40,9 +41,8 @@ Changes to these files have the widest blast radius across the codebase:
 - `BETTER_AUTH_URL` — `.env.example`
 - `CRON_SECRET` — `.env.example`
 - `DATABASE_URL` — `.env.example`
-- `NEWSLETTER_UNSUBSCRIBE_SECRET` — `lib\newsletter\unsubscribe-token.ts`
-- `NEXT_PUBLIC_APP_DOMAIN` — `.env.example`
-- _...14 more_
+- `INTERNAL_DOMAIN_RESOLVE_TOKEN` — `.env.example`
+- _...17 more_
 
 ---
-_Back to [index.md](./index.md) · Generated 2026-04-11_
+_Back to [index.md](./index.md) · Generated 2026-04-12_

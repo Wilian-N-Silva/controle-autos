@@ -1,27 +1,70 @@
 'use server'
 
+import { db } from '@/db'
+import { tenants, vehicles } from '@/db/schema'
 import { track } from '@/lib/analytics/track'
+import { and, eq, inArray } from 'drizzle-orm'
 
 export async function trackWhatsAppClick(
-  tenantId: string,
+  slug: string,
   vehicleId: string | null,
 ) {
+  const tenant = await db.query.tenants.findFirst({
+    where: eq(tenants.slug, slug),
+    columns: { id: true },
+  })
+
+  if (!tenant) return
+
+  let safeVehicleId: string | null = null
+  if (vehicleId) {
+    const vehicle = await db.query.vehicles.findFirst({
+      where: and(
+        eq(vehicles.id, vehicleId),
+        eq(vehicles.tenantId, tenant.id),
+        inArray(vehicles.status, ['available', 'reserved']),
+      ),
+      columns: { id: true },
+    })
+    safeVehicleId = vehicle?.id ?? null
+  }
+
   await track({
-    tenantId,
+    tenantId: tenant.id,
     eventType: 'whatsapp_click',
-    vehicleId,
+    vehicleId: safeVehicleId,
     metadata: { cta: 'whatsapp' },
   })
 }
 
 export async function trackPhoneClick(
-  tenantId: string,
+  slug: string,
   vehicleId: string | null,
 ) {
+  const tenant = await db.query.tenants.findFirst({
+    where: eq(tenants.slug, slug),
+    columns: { id: true },
+  })
+
+  if (!tenant) return
+
+  let safeVehicleId: string | null = null
+  if (vehicleId) {
+    const vehicle = await db.query.vehicles.findFirst({
+      where: and(
+        eq(vehicles.id, vehicleId),
+        eq(vehicles.tenantId, tenant.id),
+        inArray(vehicles.status, ['available', 'reserved']),
+      ),
+      columns: { id: true },
+    })
+    safeVehicleId = vehicle?.id ?? null
+  }
+
   await track({
-    tenantId,
+    tenantId: tenant.id,
     eventType: 'phone_click',
-    vehicleId,
+    vehicleId: safeVehicleId,
     metadata: { cta: 'phone' },
   })
 }
