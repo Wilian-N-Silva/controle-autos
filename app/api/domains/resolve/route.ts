@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { timingSafeEqual } from 'crypto'
 import { db } from '@/db'
 import { tenantDomains } from '@/db/schema'
 import { logSecurityEvent } from '@/lib/security/audit'
+import { isValidInternalToken } from '@/lib/security/internal-token'
 import { eq, and } from 'drizzle-orm'
 
 /**
@@ -23,13 +23,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ slug: null }, { status: 503 })
   }
 
-  const internalTokenBuffer = Buffer.from(internalToken)
-  const expectedTokenBuffer = Buffer.from(expectedToken)
-  const validToken =
-    internalTokenBuffer.length === expectedTokenBuffer.length &&
-    timingSafeEqual(internalTokenBuffer, expectedTokenBuffer)
-
-  if (!validToken) {
+  if (!isValidInternalToken(expectedToken, internalToken)) {
     await logSecurityEvent(
       'domain_resolve_invalid_token',
       {
