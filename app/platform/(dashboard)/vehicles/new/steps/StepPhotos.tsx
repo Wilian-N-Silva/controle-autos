@@ -39,6 +39,7 @@ export default function StepPhotos({
       try {
         const formData = new FormData()
         formData.append('file', file)
+        formData.append('kind', 'photo')
 
         const res = await fetch('/api/vehicles/upload', {
           method: 'POST',

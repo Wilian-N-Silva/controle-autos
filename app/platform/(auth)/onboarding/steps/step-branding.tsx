@@ -26,8 +26,8 @@ export default function StepBranding({
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setUploadError('Formato inválido. Use JPEG, PNG ou WebP.')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'].includes(file.type)) {
+      setUploadError('Formato inválido. Use JPEG, PNG, WebP ou SVG.')
       return
     }
 
@@ -47,6 +47,7 @@ export default function StepBranding({
     try {
       const formData = new FormData()
       formData.append('file', file)
+      formData.append('kind', 'logo')
 
       const res = await fetch('/api/vehicles/upload', {
         method: 'POST',
@@ -132,7 +133,7 @@ export default function StepBranding({
           <input
             ref={fileRef}
             type="file"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/svg+xml"
             onChange={handleFileChange}
             className="hidden"
           />
@@ -140,7 +141,7 @@ export default function StepBranding({
           {uploadError && (
             <p className="text-xs text-red-400">{uploadError}</p>
           )}
-          <p className="text-xs text-white/30">JPEG, PNG ou WebP. Máximo 5MB.</p>
+          <p className="text-xs text-white/30">JPEG, PNG, WebP ou SVG. SVG é sanitizado no upload. Máximo 5MB.</p>
         </div>
 
         {/* Color picker */}

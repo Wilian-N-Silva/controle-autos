@@ -6,7 +6,54 @@ const COOKIE_MAX_AGE = 30 * 24 * 60 * 60 // 30 days
 const INTERNAL_DOMAIN_RESOLVE_TOKEN =
   process.env.INTERNAL_DOMAIN_RESOLVE_TOKEN ?? process.env.BETTER_AUTH_SECRET ?? ''
 
-function withSecurityHeaders(response: NextResponse): NextResponse {
+function buildContentSecurityPolicy(request: NextRequest): string {
+  const { pathname } = request.nextUrl
+  const subdomain = extractSubdomain(request)
+  const isStorefront = Boolean(subdomain && subdomain !== 'app')
+  const isHelp = pathname.startsWith('/ajuda') || subdomain === 'ajuda'
+  const isDevelopment = process.env.NODE_ENV !== 'production'
+
+  const scriptSrc = [
+    "'self'",
+    "'unsafe-inline'",
+    ...(isDevelopment ? ["'unsafe-eval'"] : []),
+    ...(isStorefront
+      ? ['https://www.googletagmanager.com', 'https://connect.facebook.net']
+      : []),
+  ]
+
+  const frameSrc = [
+    "'self'",
+    'blob:',
+    ...(isStorefront ? ['https://www.googletagmanager.com'] : []),
+    ...(isHelp ? ['https://www.youtube.com'] : []),
+  ]
+
+  const connectSrc = [
+    "'self'",
+    'https:',
+    ...(isDevelopment ? ['ws:', 'wss:'] : []),
+  ]
+
+  return [
+    "default-src 'self'",
+    `script-src ${scriptSrc.join(' ')}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https:",
+    `connect-src ${connectSrc.join(' ')}`,
+    `frame-src ${frameSrc.join(' ')}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'none'",
+    "form-action 'self'",
+  ].join('; ')
+}
+
+function withSecurityHeaders(
+  request: NextRequest,
+  response: NextResponse,
+): NextResponse {
   response.headers.set('X-Content-Type-Options', 'nosniff')
   response.headers.set('X-Frame-Options', 'DENY')
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
@@ -14,10 +61,7 @@ function withSecurityHeaders(response: NextResponse): NextResponse {
     'Permissions-Policy',
     'camera=(), microphone=(), geolocation=(), payment=()',
   )
-  response.headers.set(
-    'Content-Security-Policy',
-    "base-uri 'self'; frame-ancestors 'none'; object-src 'none'",
-  )
+  response.headers.set('Content-Security-Policy', buildContentSecurityPolicy(request))
   return response
 }
 
@@ -157,7 +201,7 @@ export async function middleware(request: NextRequest) {
     subdomain !== 'app' &&
     pathname === '/api/feed'
   ) {
-    return withSecurityHeaders(NextResponse.rewrite(
+    return withSecurityHeaders(request, NextResponse.rewrite(
       new URL(`/api/feed/${subdomain}`, request.url),
     ))
   }
@@ -167,9 +211,10 @@ export async function middleware(request: NextRequest) {
     // Strip /ajuda prefix from URL so it stays clean (redirect, not rewrite)
     if (pathname.startsWith('/ajuda')) {
       const cleanPath = pathname.replace(/^\/ajuda/, '') || '/'
-      return withSecurityHeaders(NextResponse.redirect(new URL(cleanPath, request.url)))
+      return withSecurityHeaders(request, NextResponse.redirect(new URL(cleanPath, request.url)))
     }
     return withSecurityHeaders(
+      request,
       NextResponse.rewrite(new URL(`/ajuda${pathname === '/' ? '' : pathname}`, request.url)),
     )
   }
@@ -181,7 +226,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/api') ||
     pathname.startsWith('/uploads')
   ) {
-    return withSecurityHeaders(NextResponse.next())
+    return withSecurityHeaders(request, NextResponse.next())
   }
 
   // === Special handling for the admin subdomain "app" ===
@@ -192,62 +237,62 @@ export async function middleware(request: NextRequest) {
     const authPages = ['/login', '/signup', '/forgot-password', '/reset-password', '/verify-email']
     if (authPages.includes(pathname)) {
       if (isAuthenticated) {
-        return withSecurityHeaders(NextResponse.redirect(new URL('/', request.url)))
+        return withSecurityHeaders(request, NextResponse.redirect(new URL('/', request.url)))
       }
       const url = request.nextUrl.clone()
       url.pathname = `/platform${pathname}`
-      return withSecurityHeaders(NextResponse.rewrite(url))
+      return withSecurityHeaders(request, NextResponse.rewrite(url))
     }
 
     // Onboarding: must be authenticated
     if (pathname === '/onboarding') {
       if (!isAuthenticated) {
-        return withSecurityHeaders(NextResponse.redirect(new URL('/login', request.url)))
+        return withSecurityHeaders(request, NextResponse.redirect(new URL('/login', request.url)))
       }
-      return withSecurityHeaders(NextResponse.rewrite(new URL('/platform/onboarding', request.url)))
+      return withSecurityHeaders(request, NextResponse.rewrite(new URL('/platform/onboarding', request.url)))
     }
 
     // All other app routes: require authentication
     if (!isAuthenticated) {
-      return withSecurityHeaders(NextResponse.redirect(new URL('/login', request.url)))
+      return withSecurityHeaders(request, NextResponse.redirect(new URL('/login', request.url)))
     }
 
     // Admin routes → rewrite to /platform/admin/...
     if (pathname.startsWith('/admin')) {
       const url = request.nextUrl.clone()
       url.pathname = `/platform${pathname}`
-      return withSecurityHeaders(NextResponse.rewrite(url))
+      return withSecurityHeaders(request, NextResponse.rewrite(url))
     }
 
     if (pathname === '/') {
       const url = request.nextUrl.clone()
       url.pathname = '/platform'
-      return withSecurityHeaders(NextResponse.rewrite(url))
+      return withSecurityHeaders(request, NextResponse.rewrite(url))
     }
 
     const url = request.nextUrl.clone()
     url.pathname = `/platform${pathname}`
-    return withSecurityHeaders(NextResponse.rewrite(url))
+    return withSecurityHeaders(request, NextResponse.rewrite(url))
   }
 
   // === Tenant handling (e.g. unidadedojoao.localhost) ===
   if (subdomain) {
     // Block access to admin page from tenant subdomains (if needed)
     if (pathname.startsWith('/admin')) {
-      return withSecurityHeaders(NextResponse.redirect(new URL('/', request.url)))
+      return withSecurityHeaders(request, NextResponse.redirect(new URL('/', request.url)))
     }
 
     // If root tenant domain, send to tenant page
     if (pathname === '/') {
       const res = NextResponse.rewrite(new URL(`/s/${subdomain}`, request.url))
-      return withSecurityHeaders(attachStorefrontCookies(request, res))
+      return withSecurityHeaders(request, attachStorefrontCookies(request, res))
     }
 
     // For other tenant paths, you can rewrite to /s/{tenant}{path} so tenant app reads original path
     const res = NextResponse.rewrite(
       new URL(`/s/${subdomain}${pathname}`, request.url),
     )
-    return withSecurityHeaders(attachStorefrontCookies(request, res))
+    return withSecurityHeaders(request, attachStorefrontCookies(request, res))
   }
 
   // === Custom domain resolution (e.g. www.minhaloja.com.br) ===
@@ -261,17 +306,17 @@ export async function middleware(request: NextRequest) {
       if (slug) {
         if (pathname === '/') {
           const res = NextResponse.rewrite(new URL(`/s/${slug}`, request.url))
-          return withSecurityHeaders(attachStorefrontCookies(request, res))
+          return withSecurityHeaders(request, attachStorefrontCookies(request, res))
         }
         const res = NextResponse.rewrite(new URL(`/s/${slug}${pathname}`, request.url))
-        return withSecurityHeaders(attachStorefrontCookies(request, res))
+        return withSecurityHeaders(request, attachStorefrontCookies(request, res))
       }
     }
   }
 
   // Default (no subdomain):
   if (pathname === '/') {
-    return withSecurityHeaders(NextResponse.next())
+    return withSecurityHeaders(request, NextResponse.next())
   }
 
   // If accessing /platform without subdomain, redirect to app subdomain
@@ -279,10 +324,10 @@ export async function middleware(request: NextRequest) {
     const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
     const protocol = request.url.startsWith('https') ? 'https' : 'http'
     const redirectUrl = `${protocol}://app.${rootDomain}${pathname}`
-    return withSecurityHeaders(NextResponse.redirect(new URL(redirectUrl)))
+    return withSecurityHeaders(request, NextResponse.redirect(new URL(redirectUrl)))
   }
 
-  return withSecurityHeaders(NextResponse.next())
+  return withSecurityHeaders(request, NextResponse.next())
 }
 
 export const config = {

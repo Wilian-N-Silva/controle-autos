@@ -42,8 +42,8 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setUploadError('Formato inválido. Use JPEG, PNG ou WebP.')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'].includes(file.type)) {
+      setUploadError('Formato inválido. Use JPEG, PNG, WebP ou SVG.')
       return
     }
     if (file.size > 5 * 1024 * 1024) {
@@ -61,6 +61,7 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
     try {
       const formData = new FormData()
       formData.append('file', file)
+      formData.append('kind', 'logo')
       const res = await fetch('/api/vehicles/upload', { method: 'POST', body: formData })
 
       if (!res.ok) {
@@ -91,8 +92,8 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (!['image/png', 'image/x-icon', 'image/svg+xml', 'image/webp'].includes(file.type)) {
-      setUploadError('Formato inválido. Use PNG, ICO, SVG ou WebP.')
+    if (!['image/png', 'image/x-icon', 'image/webp'].includes(file.type)) {
+      setUploadError('Formato inválido. Use PNG, ICO ou WebP.')
       return
     }
     if (file.size > 1 * 1024 * 1024) {
@@ -110,6 +111,7 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
     try {
       const formData = new FormData()
       formData.append('file', file)
+      formData.append('kind', 'favicon')
       const res = await fetch('/api/vehicles/upload', { method: 'POST', body: formData })
 
       if (!res.ok) {
@@ -205,7 +207,7 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
           <input
             ref={fileRef}
             type="file"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/svg+xml"
             onChange={handleFileChange}
             className="hidden"
           />
@@ -215,7 +217,7 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
         {/* Favicon */}
         <div className="flex flex-col gap-1.5">
           <label className="text-sm text-white/60">Favicon</label>
-          <p className="text-xs text-white/30">Ícone exibido na aba do navegador da sua vitrine. Use PNG, ICO ou SVG.</p>
+          <p className="text-xs text-white/30">Ícone exibido na aba do navegador da sua vitrine. Use PNG, ICO ou WebP.</p>
           {faviconPreview ? (
             <div className="relative w-10 h-10">
               <img
@@ -245,7 +247,7 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
           <input
             ref={faviconRef}
             type="file"
-            accept="image/png,image/x-icon,image/svg+xml,image/webp"
+            accept="image/png,image/x-icon,image/webp"
             onChange={handleFaviconChange}
             className="hidden"
           />

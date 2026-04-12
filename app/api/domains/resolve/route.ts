@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { timingSafeEqual } from 'crypto'
 import { db } from '@/db'
 import { tenantDomains } from '@/db/schema'
+import { logSecurityEvent } from '@/lib/security/audit'
 import { eq, and } from 'drizzle-orm'
 
 /**
@@ -14,6 +15,11 @@ export async function GET(request: NextRequest) {
   const internalToken = request.headers.get('x-internal-token') ?? ''
 
   if (!expectedToken) {
+    await logSecurityEvent(
+      'domain_resolve_missing_internal_secret',
+      { path: request.nextUrl.pathname },
+      request,
+    )
     return NextResponse.json({ slug: null }, { status: 503 })
   }
 
@@ -24,6 +30,14 @@ export async function GET(request: NextRequest) {
     timingSafeEqual(internalTokenBuffer, expectedTokenBuffer)
 
   if (!validToken) {
+    await logSecurityEvent(
+      'domain_resolve_invalid_token',
+      {
+        path: request.nextUrl.pathname,
+        domain: request.nextUrl.searchParams.get('domain')?.trim().toLowerCase() ?? null,
+      },
+      request,
+    )
     return NextResponse.json({ slug: null }, { status: 401 })
   }
 

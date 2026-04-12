@@ -6,10 +6,14 @@ import { eq } from 'drizzle-orm'
 import { nanoid } from 'nanoid'
 import { uploadToR2 } from '@/lib/r2/upload'
 import { optimizeImage } from '@/lib/images/optimize'
+import { sanitizeLogoSvg } from '@/lib/images/sanitize-logo-svg'
 
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/x-icon', 'image/svg+xml']
+const GENERAL_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/x-icon']
 const OPTIMIZABLE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_SIZE = 5 * 1024 * 1024 // 5MB
+
+type UploadKind = 'photo' | 'logo' | 'favicon'
+const ALLOWED_KINDS: UploadKind[] = ['photo', 'logo', 'favicon']
 
 export async function POST(request: NextRequest) {
   const session = await auth.api.getSession({
@@ -30,14 +34,29 @@ export async function POST(request: NextRequest) {
 
   const formData = await request.formData()
   const file = formData.get('file') as File | null
+  const requestedKind = formData.get('kind')
+  const kind: UploadKind =
+    typeof requestedKind === 'string' && ALLOWED_KINDS.includes(requestedKind as UploadKind)
+      ? (requestedKind as UploadKind)
+      : 'photo'
 
   if (!file) {
     return NextResponse.json({ error: 'No file provided' }, { status: 400 })
   }
 
-  if (!ALLOWED_TYPES.includes(file.type)) {
+  const allowedTypes =
+    kind === 'logo'
+      ? [...GENERAL_ALLOWED_TYPES, 'image/svg+xml']
+      : GENERAL_ALLOWED_TYPES
+
+  if (!allowedTypes.includes(file.type)) {
     return NextResponse.json(
-      { error: 'Invalid file type. Accepted: JPEG, PNG, WebP' },
+      {
+        error:
+          kind === 'logo'
+            ? 'Invalid file type. Accepted: JPEG, PNG, WebP or sanitized SVG for logos.'
+            : 'Invalid file type. Accepted: JPEG, PNG, WebP or ICO.',
+      },
       { status: 400 },
     )
   }
@@ -55,7 +74,12 @@ export async function POST(request: NextRequest) {
   let contentType: string
   let ext: string
 
-  if (OPTIMIZABLE_TYPES.includes(file.type)) {
+  if (kind === 'logo' && file.type === 'image/svg+xml') {
+    const sanitized = await sanitizeLogoSvg(raw)
+    buffer = sanitized.buffer
+    contentType = sanitized.contentType
+    ext = sanitized.ext
+  } else if (OPTIMIZABLE_TYPES.includes(file.type)) {
     const optimized = await optimizeImage(raw)
     buffer = optimized.buffer
     contentType = optimized.contentType

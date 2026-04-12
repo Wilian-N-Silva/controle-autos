@@ -7,5 +7,9 @@ const baseURL = rawDomain.startsWith('http') ? rawDomain : `${protocol}://${rawD
 
 export const authClient = createAuthClient({
   baseURL,
-  plugins: [twoFactorClient()],
+  plugins: [
+    twoFactorClient({
+      twoFactorPage: '/login?step=2fa',
+    }),
+  ],
 })

@@ -3,6 +3,7 @@
 import { db } from '@/db'
 import { tenants } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
+import { profileSchema } from '@/lib/schemas/profile'
 import { trackingTagsSchema } from '@/lib/schemas/tracking-tags'
 import { eq, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
@@ -18,17 +19,18 @@ export async function updateProfile(data: {
 }): Promise<{ success: boolean; error?: string }> {
   try {
     const { tenant } = await getTenant()
+    const parsed = profileSchema.parse(data)
 
     await db
       .update(tenants)
       .set({
-        logoUrl: data.logoUrl?.trim() || null,
-        faviconUrl: data.faviconUrl?.trim() || null,
-        primaryColor: data.primaryColor?.trim() || null,
-        phoneWhatsapp: data.phoneWhatsapp?.trim() || null,
-        email: data.email?.trim() || null,
-        socialLinks: data.socialLinks && Object.keys(data.socialLinks).length > 0
-          ? data.socialLinks
+        logoUrl: parsed.logoUrl ?? null,
+        faviconUrl: parsed.faviconUrl ?? null,
+        primaryColor: parsed.primaryColor ?? null,
+        phoneWhatsapp: parsed.phoneWhatsapp ?? null,
+        email: parsed.email ?? null,
+        socialLinks: parsed.socialLinks && Object.keys(parsed.socialLinks).length > 0
+          ? parsed.socialLinks
           : null,
         updatedAt: sql`now()`,
       })

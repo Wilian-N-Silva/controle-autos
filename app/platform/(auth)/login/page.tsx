@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Button from '@/app/components/button'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 
 type State = {
   error?: string
@@ -11,6 +12,7 @@ type State = {
 } | null
 
 export default function LoginPage() {
+  const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [totpCode, setTotpCode] = useState('')
@@ -18,7 +20,9 @@ export default function LoginPage() {
   const [state, setState] = useState<State>(null)
   
   // 'email' step or '2fa' step
-  const [step, setStep] = useState<'email' | '2fa'>('email')
+  const [step, setStep] = useState<'email' | '2fa'>(
+    searchParams.get('step') === '2fa' ? '2fa' : 'email',
+  )
 
   const inputClass =
     'bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500'
@@ -50,16 +54,10 @@ export default function LoginPage() {
         return
       }
 
-      if (res.data?.twoFactorRedirect) {
-        setStep('2fa')
-        setPending(false)
-        return
-      }
-
       // If no 2FA redirect, we are completely logged in
       window.location.href = '/'
-    } catch (err: any) {
-      setState({ error: err.message || 'Ocorreu um erro' })
+    } catch (err: unknown) {
+      setState({ error: err instanceof Error ? err.message : 'Ocorreu um erro' })
       setPending(false)
     }
   }
@@ -82,8 +80,8 @@ export default function LoginPage() {
       }
 
       window.location.href = '/'
-    } catch (err: any) {
-      setState({ error: err.message || 'Ocorreu um erro' })
+    } catch (err: unknown) {
+      setState({ error: err instanceof Error ? err.message : 'Ocorreu um erro' })
       setPending(false)
     }
   }

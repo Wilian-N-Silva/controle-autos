@@ -42,7 +42,7 @@ export default async function SettingsPage({ searchParams }: Props) {
 
   const [config, domains, paymentLink] = await Promise.all([
     Promise.resolve((tenant.config as TenantConfig) ?? {}),
-    getDomains(tenant.id),
+    getDomains(),
     tenant.subscriptionStatus === 'pending' ? getPaymentLink() : null,
   ])
 

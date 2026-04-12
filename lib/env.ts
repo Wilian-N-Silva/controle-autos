@@ -15,16 +15,17 @@ const clientSchema = z.object({
 })
 
 // Since this is used in Next.js, we process cautiously
-const _serverEnv = typeof window === 'undefined' ? serverSchema.safeParse(process.env) : { success: true, data: {} }
+const _serverEnv =
+  typeof window === 'undefined' ? serverSchema.safeParse(process.env) : null
 
 const _clientEnv = clientSchema.safeParse({
   NEXT_PUBLIC_ROOT_DOMAIN: process.env.NEXT_PUBLIC_ROOT_DOMAIN,
   NEXT_PUBLIC_APP_DOMAIN: process.env.NEXT_PUBLIC_APP_DOMAIN,
 })
 
-if (!_serverEnv.success || !_clientEnv.success) {
+if ((_serverEnv && !_serverEnv.success) || !_clientEnv.success) {
   console.error('❌ Invalid environment variables:', 
-    !_serverEnv.success ? _serverEnv.error.flatten().fieldErrors : '',
+    _serverEnv && !_serverEnv.success ? _serverEnv.error.flatten().fieldErrors : '',
     !_clientEnv.success ? _clientEnv.error.flatten().fieldErrors : ''
   )
   if (typeof window === 'undefined') {
@@ -33,6 +34,6 @@ if (!_serverEnv.success || !_clientEnv.success) {
 }
 
 export const env = {
-  ...(_serverEnv.success ? _serverEnv.data : {}),
+  ...(_serverEnv?.success ? _serverEnv.data : {}),
   ...(_clientEnv.success ? _clientEnv.data : {}),
 } as z.infer<typeof serverSchema> & z.infer<typeof clientSchema>

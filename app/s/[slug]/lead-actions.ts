@@ -9,6 +9,7 @@ import {
   getPublicClientContext,
   isLikelyAutomatedLeadSubmission,
 } from '@/lib/security/public-abuse'
+import { logSecurityEvent } from '@/lib/security/audit'
 import { createNotification } from '@/lib/notifications'
 import { sendLeadNotification } from '@/lib/resend/send-lead-notification'
 import { and, eq, inArray } from 'drizzle-orm'
@@ -48,6 +49,13 @@ export async function submitLead(input: SubmitLeadInput) {
       startedAt: input.formData.startedAt,
     })
   ) {
+    await logSecurityEvent('public_action_blocked', {
+      action: 'lead_submit',
+      tenantId: tenant.id,
+      tenantSlug: input.slug,
+      reason: input.formData.website?.trim() ? 'honeypot' : 'form_fill_too_fast',
+      vehicleId: input.vehicleId ?? null,
+    })
     return { success: true as const }
   }
 
@@ -64,6 +72,16 @@ export async function submitLead(input: SubmitLeadInput) {
     publicClientContext,
   )
   if (!rateLimit.allowed) {
+    await logSecurityEvent('public_action_blocked', {
+      action: 'lead_submit',
+      tenantId: tenant.id,
+      tenantSlug: input.slug,
+      reason: 'rate_limit',
+      retryAfterSeconds: rateLimit.retryAfterSeconds,
+      vehicleId: input.vehicleId ?? null,
+      sessionId: publicClientContext.sessionId,
+      fingerprintHash: publicClientContext.fingerprintHash,
+    })
     return {
       success: false as const,
       errors: {

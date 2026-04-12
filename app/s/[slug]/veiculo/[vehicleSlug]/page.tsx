@@ -6,6 +6,7 @@ import PhoneCta from '../../phone-cta'
 import LeadForm from '../../lead-form'
 import PhotoGallery from './photo-gallery'
 import { track } from '@/lib/analytics/track'
+import { serializeJsonForHtmlScript } from '@/lib/security/safe-json'
 
 const FUEL_LABELS: Record<string, string> = {
   gasoline: 'Gasolina',
@@ -135,7 +136,7 @@ export default async function VehicleDetailPage({ params }: Props) {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonForHtmlScript(jsonLd) }}
       />
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         {/* Left: Photos */}

@@ -5,6 +5,7 @@ import { tenants, onboardingState } from '@/db/schema'
 import * as authSchema from '@/db/schema/auth-schema'
 import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
+import { profileSchema } from '@/lib/schemas/profile'
 import { redirect } from 'next/navigation'
 import { eq, sql } from 'drizzle-orm'
 import { PLAN_INITIAL_TOPUP_CREDITS } from '@/lib/credits/constants'
@@ -254,11 +255,18 @@ export async function saveOptionalStep(
   if (tenant) {
     // Step 4: branding (logo + color)
     if (step === 4) {
+      const branding = profileSchema
+        .pick({ logoUrl: true, primaryColor: true })
+        .parse({
+          logoUrl: data.logoUrl,
+          primaryColor: data.primaryColor,
+        })
+
       await db
         .update(tenants)
         .set({
-          logoUrl: data.logoUrl?.trim() || null,
-          primaryColor: data.primaryColor?.trim() || null,
+          logoUrl: branding.logoUrl ?? null,
+          primaryColor: branding.primaryColor ?? null,
           updatedAt: sql`now()`,
         })
         .where(eq(tenants.id, tenant.id))

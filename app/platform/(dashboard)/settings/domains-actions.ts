@@ -21,9 +21,10 @@ const DOMAIN_ENTITLEMENTS: Record<string, 'included' | 'addon' | 'locked'> = {
   test_drive: 'locked',
 }
 
-export async function getDomains(tenantId: string): Promise<TenantDomain[]> {
+export async function getDomains(): Promise<TenantDomain[]> {
+  const { tenant } = await getTenant()
   return db.query.tenantDomains.findMany({
-    where: eq(tenantDomains.tenantId, tenantId),
+    where: eq(tenantDomains.tenantId, tenant.id),
     orderBy: [desc(tenantDomains.createdAt)],
   })
 }
@@ -69,7 +70,7 @@ export async function addDomain(
     }
 
     // Add to Vercel
-    const vercelDomain = await addDomainToVercel(parsed.domain)
+    await addDomainToVercel(parsed.domain)
 
     const verificationToken = nanoid(16)
 
@@ -172,7 +173,12 @@ export async function verifyDomain(domainId: string): Promise<VerifyResult> {
           lastCheckAt: sql`now()`,
           updatedAt: sql`now()`,
         })
-        .where(eq(tenantDomains.id, domainId))
+        .where(
+          and(
+            eq(tenantDomains.id, domainId),
+            eq(tenantDomains.tenantId, tenant.id),
+          ),
+        )
 
       revalidatePath('/settings')
       return { success: true, status: 'active' }
@@ -182,7 +188,12 @@ export async function verifyDomain(domainId: string): Promise<VerifyResult> {
     await db
       .update(tenantDomains)
       .set({ lastCheckAt: sql`now()`, updatedAt: sql`now()` })
-      .where(eq(tenantDomains.id, domainId))
+      .where(
+        and(
+          eq(tenantDomains.id, domainId),
+          eq(tenantDomains.tenantId, tenant.id),
+        ),
+      )
 
     const dnsRecords: { type: string; name: string; value: string }[] = []
 

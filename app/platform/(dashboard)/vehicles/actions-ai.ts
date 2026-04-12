@@ -42,7 +42,7 @@ export async function generateDescription(
   await db
     .update(vehicles)
     .set({ aiDescription: result.description })
-    .where(eq(vehicles.id, vehicleId))
+    .where(and(eq(vehicles.id, vehicleId), eq(vehicles.tenantId, tenant.id)))
 
   revalidatePath(`/vehicles/${vehicleId}`)
 

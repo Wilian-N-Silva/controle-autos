@@ -7,6 +7,7 @@ import {
   enforcePublicActionRateLimit,
   getPublicClientContext,
 } from '@/lib/security/public-abuse'
+import { logSecurityEvent } from '@/lib/security/audit'
 import { and, eq, inArray } from 'drizzle-orm'
 
 export async function trackWhatsAppClick(
@@ -26,7 +27,19 @@ export async function trackWhatsAppClick(
     tenant.id,
     publicClientContext,
   )
-  if (!rateLimit.allowed) return
+  if (!rateLimit.allowed) {
+    await logSecurityEvent('public_action_blocked', {
+      action: 'whatsapp_click',
+      tenantId: tenant.id,
+      tenantSlug: slug,
+      reason: 'rate_limit',
+      retryAfterSeconds: rateLimit.retryAfterSeconds,
+      vehicleId,
+      sessionId: publicClientContext.sessionId,
+      fingerprintHash: publicClientContext.fingerprintHash,
+    })
+    return
+  }
 
   let safeVehicleId: string | null = null
   if (vehicleId) {
@@ -66,7 +79,19 @@ export async function trackPhoneClick(
     tenant.id,
     publicClientContext,
   )
-  if (!rateLimit.allowed) return
+  if (!rateLimit.allowed) {
+    await logSecurityEvent('public_action_blocked', {
+      action: 'phone_click',
+      tenantId: tenant.id,
+      tenantSlug: slug,
+      reason: 'rate_limit',
+      retryAfterSeconds: rateLimit.retryAfterSeconds,
+      vehicleId,
+      sessionId: publicClientContext.sessionId,
+      fingerprintHash: publicClientContext.fingerprintHash,
+    })
+    return
+  }
 
   let safeVehicleId: string | null = null
   if (vehicleId) {
