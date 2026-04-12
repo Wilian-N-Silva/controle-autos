@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { tenantDomains } from '@/db/schema'
 import { logSecurityEvent } from '@/lib/security/audit'
+import { isSafeCustomDomain, normalizeDomain } from '@/lib/security/domain'
 import { isValidInternalToken } from '@/lib/security/internal-token'
 import { eq, and } from 'drizzle-orm'
 
@@ -35,16 +36,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ slug: null }, { status: 401 })
   }
 
-  const domain = request.nextUrl.searchParams.get('domain')?.trim().toLowerCase()
+  const domainParam = request.nextUrl.searchParams.get('domain')
+  const domain = domainParam ? normalizeDomain(domainParam) : null
 
   if (!domain) {
     return NextResponse.json({ slug: null })
   }
 
-  const isValidDomain = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(
-    domain,
-  )
-  if (!isValidDomain) {
+  if (!isSafeCustomDomain(domain)) {
     return NextResponse.json({ slug: null }, { status: 400 })
   }
 

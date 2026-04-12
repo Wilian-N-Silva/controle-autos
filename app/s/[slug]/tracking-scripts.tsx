@@ -1,3 +1,4 @@
+import { serializeJsonForHtmlScript } from '@/lib/security/safe-json'
 import type { TenantConfig } from '@/types/tenant-config'
 
 type Props = {
@@ -6,6 +7,16 @@ type Props = {
 
 export default function TrackingScripts({ config }: Props) {
   if (!config.gtmId && !config.gaId && !config.metaPixelId) return null
+
+  const gtmId = config.gtmId
+    ? serializeJsonForHtmlScript(config.gtmId)
+    : null
+  const gaId = config.gaId
+    ? serializeJsonForHtmlScript(config.gaId)
+    : null
+  const metaPixelId = config.metaPixelId
+    ? serializeJsonForHtmlScript(config.metaPixelId)
+    : null
 
   return (
     <>
@@ -17,7 +28,7 @@ export default function TrackingScripts({ config }: Props) {
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','${config.gtmId}');`,
+            })(window,document,'script','dataLayer',${gtmId});`,
           }}
         />
       )}
@@ -27,12 +38,12 @@ export default function TrackingScripts({ config }: Props) {
         <>
           <script
             async
-            src={`https://www.googletagmanager.com/gtag/js?id=${config.gaId}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(config.gaId)}`}
           />
           <script
             dangerouslySetInnerHTML={{
               __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-              gtag('js',new Date());gtag('config','${config.gaId}');`,
+              gtag('js',new Date());gtag('config',${gaId});`,
             }}
           />
         </>
@@ -47,7 +58,7 @@ export default function TrackingScripts({ config }: Props) {
             n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
             t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
             (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init','${config.metaPixelId}');fbq('track','PageView');`,
+            fbq('init',${metaPixelId});fbq('track','PageView');`,
           }}
         />
       )}

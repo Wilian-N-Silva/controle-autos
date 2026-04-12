@@ -13,18 +13,24 @@ async function main() {
     safeJsonSource,
     internalTokenSource,
     domainResolveSource,
+    domainSecuritySource,
+    onboardingSource,
     uploadPolicySource,
     uploadRouteSource,
     sanitizeLogoSvgSource,
     publicAbuseSource,
+    trackingScriptsSource,
   ] = await Promise.all([
     read('lib/security/safe-json.ts'),
     read('lib/security/internal-token.ts'),
     read('app/api/domains/resolve/route.ts'),
+    read('lib/security/domain.ts'),
+    read('app/platform/(auth)/onboarding/actions.ts'),
     read('lib/images/upload-policy.ts'),
     read('app/api/vehicles/upload/route.ts'),
     read('lib/images/sanitize-logo-svg.ts'),
     read('lib/security/public-abuse.ts'),
+    read('app/s/[slug]/tracking-scripts.tsx'),
   ])
 
   assert.match(safeJsonSource, /\[<>&\\u2028\\u2029\]/)
@@ -34,7 +40,11 @@ async function main() {
 
   assert.match(internalTokenSource, /timingSafeEqual/)
   assert.match(domainResolveSource, /isValidInternalToken\(expectedToken, internalToken\)/)
+  assert.match(domainResolveSource, /isSafeCustomDomain\(domain\)/)
   assert.doesNotMatch(domainResolveSource, /timingSafeEqual\(/)
+  assert.match(domainSecuritySource, /const DOMAIN_PATTERN/)
+  assert.match(domainSecuritySource, /export function isSafeCustomDomain/)
+  assert.match(onboardingSource, /eq\(tenants\.ownerId, session\.user\.id\)/)
 
   assert.match(uploadPolicySource, /type UploadKind = 'photo' \| 'logo' \| 'favicon'/)
   assert.match(uploadPolicySource, /kind === 'logo'/)
@@ -46,6 +56,11 @@ async function main() {
   assert.match(sanitizeLogoSvgSource, /\.webp\(\{ quality: LOGO_QUALITY \}\)/)
   assert.match(sanitizeLogoSvgSource, /contentType: 'image\/webp'/)
   assert.match(sanitizeLogoSvgSource, /ext: 'webp'/)
+
+  assert.match(trackingScriptsSource, /serializeJsonForHtmlScript/)
+  assert.match(trackingScriptsSource, /encodeURIComponent\(config\.gaId\)/)
+  assert.match(trackingScriptsSource, /gtag\('config',\$\{gaId\}\)/)
+  assert.match(trackingScriptsSource, /fbq\('init',\$\{metaPixelId\}\)/)
 
   assert.match(publicAbuseSource, /const MIN_FORM_FILL_MS = 1500/)
   assert.match(publicAbuseSource, /if \(honeypot\?\.trim\(\)\)/)

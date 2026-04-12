@@ -7,7 +7,7 @@ import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
 import { profileSchema } from '@/lib/schemas/profile'
 import { redirect } from 'next/navigation'
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import { PLAN_INITIAL_TOPUP_CREDITS } from '@/lib/credits/constants'
 
 const RESERVED_SLUGS = new Set([
@@ -244,7 +244,10 @@ export async function saveOptionalStep(
   const tenantSlug = mergedData.slug
   const tenant = tenantSlug
     ? await db.query.tenants.findFirst({
-        where: eq(tenants.slug, tenantSlug),
+        where: and(
+          eq(tenants.slug, tenantSlug),
+          eq(tenants.ownerId, session.user.id),
+        ),
         columns: { id: true },
       })
     : await db.query.tenants.findFirst({
