@@ -4,7 +4,7 @@
 
 > 10 routes | 5 models | 117 components | 83 lib files | 29 env vars | 5 middleware
 > **Token savings:** this file is ~9.400 tokens. Without it, AI exploration would cost ~80.900 tokens. **Saves ~71.500 tokens per conversation.**
-> **Last scanned:** 2026-04-13 20:40 — re-run after significant changes
+> **Last scanned:** 2026-04-13 20:43 — re-run after significant changes
 
 ---
 
@@ -466,7 +466,7 @@
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
 - `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
-- `NODE_ENV` **required** — middleware.ts
+- `NODE_ENV` **required** — lib\env.ts
 - `OPENAI_API_KEY` **required** — .env.example
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
