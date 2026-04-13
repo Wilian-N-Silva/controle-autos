@@ -4,7 +4,7 @@
 
 > 10 routes | 5 models | 114 components | 81 lib files | 29 env vars | 5 middleware
 > **Token savings:** this file is ~9.200 tokens. Without it, AI exploration would cost ~79.400 tokens. **Saves ~70.200 tokens per conversation.**
-> **Last scanned:** 2026-04-13 14:01 — re-run after significant changes
+> **Last scanned:** 2026-04-13 14:23 — re-run after significant changes
 
 ---
 
