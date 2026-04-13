@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 114 components | 81 lib files | 29 env vars | 5 middleware
-> **Token savings:** this file is ~9.200 tokens. Without it, AI exploration would cost ~79.400 tokens. **Saves ~70.200 tokens per conversation.**
-> **Last scanned:** 2026-04-13 14:23 — re-run after significant changes
+> 10 routes | 5 models | 117 components | 83 lib files | 29 env vars | 5 middleware
+> **Token savings:** this file is ~9.400 tokens. Without it, AI exploration would cost ~80.900 tokens. **Saves ~71.500 tokens per conversation.**
+> **Last scanned:** 2026-04-13 20:43 — re-run after significant changes
 
 ---
 
@@ -79,9 +79,11 @@
 - **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
 - **ArticlePage** — props: params — `app\(marketing)\ajuda\[categoria]\[slug]\page.tsx`
 - **RootLayout** — `app\(marketing)\layout.tsx`
+- **LegalPage** — props: params — `app\(marketing)\legal\[slug]\page.tsx`
 - **LandingPage** — `app\(marketing)\page.tsx`
 - **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
 - **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
+- **Footer** — `app\(marketing)\sections\footer\footer.tsx`
 - **FoundersSection** — `app\(marketing)\sections\founders\founders.tsx`
 - **LPHeader** — `app\(marketing)\sections\header\header.tsx`
 - **HelpSection** — `app\(marketing)\sections\help\help.tsx`
@@ -177,6 +179,7 @@
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
@@ -285,6 +288,7 @@
   - _...2 more_
 - `app\s\[slug]\actions.ts`
   - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
   - function getPublicVehicles: (tenantId) => void
   - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
@@ -347,6 +351,10 @@
   - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
   - const PLAN_LABELS: Record<PlanTier, string>
   - const UPSELL_PRICES
+- `lib\entitlements\storefront.ts`
+  - function getStorefrontStatus: (tenant) => StorefrontStatus
+  - function isStorefrontAvailable: (tenant) => boolean
+  - type StorefrontStatus
 - `lib\entitlements\trial.ts`
   - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
   - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
@@ -374,6 +382,11 @@
   - function getAllowedUploadTypes: (kind) => readonly string[]
   - function isSvgLogoUpload: (kind, contentType) => boolean
   - type UploadKind
+- `lib\legal\articles.ts`
+  - function getAllLegalArticles: () => LegalArticleMeta[]
+  - function getLegalArticle: (slug) => LegalArticle | null
+  - type LegalArticleMeta
+  - type LegalArticle
 - `lib\newsletter\unsubscribe-token.ts`
   - function generateUnsubscribeToken: (tenantId) => string
   - function verifyUnsubscribeToken: (token) => void
@@ -453,7 +466,7 @@
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
 - `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
-- `NODE_ENV` **required** — middleware.ts
+- `NODE_ENV` **required** — lib\env.ts
 - `OPENAI_API_KEY` **required** — .env.example
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
@@ -518,10 +531,10 @@
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
 - `app\s\[slug]\actions.ts` — imported by **3** files
+- `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
 - `db\schema\auth-schema.ts` — imported by **3** files
 - `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
 - `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
-- `app\(marketing)\sections\solutions\solution.types.ts` — imported by **2** files
 
 ## Import Map (who imports what)
 

@@ -121,7 +121,7 @@ export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
     }
   } else {
     // Subscription payment — activate + renew credits
-    // Apply pending downgrade if scheduled
+    // Apply pending plan change (upgrade, downgrade, or first activation from trial)
     const activePlanTier = tenant.pendingPlanTier ?? tenant.planTier
 
     // Calculate next billing date based on billing cycle
@@ -137,8 +137,13 @@ export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
         pendingPlanTier: null,
         subscriptionNextDueDate: nextDueDate,
         lastPaymentConfirmedAt: sql`now()`,
+        // Clear trial fields now that payment is confirmed
+        trialEndsAt: null,
+        trialGracePeriodEndsAt: null,
+        dataRetentionDeadline: null,
         // Reset plate search quota on payment
         plateSearchesUsed: 0,
+        plateSearchesLimit: activePlanTier === 'turbo' ? 60 : 20,
         plateSearchCycleStart: sql`now()`,
         updatedAt: sql`now()`,
       })

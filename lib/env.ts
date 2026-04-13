@@ -1,17 +1,53 @@
 import { z } from 'zod'
 
+const isDev = process.env.NODE_ENV !== 'production'
+
+/**
+ * Server-side env vars. In production, secrets and critical URLs are required
+ * with no defaults. In dev, safe fallbacks are used so the app boots without
+ * a fully populated .env.
+ */
 const serverSchema = z.object({
-  DATABASE_URL: z.string().optional().default(''),
-  BETTER_AUTH_URL: z.string().optional().default('http://localhost:3000'),
-  BETTER_AUTH_SECRET: z.string().optional().default('secret'),
-  RESEND_API_KEY: z.string().optional().default('re_123'),
-  RESEND_FROM_EMAIL: z.string().optional().default('onboarding@resend.dev'),
-  API_PLACAS_USE_MOCK: z.string().optional().default('true'),
+  DATABASE_URL: isDev
+    ? z.string().default('')
+    : z.string().min(1, 'DATABASE_URL is required in production'),
+
+  BETTER_AUTH_URL: isDev
+    ? z.string().default('http://localhost:3000')
+    : z.string().url('BETTER_AUTH_URL must be a valid URL in production'),
+
+  BETTER_AUTH_SECRET: isDev
+    ? z.string().default('dev-secret-not-for-production')
+    : z.string().min(16, 'BETTER_AUTH_SECRET must be at least 16 chars in production'),
+
+  RESEND_API_KEY: isDev
+    ? z.string().default('re_123')
+    : z.string().startsWith('re_', 'RESEND_API_KEY must start with re_'),
+
+  RESEND_FROM_EMAIL: z.string().default('onboarding@resend.dev'),
+
+  CRON_SECRET: isDev
+    ? z.string().default('dev-cron-secret')
+    : z.string().min(1, 'CRON_SECRET is required in production'),
+
+  ASAAS_WEBHOOK_TOKEN: isDev
+    ? z.string().default('')
+    : z.string().min(1, 'ASAAS_WEBHOOK_TOKEN is required in production'),
+
+  INTERNAL_DOMAIN_RESOLVE_TOKEN: isDev
+    ? z.string().default('')
+    : z.string().min(1, 'INTERNAL_DOMAIN_RESOLVE_TOKEN is required in production'),
+
+  NEWSLETTER_UNSUBSCRIBE_SECRET: isDev
+    ? z.string().default('')
+    : z.string().min(1, 'NEWSLETTER_UNSUBSCRIBE_SECRET is required in production'),
+
+  API_PLACAS_USE_MOCK: z.string().default(isDev ? 'true' : 'false'),
 })
 
 const clientSchema = z.object({
-  NEXT_PUBLIC_ROOT_DOMAIN: z.string().optional().default('localhost:3000'),
-  NEXT_PUBLIC_APP_DOMAIN: z.string().optional().default('app.localhost:3000'),
+  NEXT_PUBLIC_ROOT_DOMAIN: z.string().default('localhost:3000'),
+  NEXT_PUBLIC_APP_DOMAIN: z.string().default('app.localhost:3000'),
 })
 
 // Since this is used in Next.js, we process cautiously
@@ -24,7 +60,7 @@ const _clientEnv = clientSchema.safeParse({
 })
 
 if ((_serverEnv && !_serverEnv.success) || !_clientEnv.success) {
-  console.error('❌ Invalid environment variables:', 
+  console.error('Invalid environment variables:',
     _serverEnv && !_serverEnv.success ? _serverEnv.error.flatten().fieldErrors : '',
     !_clientEnv.success ? _clientEnv.error.flatten().fieldErrors : ''
   )

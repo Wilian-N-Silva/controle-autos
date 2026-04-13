@@ -95,16 +95,14 @@ export async function activateSubscription(data: {
     await db
       .update(tenants)
       .set({
-        planTier,
+        // Keep current planTier and trial fields intact until payment is confirmed.
+        // Store the intended plan so handlePaymentConfirmed() can activate it.
+        pendingPlanTier: planTier,
         billingCycle: data.billingCycle,
         asaasSubscriptionId: subscription.id,
         subscriptionStatus: 'pending',
         billingType: data.billingType,
         subscriptionNextDueDate: renewalDate,
-        // Clear trial fields
-        trialEndsAt: null,
-        trialGracePeriodEndsAt: null,
-        dataRetentionDeadline: null,
         updatedAt: sql`now()`,
       })
       .where(eq(tenants.id, tenant.id))
@@ -200,10 +198,12 @@ export async function reactivateSubscription(data: {
       .update(tenants)
       .set({
         asaasSubscriptionId: subscription.id,
-        planTier,
+        // Keep current planTier until payment is confirmed.
+        // Store the intended plan so handlePaymentConfirmed() can activate it.
+        pendingPlanTier: planTier,
         billingCycle: data.billingCycle,
         billingType: data.billingType,
-        cancelsAt: null,
+        subscriptionStatus: 'pending',
         subscriptionNextDueDate: new Date(subscription.nextDueDate),
         updatedAt: sql`now()`,
       })

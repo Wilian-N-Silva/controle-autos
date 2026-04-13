@@ -5,9 +5,11 @@
 - **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
 - **ArticlePage** — props: params — `app\(marketing)\ajuda\[categoria]\[slug]\page.tsx`
 - **RootLayout** — `app\(marketing)\layout.tsx`
+- **LegalPage** — props: params — `app\(marketing)\legal\[slug]\page.tsx`
 - **LandingPage** — `app\(marketing)\page.tsx`
 - **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
 - **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
+- **Footer** — `app\(marketing)\sections\footer\footer.tsx`
 - **FoundersSection** — `app\(marketing)\sections\founders\founders.tsx`
 - **LPHeader** — `app\(marketing)\sections\header\header.tsx`
 - **HelpSection** — `app\(marketing)\sections\help\help.tsx`
@@ -103,6 +105,7 @@
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`

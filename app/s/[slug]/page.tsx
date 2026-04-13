@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getTenantBySlug, getPublicVehicles } from './actions'
+import { getTenantStorefrontStatus, getPublicVehicles } from './actions'
 import { track } from '@/lib/analytics/track'
+import StoreUnavailable from './store-unavailable'
 
 function formatBrl(value: string): string {
   const num = parseFloat(value)
@@ -15,8 +16,13 @@ type Props = {
 
 export default async function StorePage({ params }: Props) {
   const { slug } = await params
-  const tenant = await getTenantBySlug(slug)
-  if (!tenant) notFound()
+  const result = await getTenantStorefrontStatus(slug)
+  if (!result) notFound()
+
+  const { tenant, status } = result
+  if (status === 'unavailable') {
+    return <StoreUnavailable businessName={tenant.businessName} />
+  }
 
   const vehicles = await getPublicVehicles(tenant.id)
 
