@@ -2,6 +2,9 @@
 
 ## Environment Variables
 
+- `ADMIN_EMAIL` **required** — db\seed.ts
+- `ADMIN_NAME` **required** — db\seed.ts
+- `ADMIN_PASSWORD` **required** — db\seed.ts
 - `API_PLACAS_ENDPOINT` **required** — .env.example
 - `API_PLACAS_KEY` **required** — .env.example
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
