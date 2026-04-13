@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**81 library files** across 24 modules
+**82 library files** across 25 modules
 
 ## App (33 files)
 
@@ -109,6 +109,10 @@
 ## Hooks (1 files)
 
 - `lib\hooks\use-browser-notifications.ts` — useBrowserNotifications
+
+## Legal (1 files)
+
+- `lib\legal\articles.ts` — getAllLegalArticles, getLegalArticle, LegalArticleMeta, LegalArticle
 
 ## Middleware.ts (1 files)
 

@@ -181,6 +181,11 @@
   - function getAllowedUploadTypes: (kind) => readonly string[]
   - function isSvgLogoUpload: (kind, contentType) => boolean
   - type UploadKind
+- `lib\legal\articles.ts`
+  - function getAllLegalArticles: () => LegalArticleMeta[]
+  - function getLegalArticle: (slug) => LegalArticle | null
+  - type LegalArticleMeta
+  - type LegalArticle
 - `lib\newsletter\unsubscribe-token.ts`
   - function generateUnsubscribeToken: (tenantId) => string
   - function verifyUnsubscribeToken: (token) => void

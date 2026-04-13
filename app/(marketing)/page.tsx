@@ -1,4 +1,5 @@
 import FoundersSection from './sections/founders/founders'
+import Footer from './sections/footer/footer'
 import LPHeader from './sections/header/header'
 import HelpSection from './sections/help/help'
 import HeroSection from './sections/hero/hero'
@@ -18,6 +19,7 @@ export default function LandingPage() {
         <PlansSection />
         <HelpSection />
       </main>
+      <Footer />
     </>
   )
 }

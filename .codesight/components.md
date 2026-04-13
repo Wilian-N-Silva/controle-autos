@@ -5,9 +5,11 @@
 - **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
 - **ArticlePage** — props: params — `app\(marketing)\ajuda\[categoria]\[slug]\page.tsx`
 - **RootLayout** — `app\(marketing)\layout.tsx`
+- **LegalPage** — props: params — `app\(marketing)\legal\[slug]\page.tsx`
 - **LandingPage** — `app\(marketing)\page.tsx`
 - **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
 - **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
+- **Footer** — `app\(marketing)\sections\footer\footer.tsx`
 - **FoundersSection** — `app\(marketing)\sections\founders\founders.tsx`
 - **LPHeader** — `app\(marketing)\sections\header\header.tsx`
 - **HelpSection** — `app\(marketing)\sections\help\help.tsx`
