@@ -2,8 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 114 components | 74 lib files | 29 env vars | 5 middleware
-> **Token savings:** this file is ~8.900 tokens. Without it, AI exploration would cost ~77.600 tokens. **Saves ~68.700 tokens per conversation.**
+> 10 routes | 5 models | 114 components | 81 lib files | 29 env vars | 5 middleware
+> **Token savings:** this file is ~9.200 tokens. Without it, AI exploration would cost ~79.400 tokens. **Saves ~70.200 tokens per conversation.**
+> **Last scanned:** 2026-04-13 14:01 — re-run after significant changes
 
 ---
 
@@ -243,7 +244,7 @@
   - function getSubscriptionStatus: () => Promise<string>
   - _...1 more_
 - `app\platform\(dashboard)\settings\domains-actions.ts`
-  - function getDomains: (tenantId) => Promise<TenantDomain[]>
+  - function getDomains: () => Promise<TenantDomain[]>
   - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
   - function addDomain: (domain) => Promise<
   - function removeDomain: (domainId) => Promise<
@@ -367,6 +368,12 @@
   - const HELP_CATEGORIES: HelpCategory[]
 - `lib\hooks\use-browser-notifications.ts` — function useBrowserNotifications: () => void
 - `lib\images\optimize.ts` — function optimizeImage: (buffer) => Promise<
+- `lib\images\sanitize-logo-svg.ts` — function sanitizeLogoSvg: (buffer) => Promise<
+- `lib\images\upload-policy.ts`
+  - function parseUploadKind: (value) => UploadKind
+  - function getAllowedUploadTypes: (kind) => readonly string[]
+  - function isSvgLogoUpload: (kind, contentType) => boolean
+  - type UploadKind
 - `lib\newsletter\unsubscribe-token.ts`
   - function generateUnsubscribeToken: (tenantId) => string
   - function verifyUnsubscribeToken: (token) => void
@@ -393,6 +400,17 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
+- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void
+- `lib\security\domain.ts`
+  - function normalizeDomain: (value) => string
+  - function isValidDomain: (value) => boolean
+  - function isSafeCustomDomain: (value) => boolean
+- `lib\security\internal-token.ts` — function isValidInternalToken: (expectedToken, candidateToken) => boolean
+- `lib\security\public-abuse.ts`
+  - function getPublicClientContext: () => Promise<PublicClientContext>
+  - function enforcePublicActionRateLimit: (action, tenantId, context) => Promise<RateLimitResult>
+  - function isLikelyAutomatedLeadSubmission: ({...}, startedAt, }) => boolean
+- `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
 - `lib\tenant\url-builder.ts` — function buildStorefrontUrl: (opts) => string
