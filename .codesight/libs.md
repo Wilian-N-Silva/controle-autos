@@ -92,6 +92,7 @@
   - _...2 more_
 - `app\s\[slug]\actions.ts`
   - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
   - function getPublicVehicles: (tenantId) => void
   - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
@@ -154,6 +155,10 @@
   - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
   - const PLAN_LABELS: Record<PlanTier, string>
   - const UPSELL_PRICES
+- `lib\entitlements\storefront.ts`
+  - function getStorefrontStatus: (tenant) => StorefrontStatus
+  - function isStorefrontAvailable: (tenant) => boolean
+  - type StorefrontStatus
 - `lib\entitlements\trial.ts`
   - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
   - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean

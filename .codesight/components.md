@@ -105,6 +105,7 @@
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`

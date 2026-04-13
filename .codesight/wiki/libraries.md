@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**82 library files** across 25 modules
+**83 library files** across 25 modules
 
 ## App (33 files)
 
@@ -15,9 +15,9 @@
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` — generateDescription, generateDescriptionFromDraft, getCreditBalance, generatePostText, generateAiPostText, getSavedPostTexts
 - `app\platform\(dashboard)\credits\actions.ts` — getCreditHistory, getCreditUsageChart, purchaseTopup, DailyUsage
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — formatBrl, formatKm, capitalize, buildShortLinkUrl
+- `app\s\[slug]\actions.ts` — getTenantBySlug, getTenantStorefrontStatus, getPublicVehicles, getPublicVehicleBySlug
 - `app\platform\(dashboard)\notification-actions.ts` — fetchNotifications, readNotification, readAllNotifications
 - `app\platform\admin\newsletters\actions.ts` — sendNewsletter, getNewsletterHistory, AudienceFilter
-- `app\s\[slug]\actions.ts` — getTenantBySlug, getPublicVehicles, getPublicVehicleBySlug
 - `app\platform\(dashboard)\settings\actions.ts` — updateProfile, updateTrackingTags
 - `app\platform\(dashboard)\vehicles\actions-plate.ts` — lookupPlate, LookupPlateResult
 - `app\s\[slug]\track-actions.ts` — trackWhatsAppClick, trackPhoneClick
@@ -44,6 +44,14 @@
 - `lib\resend\send-verification-email.ts` — sendVerificationEmail
 - `lib\resend\send-welcome.ts` — sendWelcomeEmail
 
+## Entitlements (5 files)
+
+- `lib\entitlements\plans.ts` — getEntitlements, CrmMode, PostTemplateMode, MetricsMode, PlateSearchCycle, PlanEntitlements, …
+- `lib\entitlements\trial.ts` — isTrialActive, isTrialExpired, isInGracePeriod, isDataRetentionExpired, isReadOnly, assertNotReadOnly, …
+- `lib\entitlements\plate-search.ts` — getPlateSearchBalance, resetPlateSearchCycleIfNeeded, assertCanSearchPlate, consumePlateSearch, PlateSearchBalance
+- `lib\entitlements\pricing.ts` — getPlanPrice, PLAN_LABELS, UPSELL_PRICES
+- `lib\entitlements\storefront.ts` — getStorefrontStatus, isStorefrontAvailable, StorefrontStatus
+
 ## Security (5 files)
 
 - `lib\security\domain.ts` — normalizeDomain, isValidDomain, isSafeCustomDomain
@@ -58,13 +66,6 @@
 - `lib\credits\balance.ts` — getBalance
 - `lib\credits\debit.ts` — debitCredits
 - `lib\credits\renewal.ts` — renewMonthlyCredits
-
-## Entitlements (4 files)
-
-- `lib\entitlements\plans.ts` — getEntitlements, CrmMode, PostTemplateMode, MetricsMode, PlateSearchCycle, PlanEntitlements, …
-- `lib\entitlements\trial.ts` — isTrialActive, isTrialExpired, isInGracePeriod, isDataRetentionExpired, isReadOnly, assertNotReadOnly, …
-- `lib\entitlements\plate-search.ts` — getPlateSearchBalance, resetPlateSearchCycleIfNeeded, assertCanSearchPlate, consumePlateSearch, PlateSearchBalance
-- `lib\entitlements\pricing.ts` — getPlanPrice, PLAN_LABELS, UPSELL_PRICES
 
 ## Auth (3 files)
 

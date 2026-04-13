@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 116 components | 82 lib files | 29 env vars | 5 middleware
-> **Token savings:** this file is ~9.300 tokens. Without it, AI exploration would cost ~80.300 tokens. **Saves ~71.000 tokens per conversation.**
-> **Last scanned:** 2026-04-13 20:34 — re-run after significant changes
+> 10 routes | 5 models | 117 components | 83 lib files | 29 env vars | 5 middleware
+> **Token savings:** this file is ~9.400 tokens. Without it, AI exploration would cost ~80.900 tokens. **Saves ~71.500 tokens per conversation.**
+> **Last scanned:** 2026-04-13 20:40 — re-run after significant changes
 
 ---
 
@@ -179,6 +179,7 @@
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
@@ -287,6 +288,7 @@
   - _...2 more_
 - `app\s\[slug]\actions.ts`
   - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
   - function getPublicVehicles: (tenantId) => void
   - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
@@ -349,6 +351,10 @@
   - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
   - const PLAN_LABELS: Record<PlanTier, string>
   - const UPSELL_PRICES
+- `lib\entitlements\storefront.ts`
+  - function getStorefrontStatus: (tenant) => StorefrontStatus
+  - function isStorefrontAvailable: (tenant) => boolean
+  - type StorefrontStatus
 - `lib\entitlements\trial.ts`
   - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
   - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
@@ -525,10 +531,10 @@
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
 - `app\s\[slug]\actions.ts` — imported by **3** files
+- `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
 - `db\schema\auth-schema.ts` — imported by **3** files
 - `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
 - `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
-- `app\(marketing)\sections\solutions\solution.types.ts` — imported by **2** files
 
 ## Import Map (who imports what)
 

@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
         to: recipientEmail,
         businessName: tenant.businessName,
         daysLeft,
-        billingUrl: `${protocol}://${appDomain}/settings?tab=billing`,
+        billingUrl: `${protocol}://${appDomain}/settings?tab=assinatura`,
       })
       sent++
     } catch (err) {

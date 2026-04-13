@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**116 components** (react)
+**117 components** (react)
 
 ## Client Components
 
@@ -117,6 +117,7 @@
 - **ProfilePage** — `app\platform\profile\page.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
+- **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`

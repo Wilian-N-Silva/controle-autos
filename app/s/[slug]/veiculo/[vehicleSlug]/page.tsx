@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getTenantBySlug, getPublicVehicleBySlug } from '../../actions'
+import { getTenantBySlug, getTenantStorefrontStatus, getPublicVehicleBySlug } from '../../actions'
 import WhatsAppCta from '../../whatsapp-cta'
 import PhoneCta from '../../phone-cta'
 import LeadForm from '../../lead-form'
 import PhotoGallery from './photo-gallery'
+import StoreUnavailable from '../../store-unavailable'
 import { track } from '@/lib/analytics/track'
 import { serializeJsonForHtmlScript } from '@/lib/security/safe-json'
 
@@ -62,8 +63,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function VehicleDetailPage({ params }: Props) {
   const { slug, vehicleSlug } = await params
-  const tenant = await getTenantBySlug(slug)
-  if (!tenant) notFound()
+  const result = await getTenantStorefrontStatus(slug)
+  if (!result) notFound()
+
+  const { tenant, status } = result
+  if (status === 'unavailable') {
+    return <StoreUnavailable businessName={tenant.businessName} />
+  }
 
   const vehicle = await getPublicVehicleBySlug(tenant.id, vehicleSlug)
   if (!vehicle) notFound()

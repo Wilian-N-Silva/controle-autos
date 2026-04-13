@@ -18,10 +18,10 @@
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
 - `app\s\[slug]\actions.ts` — imported by **3** files
+- `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
 - `db\schema\auth-schema.ts` — imported by **3** files
 - `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
 - `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
-- `app\(marketing)\sections\solutions\solution.types.ts` — imported by **2** files
 
 ## Import Map (who imports what)
 
