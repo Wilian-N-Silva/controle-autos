@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 117 components | 83 lib files | 29 env vars | 5 middleware
-> **Token savings:** this file is ~9.400 tokens. Without it, AI exploration would cost ~80.900 tokens. **Saves ~71.500 tokens per conversation.**
-> **Last scanned:** 2026-04-13 20:50 — re-run after significant changes
+> 10 routes | 5 models | 117 components | 83 lib files | 32 env vars | 5 middleware
+> **Token savings:** this file is ~9.500 tokens. Without it, AI exploration would cost ~81.300 tokens. **Saves ~71.900 tokens per conversation.**
+> **Last scanned:** 2026-04-13 21:02 — re-run after significant changes
 
 ---
 
@@ -449,6 +449,9 @@
 
 ## Environment Variables
 
+- `ADMIN_EMAIL` **required** — db\seed.ts
+- `ADMIN_NAME` **required** — db\seed.ts
+- `ADMIN_PASSWORD` **required** — db\seed.ts
 - `API_PLACAS_ENDPOINT` **required** — .env.example
 - `API_PLACAS_KEY` **required** — .env.example
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
