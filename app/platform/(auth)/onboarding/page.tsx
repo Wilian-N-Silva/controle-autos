@@ -65,13 +65,11 @@ function OnboardingContent() {
   }
 
   async function handleComplete() {
-    await completeOnboarding()
-    router.push('/vehicles')
+    await completeOnboarding('/vehicles')
   }
 
   async function handleRegisterVehicle() {
-    await completeOnboarding()
-    router.push('/vehicles/new')
+    await completeOnboarding('/vehicles/new')
   }
 
   if (loading) {

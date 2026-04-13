@@ -16,7 +16,7 @@
   - function getOnboardingState: () => void
   - function saveOnboardingStep: (step, data) => Promise<
   - function saveOptionalStep: (step, data) => Promise<
-  - function completeOnboarding: () => Promise<void>
+  - function completeOnboarding: (redirectTo) => Promise<void>
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
 - `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
