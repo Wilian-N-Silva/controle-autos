@@ -4,7 +4,7 @@
 
 > 10 routes | 5 models | 117 components | 83 lib files | 29 env vars | 5 middleware
 > **Token savings:** this file is ~9.400 tokens. Without it, AI exploration would cost ~80.900 tokens. **Saves ~71.500 tokens per conversation.**
-> **Last scanned:** 2026-04-13 20:43 — re-run after significant changes
+> **Last scanned:** 2026-04-13 20:50 — re-run after significant changes
 
 ---
 
@@ -212,7 +212,7 @@
   - function getOnboardingState: () => void
   - function saveOnboardingStep: (step, data) => Promise<
   - function saveOptionalStep: (step, data) => Promise<
-  - function completeOnboarding: () => Promise<void>
+  - function completeOnboarding: (redirectTo) => Promise<void>
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
 - `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void

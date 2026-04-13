@@ -309,7 +309,9 @@ export async function saveOptionalStep(
   return { success: true }
 }
 
-export async function completeOnboarding(): Promise<void> {
+export async function completeOnboarding(
+  redirectTo: '/vehicles' | '/vehicles/new' = '/vehicles',
+): Promise<void> {
   const session = await getSession()
 
   // Mark onboarding state as completed
@@ -351,7 +353,7 @@ export async function completeOnboarding(): Promise<void> {
     }
   }
 
-  redirect('/vehicles')
+  redirect(redirectTo)
 }
 
 export async function resetOnboardingForNewStore(): Promise<void> {
