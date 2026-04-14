@@ -247,4 +247,5 @@
   - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config
+- `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
 - `tests\e2e\helpers\db.ts` — function resetDatabase: () => void

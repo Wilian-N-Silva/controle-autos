@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**85 library files** across 26 modules
+**86 library files** across 26 modules
 
 ## App (33 files)
 
@@ -104,6 +104,11 @@
 - `lib\tenant\public-url.ts` — getTenantCustomDomain, getStorefrontUrl
 - `lib\tenant\url-builder.ts` — buildStorefrontUrl
 
+## Tests (2 files)
+
+- `tests\e2e\helpers\auth.ts` — verifyUserEmail, findUserByEmail
+- `tests\e2e\helpers\db.ts` — resetDatabase
+
 ## Cache-brand-logo.ts (1 files)
 
 - `lib\cache-brand-logo.ts` — cacheBrandLogo
@@ -139,10 +144,6 @@
 ## Templates (1 files)
 
 - `lib\templates\post-template.ts` — renderPostTemplate
-
-## Tests (1 files)
-
-- `tests\e2e\helpers\db.ts` — resetDatabase
 
 ## Transform (1 files)
 

@@ -6,7 +6,7 @@
 
 ## Scale
 
-10 API routes · 5 database models · 117 UI components · 85 library files · 5 middleware layers · 35 environment variables
+10 API routes · 5 database models · 117 UI components · 86 library files · 6 middleware layers · 35 environment variables
 
 ## Subsystems
 
@@ -17,7 +17,7 @@
 
 **UI:** 117 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 85 files — see [libraries.md](./libraries.md)
+**Libraries:** 86 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 

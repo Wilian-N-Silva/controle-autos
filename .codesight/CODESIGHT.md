@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 117 components | 85 lib files | 35 env vars | 5 middleware | 7% test coverage
-> **Token savings:** this file is ~9.600 tokens. Without it, AI exploration would cost ~82.200 tokens. **Saves ~72.600 tokens per conversation.**
-> **Last scanned:** 2026-04-14 02:32 — re-run after significant changes
+> 10 routes | 5 models | 117 components | 86 lib files | 35 env vars | 6 middleware | 20% test coverage
+> **Token savings:** this file is ~9.700 tokens. Without it, AI exploration would cost ~82.700 tokens. **Saves ~73.100 tokens per conversation.**
+> **Last scanned:** 2026-04-14 02:43 — re-run after significant changes
 
 ---
 
@@ -443,6 +443,7 @@
   - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config
+- `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
 - `tests\e2e\helpers\db.ts` — function resetDatabase: () => void
 
 ---
@@ -516,6 +517,7 @@
 - auth-client — `lib\auth-client.ts`
 - auth — `lib\auth.ts`
 - middleware — `middleware.ts`
+- auth — `tests\e2e\helpers\auth.ts`
 
 ---
 
@@ -561,12 +563,14 @@
 
 # Test Coverage
 
-> **7%** of routes and models are covered by tests
+> **20%** of routes and models are covered by tests
 > 1 test files found
 
 ## Covered Models
 
 - user
+- session
+- verification
 
 ---
 
