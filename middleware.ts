@@ -171,6 +171,7 @@ function hasSessionCookie(request: NextRequest): boolean {
 
 // In-memory cache for custom domain → slug resolution (5-minute TTL)
 const domainCache = new Map<string, { slug: string | null; expiresAt: number }>()
+const canonicalCache = new Map<string, { domain: string | null; expiresAt: number }>()
 const CACHE_TTL = 5 * 60 * 1000 // 5 minutes
 
 async function resolveCustomDomain(
@@ -195,6 +196,31 @@ async function resolveCustomDomain(
     const { slug } = await res.json()
     domainCache.set(host, { slug, expiresAt: now + CACHE_TTL })
     return slug
+  } catch {
+    return null
+  }
+}
+
+async function getCanonicalDomain(
+  slug: string,
+  request: NextRequest,
+): Promise<string | null> {
+  const now = Date.now()
+  const cached = canonicalCache.get(slug)
+  if (cached && cached.expiresAt > now) {
+    return cached.domain
+  }
+
+  try {
+    const url = new URL('/api/domains/canonical', request.url)
+    url.searchParams.set('slug', slug)
+    const res = await fetch(url.toString(), {
+      headers: { 'x-internal-token': INTERNAL_DOMAIN_RESOLVE_TOKEN },
+    })
+    if (!res.ok) return null
+    const { domain } = await res.json()
+    canonicalCache.set(slug, { domain, expiresAt: now + CACHE_TTL })
+    return domain
   } catch {
     return null
   }
@@ -289,6 +315,25 @@ export async function middleware(request: NextRequest) {
     // Block access to admin page from tenant subdomains (if needed)
     if (pathname.startsWith('/admin')) {
       return withSecurityHeaders(request, NextResponse.redirect(new URL('/', request.url)))
+    }
+
+    // Canonical domain redirect: if this tenant has an active custom domain,
+    // 302 to preserve SEO/branding. 302 (not 301) during Closed Launch so we
+    // can back out if the custom domain breaks without cached redirects
+    // stranding users. Skipped on localhost and Vercel preview hosts so local
+    // development and preview deployments remain reachable via subdomain.
+    const requestHost = request.headers.get('host') || ''
+    const isLocal = requestHost.includes('localhost')
+    const isVercelPreview = requestHost.endsWith('.vercel.app')
+    if (!isLocal && !isVercelPreview) {
+      const canonical = await getCanonicalDomain(subdomain, request)
+      if (canonical) {
+        const protocol = request.url.startsWith('https') ? 'https' : 'http'
+        const canonicalUrl = new URL(
+          `${protocol}://${canonical}${pathname}${request.nextUrl.search}`,
+        )
+        return withSecurityHeaders(request, NextResponse.redirect(canonicalUrl, 302))
+      }
     }
 
     // If root tenant domain, send to tenant page

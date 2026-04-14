@@ -2,6 +2,7 @@
 
 - `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\domains\canonical\route.ts` — function GET: (request) => void
 - `app\api\domains\resolve\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void

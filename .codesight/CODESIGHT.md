@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 6 models | 120 components | 88 lib files | 36 env vars | 6 middleware | 19% test coverage
-> **Token savings:** this file is ~9.800 tokens. Without it, AI exploration would cost ~84.800 tokens. **Saves ~74.900 tokens per conversation.**
-> **Last scanned:** 2026-04-14 16:56 — re-run after significant changes
+> 11 routes | 6 models | 120 components | 89 lib files | 36 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~9.900 tokens. Without it, AI exploration would cost ~85.500 tokens. **Saves ~75.700 tokens per conversation.**
+> **Last scanned:** 2026-04-14 17:11 — re-run after significant changes
 
 ---
 
@@ -12,6 +12,7 @@
 
 - `GET` `/api/cron/renew-credits` → out: { error } [auth, db]
 - `GET` `/api/cron/trial-expiring` → out: { error } [auth, db, email]
+- `GET` `/api/domains/canonical` → out: { domain } [auth, db, cache]
 - `GET` `/api/domains/resolve` → out: { slug } [auth, db, cache]
 - `GET` `/api/feed/[slug]` params(slug) [db, cache]
 - `GET` `/api/newsletter/unsubscribe` [auth, db]
@@ -207,6 +208,7 @@
 
 - `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\domains\canonical\route.ts` — function GET: (request) => void
 - `app\api\domains\resolve\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
@@ -575,7 +577,7 @@
 
 # Test Coverage
 
-> **19%** of routes and models are covered by tests
+> **18%** of routes and models are covered by tests
 > 1 test files found
 
 ## Covered Models
