@@ -57,6 +57,7 @@
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>
   - type VerifyResult
+- `app\platform\(dashboard)\support\actions.ts` — function submitSupportTicket: (_prev, formData) => Promise<SupportActionState>, type SupportActionState
 - `app\platform\(dashboard)\vehicles\actions-ai.ts`
   - function generateDescription: (vehicleId) => Promise<GenerateResult>
   - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
@@ -215,6 +216,7 @@
 - `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
 - `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
 - `lib\resend\send-reset-password.ts` — function sendResetPasswordEmail: (input) => Promise<
+- `lib\resend\send-support-ticket.ts` — function sendSupportTicket: (input) => Promise<
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<

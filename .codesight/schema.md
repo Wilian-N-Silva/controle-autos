@@ -38,6 +38,12 @@
 - value: text (required)
 - expiresAt: timestamp (required)
 
+### rate_limit
+- id: text (pk)
+- key: text (unique)
+- count: integer
+- lastRequest: bigint
+
 ### two_factor
 - id: text (pk)
 - secret: text (required)

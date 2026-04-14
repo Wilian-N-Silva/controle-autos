@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 117 components | 86 lib files | 35 env vars | 6 middleware | 20% test coverage
-> **Token savings:** this file is ~9.700 tokens. Without it, AI exploration would cost ~82.700 tokens. **Saves ~73.100 tokens per conversation.**
-> **Last scanned:** 2026-04-14 12:04 — re-run after significant changes
+> 10 routes | 6 models | 120 components | 88 lib files | 36 env vars | 6 middleware | 19% test coverage
+> **Token savings:** this file is ~9.800 tokens. Without it, AI exploration would cost ~84.800 tokens. **Saves ~74.900 tokens per conversation.**
+> **Last scanned:** 2026-04-14 16:32 — re-run after significant changes
 
 ---
 
@@ -62,6 +62,12 @@
 - identifier: text (required)
 - value: text (required)
 - expiresAt: timestamp (required)
+
+### rate_limit
+- id: text (pk)
+- key: text (unique)
+- count: integer
+- lastRequest: bigint
 
 ### two_factor
 - id: text (pk)
@@ -134,9 +140,12 @@
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
+- **PasswordSection** [client] — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **SupportPage** — `app\platform\(dashboard)\support\page.tsx`
+- **SupportForm** [client] — `app\platform\(dashboard)\support\support-form.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
 - **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
@@ -253,6 +262,7 @@
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>
   - type VerifyResult
+- `app\platform\(dashboard)\support\actions.ts` — function submitSupportTicket: (_prev, formData) => Promise<SupportActionState>, type SupportActionState
 - `app\platform\(dashboard)\vehicles\actions-ai.ts`
   - function generateDescription: (vehicleId) => Promise<GenerateResult>
   - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
@@ -411,6 +421,7 @@
 - `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
 - `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
 - `lib\resend\send-reset-password.ts` — function sendResetPasswordEmail: (input) => Promise<
+- `lib\resend\send-support-ticket.ts` — function sendSupportTicket: (input) => Promise<
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
@@ -455,38 +466,39 @@
 - `ADMIN_EMAIL` **required** — db\seed.ts
 - `ADMIN_NAME` **required** — db\seed.ts
 - `ADMIN_PASSWORD` **required** — db\seed.ts
-- `API_PLACAS_ENDPOINT` **required** — .env.example
-- `API_PLACAS_KEY` **required** — .env.example
+- `API_PLACAS_ENDPOINT` (has default) — .env.local
+- `API_PLACAS_KEY` (has default) — .env.local
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
-- `API_PLACAS_USE_MOCK` **required** — .env.example
-- `ASAAS_API_KEY` **required** — .env.example
-- `ASAAS_SANDBOX` **required** — .env.example
-- `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
-- `BETTER_AUTH_SECRET` **required** — .env.example
-- `BETTER_AUTH_URL` **required** — .env.example
+- `API_PLACAS_USE_MOCK` (has default) — .env.local
+- `ASAAS_API_KEY` (has default) — .env.local
+- `ASAAS_SANDBOX` (has default) — .env.local
+- `ASAAS_WEBHOOK_TOKEN` (has default) — .env.local
+- `BETTER_AUTH_SECRET` (has default) — .env.local
+- `BETTER_AUTH_URL` (has default) — .env.local
 - `CI` **required** — playwright.config.ts
-- `CRON_SECRET` **required** — .env.example
-- `DATABASE_URL` **required** — .env.example
+- `CRON_SECRET` (has default) — .env.local
+- `DATABASE_URL` (has default) — .env.local
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
-- `NEXT_PUBLIC_APP_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.local
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
-- `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
-- `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.local
+- `NEXT_PUBLIC_SHORT_DOMAIN` (has default) — .env.local
 - `NODE_ENV` **required** — lib\env.ts
-- `OPENAI_API_KEY` **required** — .env.example
+- `OPENAI_API_KEY` (has default) — .env.local
 - `PLAYWRIGHT_BASE_URL` **required** — playwright.config.ts
 - `PLAYWRIGHT_SKIP_WEBSERVER` **required** — playwright.config.ts
-- `R2_ACCESS_KEY_ID` **required** — .env.example
-- `R2_ACCOUNT_ID` **required** — .env.example
-- `R2_BUCKET_NAME` **required** — .env.example
-- `R2_PUBLIC_URL` **required** — .env.example
-- `R2_SECRET_ACCESS_KEY` **required** — .env.example
-- `RESEND_API_KEY` **required** — .env.example
-- `RESEND_FROM_EMAIL` **required** — .env.example
-- `VERCEL_API_TOKEN` **required** — .env.example
-- `VERCEL_PROJECT_ID` **required** — .env.example
-- `VERCEL_TEAM_ID` **required** — .env.example
+- `R2_ACCESS_KEY_ID` (has default) — .env.local
+- `R2_ACCOUNT_ID` (has default) — .env.local
+- `R2_BUCKET_NAME` (has default) — .env.local
+- `R2_PUBLIC_URL` (has default) — .env.local
+- `R2_SECRET_ACCESS_KEY` (has default) — .env.local
+- `RESEND_API_KEY` (has default) — .env.local
+- `RESEND_FROM_EMAIL` (has default) — .env.local
+- `VERCEL_API_TOKEN` (has default) — .env.local
+- `VERCEL_OIDC_TOKEN` (has default) — .env.local
+- `VERCEL_PROJECT_ID` (has default) — .env.local
+- `VERCEL_TEAM_ID` (has default) — .env.local
 
 ## Config Files
 
@@ -526,7 +538,7 @@
 ## Most Imported Files (change these carefully)
 
 - `db\schema\tenants.ts` — imported by **11** files
-- `lib\resend\client.ts` — imported by **8** files
+- `lib\resend\client.ts` — imported by **9** files
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
@@ -549,7 +561,7 @@
 ## Import Map (who imports what)
 
 - `db\schema\tenants.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\billing-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts` +6 more
-- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-reset-password.ts` +3 more
+- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-reset-password.ts` +4 more
 - `app\platform\(dashboard)\vehicles\actions.ts` ← `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`, `app\platform\(dashboard)\vehicles\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx` +2 more
 - `app\platform\(auth)\onboarding\actions.ts` ← `app\platform\(auth)\onboarding\steps\step-branding.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-context.tsx`, `app\platform\(auth)\onboarding\steps\step-profile.tsx` +1 more
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\index.ts` +1 more
@@ -563,7 +575,7 @@
 
 # Test Coverage
 
-> **20%** of routes and models are covered by tests
+> **19%** of routes and models are covered by tests
 > 1 test files found
 
 ## Covered Models

@@ -2,9 +2,9 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**86 library files** across 26 modules
+**88 library files** across 26 modules
 
-## App (33 files)
+## App (34 files)
 
 - `app\platform\(auth)\onboarding\actions.ts` — checkSlug, getOnboardingState, saveOnboardingStep, saveOptionalStep, completeOnboarding, resetOnboardingForNewStore, …
 - `app\platform\(dashboard)\vehicles\actions.ts` — createVehicle, updateVehicle, updateVehicleStatus, deleteVehicle, updateVehiclePhotos, getVehicles, …
@@ -19,6 +19,7 @@
 - `app\platform\(dashboard)\notification-actions.ts` — fetchNotifications, readNotification, readAllNotifications
 - `app\platform\admin\newsletters\actions.ts` — sendNewsletter, getNewsletterHistory, AudienceFilter
 - `app\platform\(dashboard)\settings\actions.ts` — updateProfile, updateTrackingTags
+- `app\platform\(dashboard)\support\actions.ts` — submitSupportTicket, SupportActionState
 - `app\platform\(dashboard)\vehicles\actions-plate.ts` — lookupPlate, LookupPlateResult
 - `app\s\[slug]\track-actions.ts` — trackWhatsAppClick, trackPhoneClick
 - `app\api\cron\renew-credits\route.ts` — GET
@@ -30,16 +31,16 @@
 - `app\api\vehicles\description\route.ts` — POST
 - `app\api\vehicles\upload\route.ts` — POST
 - `app\api\webhooks\asaas\route.ts` — POST
-- `app\platform\(auth)\forgot-password\actions.ts` — requestPasswordReset
-- _…and 8 more files_
+- _…and 9 more files_
 
-## Resend (8 files)
+## Resend (9 files)
 
 - `lib\resend\send-newsletter.ts` — sendNewsletterEmail, NewsletterRecipient
 - `lib\resend\send-lead-notification.ts` — sendLeadNotification
 - `lib\resend\send-payment-confirmed.ts` — sendPaymentConfirmedEmail
 - `lib\resend\send-plan-changed.ts` — sendPlanChangedEmail
 - `lib\resend\send-reset-password.ts` — sendResetPasswordEmail
+- `lib\resend\send-support-ticket.ts` — sendSupportTicket
 - `lib\resend\send-trial-expiring.ts` — sendTrialExpiringEmail
 - `lib\resend\send-verification-email.ts` — sendVerificationEmail
 - `lib\resend\send-welcome.ts` — sendWelcomeEmail

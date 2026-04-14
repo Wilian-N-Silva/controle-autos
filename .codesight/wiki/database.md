@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Schema shapes and field types extracted via AST. Read the actual schema source files before writing migrations or query logic.
 
-**drizzle** — 5 models
+**drizzle** — 6 models
 
 ### user
 
@@ -53,6 +53,15 @@ pk: `id` (uuid)
 - `identifier`: text _(required)_
 - `value`: text _(required)_
 - `expiresAt`: timestamp _(required)_
+
+### rate_limit
+
+pk: `id` (text)
+
+- `id`: text _(pk)_
+- `key`: text _(unique)_
+- `count`: integer
+- `lastRequest`: bigint
 
 ### two_factor
 

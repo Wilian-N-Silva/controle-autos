@@ -5,6 +5,7 @@ type SecurityEventName =
   | 'public_action_blocked'
   | 'domain_resolve_invalid_token'
   | 'domain_resolve_missing_internal_secret'
+  | 'admin_2fa_required'
 
 type OperationalEventName =
   | 'webhook_error'

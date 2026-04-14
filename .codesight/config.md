@@ -5,38 +5,39 @@
 - `ADMIN_EMAIL` **required** — db\seed.ts
 - `ADMIN_NAME` **required** — db\seed.ts
 - `ADMIN_PASSWORD` **required** — db\seed.ts
-- `API_PLACAS_ENDPOINT` **required** — .env.example
-- `API_PLACAS_KEY` **required** — .env.example
+- `API_PLACAS_ENDPOINT` (has default) — .env.local
+- `API_PLACAS_KEY` (has default) — .env.local
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
-- `API_PLACAS_USE_MOCK` **required** — .env.example
-- `ASAAS_API_KEY` **required** — .env.example
-- `ASAAS_SANDBOX` **required** — .env.example
-- `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
-- `BETTER_AUTH_SECRET` **required** — .env.example
-- `BETTER_AUTH_URL` **required** — .env.example
+- `API_PLACAS_USE_MOCK` (has default) — .env.local
+- `ASAAS_API_KEY` (has default) — .env.local
+- `ASAAS_SANDBOX` (has default) — .env.local
+- `ASAAS_WEBHOOK_TOKEN` (has default) — .env.local
+- `BETTER_AUTH_SECRET` (has default) — .env.local
+- `BETTER_AUTH_URL` (has default) — .env.local
 - `CI` **required** — playwright.config.ts
-- `CRON_SECRET` **required** — .env.example
-- `DATABASE_URL` **required** — .env.example
+- `CRON_SECRET` (has default) — .env.local
+- `DATABASE_URL` (has default) — .env.local
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
-- `NEXT_PUBLIC_APP_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.local
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
-- `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
-- `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.local
+- `NEXT_PUBLIC_SHORT_DOMAIN` (has default) — .env.local
 - `NODE_ENV` **required** — lib\env.ts
-- `OPENAI_API_KEY` **required** — .env.example
+- `OPENAI_API_KEY` (has default) — .env.local
 - `PLAYWRIGHT_BASE_URL` **required** — playwright.config.ts
 - `PLAYWRIGHT_SKIP_WEBSERVER` **required** — playwright.config.ts
-- `R2_ACCESS_KEY_ID` **required** — .env.example
-- `R2_ACCOUNT_ID` **required** — .env.example
-- `R2_BUCKET_NAME` **required** — .env.example
-- `R2_PUBLIC_URL` **required** — .env.example
-- `R2_SECRET_ACCESS_KEY` **required** — .env.example
-- `RESEND_API_KEY` **required** — .env.example
-- `RESEND_FROM_EMAIL` **required** — .env.example
-- `VERCEL_API_TOKEN` **required** — .env.example
-- `VERCEL_PROJECT_ID` **required** — .env.example
-- `VERCEL_TEAM_ID` **required** — .env.example
+- `R2_ACCESS_KEY_ID` (has default) — .env.local
+- `R2_ACCOUNT_ID` (has default) — .env.local
+- `R2_BUCKET_NAME` (has default) — .env.local
+- `R2_PUBLIC_URL` (has default) — .env.local
+- `R2_SECRET_ACCESS_KEY` (has default) — .env.local
+- `RESEND_API_KEY` (has default) — .env.local
+- `RESEND_FROM_EMAIL` (has default) — .env.local
+- `VERCEL_API_TOKEN` (has default) — .env.local
+- `VERCEL_OIDC_TOKEN` (has default) — .env.local
+- `VERCEL_PROJECT_ID` (has default) — .env.local
+- `VERCEL_TEAM_ID` (has default) — .env.local
 
 ## Config Files
 

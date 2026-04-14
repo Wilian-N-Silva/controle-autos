@@ -10,6 +10,7 @@ import DomainsSection from './domains-section'
 import BillingSection from './billing-section'
 import SettingsTabs from './settings-tabs'
 import TwoFactorSection from './2fa-section'
+import PasswordSection from './password-section'
 import type { SettingsTab } from './settings-tabs'
 import type { TenantConfig } from '@/types'
 
@@ -56,6 +57,7 @@ export default async function SettingsPage({ searchParams }: Props) {
       {activeTab === 'integracoes' && <TrackingTagsSection config={config} />}
       {activeTab === 'dominio' && <DomainsSection domains={domains} />}
       {activeTab === 'seguranca' && <TwoFactorSection />}
+      {activeTab === 'senha' && <PasswordSection />}
     </div>
   )
 }

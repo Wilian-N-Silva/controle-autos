@@ -7,6 +7,7 @@ import {
   BarChart3Icon,
   CircleQuestionMarkIcon,
   LayoutDashboardIcon,
+  LifeBuoyIcon,
   LogOutIcon,
   ReceiptTextIcon,
   SettingsIcon,
@@ -78,6 +79,14 @@ export default function Sidebar() {
             <CircleQuestionMarkIcon />
             Central de ajuda
           </a>
+          <Button
+            href="/support"
+            icon={<LifeBuoyIcon />}
+            variant="ghost"
+            align="left"
+          >
+            Suporte
+          </Button>
           <Button
             onClick={signOut}
             icon={<LogOutIcon />}

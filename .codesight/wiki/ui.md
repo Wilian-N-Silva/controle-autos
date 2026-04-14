@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**117 components** (react)
+**120 components** (react)
 
 ## Client Components
 
@@ -36,9 +36,11 @@
 - **TwoFactorSection** — `app\platform\(dashboard)\settings\2fa-section.tsx`
 - **BillingSection** — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
+- **PasswordSection** — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **SupportForm** — `app\platform\(dashboard)\support\support-form.tsx`
 - **VehicleWizard** — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
 - **VehicleListClient** — props: vehicles, tenantSlug, customDomain — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
 - **AiActionsClient** — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
@@ -89,6 +91,7 @@
 - **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
+- **SupportPage** — `app\platform\(dashboard)\support\page.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
 - **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`

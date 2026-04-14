@@ -26,6 +26,8 @@ const serverSchema = z.object({
 
   RESEND_FROM_EMAIL: z.string().default('onboarding@resend.dev'),
 
+  SUPPORT_EMAIL: z.string().default('suporte@controle.autos'),
+
   CRON_SECRET: isDev
     ? z.string().default('dev-cron-secret')
     : z.string().min(1, 'CRON_SECRET is required in production'),
