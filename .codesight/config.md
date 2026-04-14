@@ -2,6 +2,9 @@
 
 ## Environment Variables
 
+- `ADMIN_EMAIL` **required** — db\seed.ts
+- `ADMIN_NAME` **required** — db\seed.ts
+- `ADMIN_PASSWORD` **required** — db\seed.ts
 - `API_PLACAS_ENDPOINT` **required** — .env.example
 - `API_PLACAS_KEY` **required** — .env.example
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
@@ -11,6 +14,7 @@
 - `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
 - `BETTER_AUTH_SECRET` **required** — .env.example
 - `BETTER_AUTH_URL` **required** — .env.example
+- `CI` **required** — playwright.config.ts
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` **required** — .env.example
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
@@ -19,8 +23,10 @@
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
 - `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
-- `NODE_ENV` **required** — middleware.ts
+- `NODE_ENV` **required** — lib\env.ts
 - `OPENAI_API_KEY` **required** — .env.example
+- `PLAYWRIGHT_BASE_URL` **required** — playwright.config.ts
+- `PLAYWRIGHT_SKIP_WEBSERVER` **required** — playwright.config.ts
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
 - `R2_BUCKET_NAME` **required** — .env.example

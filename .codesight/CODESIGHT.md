@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 114 components | 81 lib files | 29 env vars | 5 middleware
-> **Token savings:** this file is ~9.200 tokens. Without it, AI exploration would cost ~79.400 tokens. **Saves ~70.200 tokens per conversation.**
-> **Last scanned:** 2026-04-13 14:23 — re-run after significant changes
+> 10 routes | 5 models | 117 components | 86 lib files | 35 env vars | 6 middleware | 20% test coverage
+> **Token savings:** this file is ~9.700 tokens. Without it, AI exploration would cost ~82.700 tokens. **Saves ~73.100 tokens per conversation.**
+> **Last scanned:** 2026-04-14 12:04 — re-run after significant changes
 
 ---
 
@@ -79,9 +79,11 @@
 - **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
 - **ArticlePage** — props: params — `app\(marketing)\ajuda\[categoria]\[slug]\page.tsx`
 - **RootLayout** — `app\(marketing)\layout.tsx`
+- **LegalPage** — props: params — `app\(marketing)\legal\[slug]\page.tsx`
 - **LandingPage** — `app\(marketing)\page.tsx`
 - **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
 - **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
+- **Footer** — `app\(marketing)\sections\footer\footer.tsx`
 - **FoundersSection** — `app\(marketing)\sections\founders\founders.tsx`
 - **LPHeader** — `app\(marketing)\sections\header\header.tsx`
 - **HelpSection** — `app\(marketing)\sections\help\help.tsx`
@@ -177,6 +179,7 @@
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **StorePage** — props: params — `app\s\[slug]\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
@@ -209,7 +212,7 @@
   - function getOnboardingState: () => void
   - function saveOnboardingStep: (step, data) => Promise<
   - function saveOptionalStep: (step, data) => Promise<
-  - function completeOnboarding: () => Promise<void>
+  - function completeOnboarding: (redirectTo) => Promise<void>
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
 - `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
@@ -285,11 +288,13 @@
   - _...2 more_
 - `app\s\[slug]\actions.ts`
   - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
   - function getPublicVehicles: (tenantId) => void
   - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
   - function createCustomer: (data) => void
@@ -347,6 +352,10 @@
   - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
   - const PLAN_LABELS: Record<PlanTier, string>
   - const UPSELL_PRICES
+- `lib\entitlements\storefront.ts`
+  - function getStorefrontStatus: (tenant) => StorefrontStatus
+  - function isStorefrontAvailable: (tenant) => boolean
+  - type StorefrontStatus
 - `lib\entitlements\trial.ts`
   - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
   - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
@@ -374,6 +383,11 @@
   - function getAllowedUploadTypes: (kind) => readonly string[]
   - function isSvgLogoUpload: (kind, contentType) => boolean
   - type UploadKind
+- `lib\legal\articles.ts`
+  - function getAllLegalArticles: () => LegalArticleMeta[]
+  - function getLegalArticle: (slug) => LegalArticle | null
+  - type LegalArticleMeta
+  - type LegalArticle
 - `lib\newsletter\unsubscribe-token.ts`
   - function generateUnsubscribeToken: (tenantId) => string
   - function verifyUnsubscribeToken: (token) => void
@@ -400,7 +414,7 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
-- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void
+- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void, function logOperationalEvent: (event, details) => void
 - `lib\security\domain.ts`
   - function normalizeDomain: (value) => string
   - function isValidDomain: (value) => boolean
@@ -429,6 +443,8 @@
   - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config
+- `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
+- `tests\e2e\helpers\db.ts` — function resetDatabase: () => void
 
 ---
 
@@ -436,6 +452,9 @@
 
 ## Environment Variables
 
+- `ADMIN_EMAIL` **required** — db\seed.ts
+- `ADMIN_NAME` **required** — db\seed.ts
+- `ADMIN_PASSWORD` **required** — db\seed.ts
 - `API_PLACAS_ENDPOINT` **required** — .env.example
 - `API_PLACAS_KEY` **required** — .env.example
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
@@ -445,6 +464,7 @@
 - `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
 - `BETTER_AUTH_SECRET` **required** — .env.example
 - `BETTER_AUTH_URL` **required** — .env.example
+- `CI` **required** — playwright.config.ts
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` **required** — .env.example
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
@@ -453,8 +473,10 @@
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
 - `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
-- `NODE_ENV` **required** — middleware.ts
+- `NODE_ENV` **required** — lib\env.ts
 - `OPENAI_API_KEY` **required** — .env.example
+- `PLAYWRIGHT_BASE_URL` **required** — playwright.config.ts
+- `PLAYWRIGHT_SKIP_WEBSERVER` **required** — playwright.config.ts
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
 - `R2_BUCKET_NAME` **required** — .env.example
@@ -495,6 +517,7 @@
 - auth-client — `lib\auth-client.ts`
 - auth — `lib\auth.ts`
 - middleware — `middleware.ts`
+- auth — `tests\e2e\helpers\auth.ts`
 
 ---
 
@@ -518,10 +541,10 @@
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
 - `app\s\[slug]\actions.ts` — imported by **3** files
+- `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
 - `db\schema\auth-schema.ts` — imported by **3** files
 - `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
 - `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
-- `app\(marketing)\sections\solutions\solution.types.ts` — imported by **2** files
 
 ## Import Map (who imports what)
 
@@ -535,6 +558,19 @@
 - `db\schema\enums.ts` ← `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `db\schema\tenant-domains.ts`
 - `app\platform\(dashboard)\leads\actions.ts` ← `app\components\lead-badge.tsx`, `app\platform\(dashboard)\leads\lead-detail-modal.tsx`, `app\platform\(dashboard)\leads\lead-row.tsx`, `app\platform\(dashboard)\leads\page.tsx`
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+
+---
+
+# Test Coverage
+
+> **20%** of routes and models are covered by tests
+> 1 test files found
+
+## Covered Models
+
+- user
+- session
+- verification
 
 ---
 

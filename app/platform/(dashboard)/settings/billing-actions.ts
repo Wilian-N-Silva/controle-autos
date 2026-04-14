@@ -14,6 +14,7 @@ import {
 } from '@/lib/asaas'
 import { PLAN_PRICES_BRL, PLAN_LABELS } from '@/lib/plans'
 import { eq, sql } from 'drizzle-orm'
+import { logOperationalEvent } from '@/lib/security/audit'
 import { revalidatePath } from 'next/cache'
 import type { PlanTier, BillingCycle } from '@/types'
 
@@ -95,16 +96,14 @@ export async function activateSubscription(data: {
     await db
       .update(tenants)
       .set({
-        planTier,
+        // Keep current planTier and trial fields intact until payment is confirmed.
+        // Store the intended plan so handlePaymentConfirmed() can activate it.
+        pendingPlanTier: planTier,
         billingCycle: data.billingCycle,
         asaasSubscriptionId: subscription.id,
         subscriptionStatus: 'pending',
         billingType: data.billingType,
         subscriptionNextDueDate: renewalDate,
-        // Clear trial fields
-        trialEndsAt: null,
-        trialGracePeriodEndsAt: null,
-        dataRetentionDeadline: null,
         updatedAt: sql`now()`,
       })
       .where(eq(tenants.id, tenant.id))
@@ -112,7 +111,10 @@ export async function activateSubscription(data: {
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
-    console.error('[billing] activateSubscription error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'activateSubscription',
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:
@@ -150,7 +152,10 @@ export async function cancelSubscriptionAction(): Promise<{
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
-    console.error('[billing] cancelSubscription error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'cancelSubscription',
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:
@@ -200,10 +205,12 @@ export async function reactivateSubscription(data: {
       .update(tenants)
       .set({
         asaasSubscriptionId: subscription.id,
-        planTier,
+        // Keep current planTier until payment is confirmed.
+        // Store the intended plan so handlePaymentConfirmed() can activate it.
+        pendingPlanTier: planTier,
         billingCycle: data.billingCycle,
         billingType: data.billingType,
-        cancelsAt: null,
+        subscriptionStatus: 'pending',
         subscriptionNextDueDate: new Date(subscription.nextDueDate),
         updatedAt: sql`now()`,
       })
@@ -212,7 +219,10 @@ export async function reactivateSubscription(data: {
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
-    console.error('[billing] reactivateSubscription error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'reactivateSubscription',
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:
@@ -345,7 +355,11 @@ export async function changePlanAction(data: {
       return { success: true, scheduled: true }
     }
   } catch (error) {
-    console.error('[billing] changePlan error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'changePlan',
+      targetPlan: data.planTier,
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:

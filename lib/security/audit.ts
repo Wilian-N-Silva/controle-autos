@@ -6,7 +6,17 @@ type SecurityEventName =
   | 'domain_resolve_invalid_token'
   | 'domain_resolve_missing_internal_secret'
 
-type SecurityEventDetails = Record<string, unknown>
+type OperationalEventName =
+  | 'webhook_error'
+  | 'webhook_tenant_not_found'
+  | 'cron_error'
+  | 'cron_completed'
+  | 'billing_error'
+  | 'email_error'
+  | 'upload_error'
+  | 'domain_error'
+
+type EventDetails = Record<string, unknown>
 
 function getClientIp(forwardedFor: string | null): string | null {
   if (!forwardedFor) return null
@@ -14,16 +24,21 @@ function getClientIp(forwardedFor: string | null): string | null {
 }
 
 async function getServerContext() {
-  const headerStore = await headers()
-  const cookieStore = await cookies()
+  try {
+    const headerStore = await headers()
+    const cookieStore = await cookies()
 
-  return {
-    host: headerStore.get('host'),
-    ip:
-      getClientIp(headerStore.get('x-forwarded-for')) ??
-      headerStore.get('x-real-ip'),
-    userAgent: headerStore.get('user-agent'),
-    sessionId: cookieStore.get('_ca_sid')?.value ?? null,
+    return {
+      host: headerStore.get('host'),
+      ip:
+        getClientIp(headerStore.get('x-forwarded-for')) ??
+        headerStore.get('x-real-ip'),
+      userAgent: headerStore.get('user-agent'),
+      sessionId: cookieStore.get('_ca_sid')?.value ?? null,
+    }
+  } catch {
+    // Called outside of request context (e.g. webhook handler)
+    return {}
   }
 }
 
@@ -40,18 +55,42 @@ function getRequestContext(request: NextRequest) {
 
 export async function logSecurityEvent(
   event: SecurityEventName,
-  details: SecurityEventDetails,
+  details: EventDetails,
   request?: NextRequest,
 ) {
   const context = request ? getRequestContext(request) : await getServerContext()
 
   console.warn(
-    '[security]',
     JSON.stringify({
+      _type: 'security',
       event,
       timestamp: new Date().toISOString(),
       ...context,
       ...details,
     }),
   )
+}
+
+/**
+ * Log operational events for production observability.
+ * Structured JSON for Vercel Logs / log drains.
+ */
+export function logOperationalEvent(
+  event: OperationalEventName,
+  details: EventDetails,
+) {
+  const level = event.endsWith('_error') ? 'error' : 'info'
+  const entry = JSON.stringify({
+    _type: 'ops',
+    event,
+    level,
+    timestamp: new Date().toISOString(),
+    ...details,
+  })
+
+  if (level === 'error') {
+    console.error(entry)
+  } else {
+    console.info(entry)
+  }
 }

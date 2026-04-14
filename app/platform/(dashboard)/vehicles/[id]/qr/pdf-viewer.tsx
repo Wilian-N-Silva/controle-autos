@@ -1,6 +1,5 @@
 'use client'
 
-import { useMemo } from 'react'
 import { Document, pdf } from '@react-pdf/renderer'
 import { templates } from './templates'
 import type { TemplateName, VehicleWithTenant } from './types'
@@ -14,13 +13,10 @@ type Props = {
 export default function PdfViewer({ vehicle, qrUrl, templateName }: Props) {
   const Template = templates[templateName].component
 
-  const doc = useMemo(
-    () => (
-      <Document>
-        <Template vehicle={vehicle} qrUrl={qrUrl} />
-      </Document>
-    ),
-    [vehicle, qrUrl, templateName],
+  const doc = (
+    <Document>
+      <Template vehicle={vehicle} qrUrl={qrUrl} />
+    </Document>
   )
 
   async function handleDownload() {

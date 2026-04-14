@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import {
   BookOpenIcon,
   CarIcon,
@@ -49,7 +50,7 @@ export default function HelpSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
           {articles.map((article) => (
-            <a
+            <Link
               key={article.href}
               href={article.href}
               className="group flex items-start gap-4 p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/8 hover:border-white/20 transition-colors"
@@ -63,18 +64,18 @@ export default function HelpSection() {
                 </h3>
                 <p className="text-sm text-white/50">{article.description}</p>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
 
-        <a
+        <Link
           href="/ajuda"
           className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium transition-colors"
         >
           <BookOpenIcon className="w-4 h-4" />
           Ver toda a Central de Ajuda
           <ArrowRightIcon className="w-4 h-4" />
-        </a>
+        </Link>
       </div>
     </section>
   )

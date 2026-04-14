@@ -10,6 +10,7 @@ import {
   isLikelyAutomatedLeadSubmission,
 } from '@/lib/security/public-abuse'
 import { logSecurityEvent } from '@/lib/security/audit'
+import { isStorefrontAvailable } from '@/lib/entitlements/storefront'
 import { createNotification } from '@/lib/notifications'
 import { sendLeadNotification } from '@/lib/resend/send-lead-notification'
 import { and, eq, inArray } from 'drizzle-orm'
@@ -31,7 +32,6 @@ type SubmitLeadInput = {
 export async function submitLead(input: SubmitLeadInput) {
   const tenant = await db.query.tenants.findFirst({
     where: eq(tenants.slug, input.slug),
-    columns: { id: true, isDemo: true },
   })
 
   if (!tenant) {
@@ -41,6 +41,11 @@ export async function submitLead(input: SubmitLeadInput) {
   // Block lead creation for demo stores
   if (tenant.isDemo) {
     return { success: true as const } // Silently succeed without saving
+  }
+
+  // Block leads for unavailable storefronts (expired trial, canceled subscription)
+  if (!isStorefrontAvailable(tenant)) {
+    return { success: false as const, errors: { form: ['Esta loja esta temporariamente indisponivel.'] } }
   }
 
   if (

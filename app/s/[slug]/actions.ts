@@ -3,11 +3,24 @@
 import { db } from '@/db'
 import { tenants, vehicles } from '@/db/schema'
 import { eq, and, inArray, desc } from 'drizzle-orm'
+import {
+  getStorefrontStatus,
+  type StorefrontStatus,
+} from '@/lib/entitlements/storefront'
 
 export async function getTenantBySlug(slug: string) {
   return db.query.tenants.findFirst({
     where: eq(tenants.slug, slug),
   })
+}
+
+export async function getTenantStorefrontStatus(
+  slug: string,
+): Promise<{ tenant: NonNullable<Awaited<ReturnType<typeof getTenantBySlug>>>; status: StorefrontStatus } | null> {
+  const tenant = await getTenantBySlug(slug)
+  if (!tenant) return null
+  const status = getStorefrontStatus(tenant)
+  return { tenant, status }
 }
 
 export async function getPublicVehicles(tenantId: string) {

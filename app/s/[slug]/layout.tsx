@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { Inter } from 'next/font/google'
-import { getTenantBySlug } from './actions'
+import { getTenantBySlug, getTenantStorefrontStatus } from './actions'
+import StoreUnavailable from './store-unavailable'
 import TrackingScripts from './tracking-scripts'
 import type { TenantConfig } from '@/types/tenant-config'
 import type { Metadata } from 'next'
@@ -46,9 +47,21 @@ export async function generateMetadata({
 
 export default async function TenantLayout({ children, params }: LayoutProps) {
   const { slug } = await params
-  const tenant = await getTenantBySlug(slug)
+  const result = await getTenantStorefrontStatus(slug)
 
-  if (!tenant) notFound()
+  if (!result) notFound()
+
+  const { tenant, status } = result
+
+  if (status === 'unavailable') {
+    return (
+      <html lang="pt-BR">
+        <body className={`${inter.className} min-h-screen bg-white text-gray-900`}>
+          <StoreUnavailable businessName={tenant.businessName} />
+        </body>
+      </html>
+    )
+  }
 
   const primaryColor = tenant.primaryColor || '#2563eb'
   const config = (tenant.config as TenantConfig) ?? {}

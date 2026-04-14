@@ -98,7 +98,7 @@ export default function NotificationDropdown() {
       })
     }
     if (notif.href) {
-      window.location.href = notif.href
+      window.location.assign(notif.href)
     }
     setOpen(false)
   }

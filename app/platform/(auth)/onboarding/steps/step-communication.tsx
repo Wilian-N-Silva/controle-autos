@@ -56,6 +56,7 @@ export default function StepCommunication({
       const timeout = setTimeout(() => checkAvailability(slug), 300)
       return () => clearTimeout(timeout)
     } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSlugAvailable(null)
     }
   }, [slug, checkAvailability])

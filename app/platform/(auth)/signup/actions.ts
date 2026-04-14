@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth'
 import { db } from '@/db'
 import { onboardingState } from '@/db/schema'
 import { validatePassword } from '@/lib/auth/password-validation'
+import { trackFunnelEvent } from '@/lib/analytics/funnel'
 
 export async function signup(formData: FormData) {
   const email = formData.get('email') as string
@@ -37,6 +38,8 @@ export async function signup(formData: FormData) {
     .insert(onboardingState)
     .values({ userId: result.user.id, currentStep: 1 })
     .onConflictDoNothing()
+
+  trackFunnelEvent('signup_completed', { userId: result.user.id })
 
   redirect('/onboarding')
 }

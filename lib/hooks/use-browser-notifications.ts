@@ -1,24 +1,41 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useCallback, useRef, useSyncExternalStore } from 'react'
 
 type BrowserNotificationState = 'default' | 'granted' | 'denied' | 'unsupported'
 
-export function useBrowserNotifications() {
-  const [permission, setPermission] = useState<BrowserNotificationState>('default')
+function getClientPermission(): BrowserNotificationState {
+  if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported'
+  return Notification.permission as BrowserNotificationState
+}
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !('Notification' in window)) {
-      setPermission('unsupported')
-      return
+function getServerPermission(): BrowserNotificationState {
+  return 'default'
+}
+
+export function useBrowserNotifications() {
+  const overrideRef = useRef<BrowserNotificationState | null>(null)
+  const listenersRef = useRef(new Set<() => void>())
+
+  const subscribe = useCallback((cb: () => void) => {
+    listenersRef.current.add(cb)
+    return () => {
+      listenersRef.current.delete(cb)
     }
-    setPermission(Notification.permission as BrowserNotificationState)
   }, [])
+
+  const getSnapshot = useCallback(
+    () => overrideRef.current ?? getClientPermission(),
+    [],
+  )
+
+  const permission = useSyncExternalStore(subscribe, getSnapshot, getServerPermission)
 
   const requestPermission = useCallback(async () => {
     if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported'
     const result = await Notification.requestPermission()
-    setPermission(result as BrowserNotificationState)
+    overrideRef.current = result as BrowserNotificationState
+    listenersRef.current.forEach((cb) => cb())
     return result
   }, [])
 

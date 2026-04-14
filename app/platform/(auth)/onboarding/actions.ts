@@ -9,6 +9,7 @@ import { profileSchema } from '@/lib/schemas/profile'
 import { redirect } from 'next/navigation'
 import { and, eq, sql } from 'drizzle-orm'
 import { PLAN_INITIAL_TOPUP_CREDITS } from '@/lib/credits/constants'
+import { trackFunnelEvent } from '@/lib/analytics/funnel'
 
 const RESERVED_SLUGS = new Set([
   'app',
@@ -309,7 +310,9 @@ export async function saveOptionalStep(
   return { success: true }
 }
 
-export async function completeOnboarding(): Promise<void> {
+export async function completeOnboarding(
+  redirectTo: '/vehicles' | '/vehicles/new' = '/vehicles',
+): Promise<void> {
   const session = await getSession()
 
   // Mark onboarding state as completed
@@ -329,6 +332,12 @@ export async function completeOnboarding(): Promise<void> {
       .update(tenants)
       .set({ onboardingCompletedAt: sql`now()`, updatedAt: sql`now()` })
       .where(eq(tenants.id, tenant.id))
+
+    trackFunnelEvent('onboarding_completed', {
+      userId: session.user.id,
+      tenantId: tenant.id,
+      tenantSlug: tenant.slug,
+    })
 
     // Send welcome email asynchronously
     const recipientEmail = tenant.email || session.user.email
@@ -351,7 +360,7 @@ export async function completeOnboarding(): Promise<void> {
     }
   }
 
-  redirect('/vehicles')
+  redirect(redirectTo)
 }
 
 export async function resetOnboardingForNewStore(): Promise<void> {

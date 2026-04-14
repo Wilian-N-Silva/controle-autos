@@ -23,6 +23,7 @@ export default function Modal({ open, onClose, title, children, size = 'md' }: M
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
   }, [])
 

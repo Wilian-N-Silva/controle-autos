@@ -16,7 +16,7 @@
   - function getOnboardingState: () => void
   - function saveOnboardingStep: (step, data) => Promise<
   - function saveOptionalStep: (step, data) => Promise<
-  - function completeOnboarding: () => Promise<void>
+  - function completeOnboarding: (redirectTo) => Promise<void>
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
 - `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
@@ -92,11 +92,13 @@
   - _...2 more_
 - `app\s\[slug]\actions.ts`
   - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
   - function getPublicVehicles: (tenantId) => void
   - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
   - function createCustomer: (data) => void
@@ -154,6 +156,10 @@
   - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
   - const PLAN_LABELS: Record<PlanTier, string>
   - const UPSELL_PRICES
+- `lib\entitlements\storefront.ts`
+  - function getStorefrontStatus: (tenant) => StorefrontStatus
+  - function isStorefrontAvailable: (tenant) => boolean
+  - type StorefrontStatus
 - `lib\entitlements\trial.ts`
   - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
   - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
@@ -181,6 +187,11 @@
   - function getAllowedUploadTypes: (kind) => readonly string[]
   - function isSvgLogoUpload: (kind, contentType) => boolean
   - type UploadKind
+- `lib\legal\articles.ts`
+  - function getAllLegalArticles: () => LegalArticleMeta[]
+  - function getLegalArticle: (slug) => LegalArticle | null
+  - type LegalArticleMeta
+  - type LegalArticle
 - `lib\newsletter\unsubscribe-token.ts`
   - function generateUnsubscribeToken: (tenantId) => string
   - function verifyUnsubscribeToken: (token) => void
@@ -207,7 +218,7 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
-- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void
+- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void, function logOperationalEvent: (event, details) => void
 - `lib\security\domain.ts`
   - function normalizeDomain: (value) => string
   - function isValidDomain: (value) => boolean
@@ -236,3 +247,5 @@
   - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config
+- `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
+- `tests\e2e\helpers\db.ts` — function resetDatabase: () => void

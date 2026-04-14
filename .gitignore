@@ -33,6 +33,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+!.env.test.example
 
 # vercel
 .vercel
@@ -44,3 +45,8 @@ next-env.d.ts
 /lib/mock/realdata/*
 /supabase
 /public/uploads/*
+
+# playwright
+/test-results
+/playwright-report
+/playwright/.cache
