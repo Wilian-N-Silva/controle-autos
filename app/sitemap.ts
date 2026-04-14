@@ -5,6 +5,8 @@ import { tenantDomains } from '@/db/schema/tenant-domains'
 import { eq, and, inArray } from 'drizzle-orm'
 import { buildStorefrontUrl } from '@/lib/tenant/public-url'
 
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allTenants = await db.query.tenants.findMany({
     where: eq(tenants.subscriptionStatus, 'active'),
