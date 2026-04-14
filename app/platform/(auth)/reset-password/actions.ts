@@ -29,7 +29,7 @@ export async function resetPassword(formData: FormData) {
       body: { token, newPassword: password },
     })
 
-    if (res?.status === false || (res as any)?.error) {
+    if (res?.status === false || (res as { error?: unknown })?.error) {
       return { error: 'O token expirou. Por favor, solicite um novo link.' }
     }
   } catch (err) {

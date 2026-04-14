@@ -44,8 +44,8 @@ export default function TwoFactorSection() {
       setQrImage(qrDataUrl)
       setBackupCodes(res.data.backupCodes)
       setStep('qr')
-    } catch (e: any) {
-      setError(e.message)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erro inesperado')
     } finally {
       setLoading(false)
     }
@@ -62,8 +62,8 @@ export default function TwoFactorSection() {
       }
       alert('Autenticação de 2 Fatores ativada com sucesso!')
       window.location.reload()
-    } catch (e: any) {
-      setError(e.message || 'Ocorreu um erro inesperado')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ocorreu um erro inesperado')
     } finally {
       setLoading(false)
     }
@@ -80,8 +80,8 @@ export default function TwoFactorSection() {
       }
       setStep('idle')
       window.location.reload()
-    } catch (e: any) {
-      setError(e.message)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erro inesperado')
     } finally {
       setLoading(false)
     }

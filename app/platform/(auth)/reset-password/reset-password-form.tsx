@@ -36,8 +36,9 @@ export default function ResetPasswordForm({ token }: { token: string }) {
       } else {
         setState({ success: true })
       }
-    } catch (err: any) {
-      setState({ error: err.message || 'Ocorreu um erro' })
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Ocorreu um erro'
+      setState({ error: message })
     } finally {
       setPending(false)
     }

@@ -19,15 +19,16 @@ export async function login(formData: FormData) {
       headers: await headers(),
       body: { email, password },
     })
-  } catch (err: any) {
-    if (err.message && err.message.toLowerCase().includes('verif')) {
-      return { 
-        error: 'Por favor, verifique seu email antes de fazer login.', 
+  } catch (err) {
+    const message = err instanceof Error ? err.message : ''
+    if (message.toLowerCase().includes('verif')) {
+      return {
+        error: 'Por favor, verifique seu email antes de fazer login.',
         verificationRequired: true,
-        email 
+        email,
       }
     }
-    return { error: err.message || 'Email ou senha incorretos' }
+    return { error: message || 'Email ou senha incorretos' }
   }
 
   if (!result?.user) {

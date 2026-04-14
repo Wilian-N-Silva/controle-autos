@@ -7,16 +7,17 @@ import { authClient } from '@/lib/auth-client'
 export default function VerifyEmailPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading')
-  const [errorMessage, setErrorMessage] = useState('')
+  const initialToken = searchParams.get('token')
+  const [status, setStatus] = useState<'loading' | 'success' | 'error'>(
+    initialToken ? 'loading' : 'error',
+  )
+  const [errorMessage, setErrorMessage] = useState(
+    initialToken ? '' : 'Token de verificação ausente na URL.',
+  )
 
   useEffect(() => {
     const token = searchParams.get('token')
-    if (!token) {
-      setStatus('error')
-      setErrorMessage('Token de verificação ausente na URL.')
-      return
-    }
+    if (!token) return
 
     authClient.verifyEmail({ query: { token } })
       .then((res) => {
