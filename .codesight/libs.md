@@ -233,7 +233,7 @@
 - `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
-- `lib\tenant\url-builder.ts` — function buildStorefrontUrl: (opts) => string
+- `lib\tenant\url-builder.ts` — function buildTenantHostname: (slug, rootDomain) => string, function buildStorefrontUrl: (opts) => string
 - `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
 - `lib\utils\vehicle.ts`
   - function generateShortCode: () => string

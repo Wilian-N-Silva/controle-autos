@@ -103,7 +103,7 @@
 ## Tenant (2 files)
 
 - `lib\tenant\public-url.ts` — getTenantCustomDomain, getStorefrontUrl
-- `lib\tenant\url-builder.ts` — buildStorefrontUrl
+- `lib\tenant\url-builder.ts` — buildTenantHostname, buildStorefrontUrl
 
 ## Tests (2 files)
 

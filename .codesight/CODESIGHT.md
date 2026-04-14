@@ -4,7 +4,7 @@
 
 > 10 routes | 6 models | 120 components | 88 lib files | 36 env vars | 6 middleware | 19% test coverage
 > **Token savings:** this file is ~9.800 tokens. Without it, AI exploration would cost ~84.800 tokens. **Saves ~74.900 tokens per conversation.**
-> **Last scanned:** 2026-04-14 16:32 — re-run after significant changes
+> **Last scanned:** 2026-04-14 16:47 — re-run after significant changes
 
 ---
 
@@ -438,7 +438,7 @@
 - `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
-- `lib\tenant\url-builder.ts` — function buildStorefrontUrl: (opts) => string
+- `lib\tenant\url-builder.ts` — function buildTenantHostname: (slug, rootDomain) => string, function buildStorefrontUrl: (opts) => string
 - `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
 - `lib\utils\vehicle.ts`
   - function generateShortCode: () => string

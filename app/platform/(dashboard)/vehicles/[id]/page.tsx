@@ -7,6 +7,7 @@ import VehicleDetailClient from './detail-client'
 import AiActionsClient from './ai-actions-client'
 import PhotoManager from './photo-manager'
 import { ExternalLinkIcon } from 'lucide-react'
+import { buildStorefrontUrl } from '@/lib/tenant/url-builder'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -60,9 +61,11 @@ export default async function VehicleDetailPage({ params }: Props) {
     getTenant(),
   ])
 
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
-  const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
-  const publicUrl = `${protocol}://${tenant.slug}.${rootDomain}/veiculo/${vehicle.slug}`
+  const publicUrl = buildStorefrontUrl({
+    customDomain: null,
+    slug: tenant.slug,
+    pathname: `/veiculo/${vehicle.slug}`,
+  })
   const details = (vehicle.details as string[]) ?? []
   const options = (vehicle.options as string[]) ?? []
   const badge = STATUS_BADGE[vehicle.status] ?? STATUS_BADGE.hidden
