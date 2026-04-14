@@ -41,3 +41,8 @@ jobs:
           BETTER_AUTH_URL: http://localhost:3000
           NEXT_PUBLIC_ROOT_DOMAIN: localhost:3000
           NEXT_PUBLIC_APP_DOMAIN: app.localhost:3000
+          RESEND_API_KEY: re_ci_placeholder
+          CRON_SECRET: ci-cron-secret-not-real
+          ASAAS_WEBHOOK_TOKEN: ci-asaas-webhook-token-not-real
+          INTERNAL_DOMAIN_RESOLVE_TOKEN: ci-internal-domain-token-not-real
+          NEWSLETTER_UNSUBSCRIBE_SECRET: ci-newsletter-secret-not-real
