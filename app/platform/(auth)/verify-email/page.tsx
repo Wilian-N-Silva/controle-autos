@@ -1,22 +1,39 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { authClient } from '@/lib/auth-client'
 
 export default function VerifyEmailPage() {
+  return (
+    <Suspense fallback={<VerifyEmailFallback />}>
+      <VerifyEmailContent />
+    </Suspense>
+  )
+}
+
+function VerifyEmailFallback() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6 text-center">
+      <div className="w-12 h-12 border-4 border-blue-600/30 border-t-blue-600 rounded-full animate-spin" />
+    </div>
+  )
+}
+
+function VerifyEmailContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading')
-  const [errorMessage, setErrorMessage] = useState('')
+  const initialToken = searchParams.get('token')
+  const [status, setStatus] = useState<'loading' | 'success' | 'error'>(
+    initialToken ? 'loading' : 'error',
+  )
+  const [errorMessage, setErrorMessage] = useState(
+    initialToken ? '' : 'Token de verificação ausente na URL.',
+  )
 
   useEffect(() => {
     const token = searchParams.get('token')
-    if (!token) {
-      setStatus('error')
-      setErrorMessage('Token de verificação ausente na URL.')
-      return
-    }
+    if (!token) return
 
     authClient.verifyEmail({ query: { token } })
       .then((res) => {

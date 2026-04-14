@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { nanoid } from 'nanoid'
 import { uploadToR2 } from '@/lib/r2/upload'
 import { optimizeImage } from '@/lib/images/optimize'
+import { logOperationalEvent } from '@/lib/security/audit'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_SIZE = 5 * 1024 * 1024 // 5MB
@@ -43,7 +44,20 @@ export async function POST(request: NextRequest) {
   const filename = `${nanoid(12)}.${optimized.ext}`
   const key = `profile/${session.user.id}/${filename}`
 
-  const url = await uploadToR2(key, optimized.buffer, optimized.contentType)
-
-  return NextResponse.json({ url })
+  try {
+    const url = await uploadToR2(key, optimized.buffer, optimized.contentType)
+    return NextResponse.json({ url })
+  } catch (error) {
+    logOperationalEvent('upload_error', {
+      scope: 'profile',
+      userId: session.user.id,
+      contentType: optimized.contentType,
+      size: optimized.buffer.length,
+      error: error instanceof Error ? error.message : String(error),
+    })
+    return NextResponse.json(
+      { error: 'Falha ao enviar arquivo. Tente novamente.' },
+      { status: 500 },
+    )
+  }
 }

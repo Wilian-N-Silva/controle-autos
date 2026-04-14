@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 6 models | 117 components | 83 lib files | 32 env vars | 5 middleware
-> **Token savings:** this file is ~9.500 tokens. Without it, AI exploration would cost ~81.700 tokens. **Saves ~72.200 tokens per conversation.**
-> **Last scanned:** 2026-04-14 03:05 — re-run after significant changes
+> 10 routes | 6 models | 117 components | 86 lib files | 36 env vars | 6 middleware | 19% test coverage
+> **Token savings:** this file is ~9.700 tokens. Without it, AI exploration would cost ~83.300 tokens. **Saves ~73.600 tokens per conversation.**
+> **Last scanned:** 2026-04-14 16:21 — re-run after significant changes
 
 ---
 
@@ -300,6 +300,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
   - function createCustomer: (data) => void
@@ -419,7 +420,7 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
-- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void
+- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void, function logOperationalEvent: (event, details) => void
 - `lib\security\domain.ts`
   - function normalizeDomain: (value) => string
   - function isValidDomain: (value) => boolean
@@ -448,6 +449,8 @@
   - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config
+- `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
+- `tests\e2e\helpers\db.ts` — function resetDatabase: () => void
 
 ---
 
@@ -458,35 +461,39 @@
 - `ADMIN_EMAIL` **required** — db\seed.ts
 - `ADMIN_NAME` **required** — db\seed.ts
 - `ADMIN_PASSWORD` **required** — db\seed.ts
-- `API_PLACAS_ENDPOINT` **required** — .env.example
-- `API_PLACAS_KEY` **required** — .env.example
+- `API_PLACAS_ENDPOINT` (has default) — .env.local
+- `API_PLACAS_KEY` (has default) — .env.local
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
-- `API_PLACAS_USE_MOCK` **required** — .env.example
-- `ASAAS_API_KEY` **required** — .env.example
-- `ASAAS_SANDBOX` **required** — .env.example
-- `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
-- `BETTER_AUTH_SECRET` **required** — .env.example
-- `BETTER_AUTH_URL` **required** — .env.example
-- `CRON_SECRET` **required** — .env.example
-- `DATABASE_URL` **required** — .env.example
+- `API_PLACAS_USE_MOCK` (has default) — .env.local
+- `ASAAS_API_KEY` (has default) — .env.local
+- `ASAAS_SANDBOX` (has default) — .env.local
+- `ASAAS_WEBHOOK_TOKEN` (has default) — .env.local
+- `BETTER_AUTH_SECRET` (has default) — .env.local
+- `BETTER_AUTH_URL` (has default) — .env.local
+- `CI` **required** — playwright.config.ts
+- `CRON_SECRET` (has default) — .env.local
+- `DATABASE_URL` (has default) — .env.local
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
-- `NEXT_PUBLIC_APP_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.local
 - `NEXT_PUBLIC_APP_URL` **required** — lib\auth-client.ts
-- `NEXT_PUBLIC_ROOT_DOMAIN` **required** — .env.example
-- `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
+- `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.local
+- `NEXT_PUBLIC_SHORT_DOMAIN` (has default) — .env.local
 - `NODE_ENV` **required** — lib\env.ts
-- `OPENAI_API_KEY` **required** — .env.example
-- `R2_ACCESS_KEY_ID` **required** — .env.example
-- `R2_ACCOUNT_ID` **required** — .env.example
-- `R2_BUCKET_NAME` **required** — .env.example
-- `R2_PUBLIC_URL` **required** — .env.example
-- `R2_SECRET_ACCESS_KEY` **required** — .env.example
-- `RESEND_API_KEY` **required** — .env.example
-- `RESEND_FROM_EMAIL` **required** — .env.example
-- `VERCEL_API_TOKEN` **required** — .env.example
-- `VERCEL_PROJECT_ID` **required** — .env.example
-- `VERCEL_TEAM_ID` **required** — .env.example
+- `OPENAI_API_KEY` (has default) — .env.local
+- `PLAYWRIGHT_BASE_URL` **required** — playwright.config.ts
+- `PLAYWRIGHT_SKIP_WEBSERVER` **required** — playwright.config.ts
+- `R2_ACCESS_KEY_ID` (has default) — .env.local
+- `R2_ACCOUNT_ID` (has default) — .env.local
+- `R2_BUCKET_NAME` (has default) — .env.local
+- `R2_PUBLIC_URL` (has default) — .env.local
+- `R2_SECRET_ACCESS_KEY` (has default) — .env.local
+- `RESEND_API_KEY` (has default) — .env.local
+- `RESEND_FROM_EMAIL` (has default) — .env.local
+- `VERCEL_API_TOKEN` (has default) — .env.local
+- `VERCEL_OIDC_TOKEN` (has default) — .env.local
+- `VERCEL_PROJECT_ID` (has default) — .env.local
+- `VERCEL_TEAM_ID` (has default) — .env.local
 
 ## Config Files
 
@@ -517,6 +524,7 @@
 - auth-client — `lib\auth-client.ts`
 - auth — `lib\auth.ts`
 - middleware — `middleware.ts`
+- auth — `tests\e2e\helpers\auth.ts`
 
 ---
 
@@ -557,6 +565,19 @@
 - `db\schema\enums.ts` ← `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `db\schema\tenant-domains.ts`
 - `app\platform\(dashboard)\leads\actions.ts` ← `app\components\lead-badge.tsx`, `app\platform\(dashboard)\leads\lead-detail-modal.tsx`, `app\platform\(dashboard)\leads\lead-row.tsx`, `app\platform\(dashboard)\leads\page.tsx`
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+
+---
+
+# Test Coverage
+
+> **19%** of routes and models are covered by tests
+> 1 test files found
+
+## Covered Models
+
+- user
+- session
+- verification
 
 ---
 

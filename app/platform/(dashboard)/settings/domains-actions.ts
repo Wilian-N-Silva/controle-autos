@@ -13,6 +13,7 @@ import {
   verifyDomainOnVercel,
   getDomainConfig,
 } from '@/lib/vercel/domains'
+import { logOperationalEvent } from '@/lib/security/audit'
 import type { TenantDomain } from '@/types'
 
 const DOMAIN_ENTITLEMENTS: Record<string, 'included' | 'addon' | 'locked'> = {
@@ -83,6 +84,11 @@ export async function addDomain(
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
+    logOperationalEvent('domain_error', {
+      action: 'addDomain',
+      domain,
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error: error instanceof Error ? error.message : 'Erro ao adicionar domínio',
@@ -127,6 +133,11 @@ export async function removeDomain(
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
+    logOperationalEvent('domain_error', {
+      action: 'removeDomain',
+      domainId,
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error: error instanceof Error ? error.message : 'Erro ao remover domínio',
@@ -220,6 +231,11 @@ export async function verifyDomain(domainId: string): Promise<VerifyResult> {
       dnsRecords,
     }
   } catch (error) {
+    logOperationalEvent('domain_error', {
+      action: 'verifyDomain',
+      domainId,
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       status: 'failed',

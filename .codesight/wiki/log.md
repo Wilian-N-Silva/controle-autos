@@ -2,30 +2,6 @@
 
 History of `npx codesight --wiki` runs. Capped at 20 entries.
 
-## [2026-04-11 14:33:50] scan | 10 routes, 4 models, 111 components → 6 articles
-
-## [2026-04-11 14:37:19] scan | 10 routes, 4 models, 111 components → 6 articles
-
-## [2026-04-11 14:52:22] scan | 10 routes, 4 models, 112 components → 6 articles
-
-## [2026-04-11 15:01:37] scan | 10 routes, 5 models, 114 components → 6 articles
-
-## [2026-04-11 15:55:58] scan | 10 routes, 5 models, 114 components → 6 articles
-
-## [2026-04-11 16:14:04] scan | 10 routes, 5 models, 114 components → 6 articles
-
-## [2026-04-11 16:33:26] scan | 10 routes, 5 models, 114 components → 6 articles
-
-## [2026-04-12 05:51:53] scan | 10 routes, 5 models, 114 components → 6 articles
-
-## [2026-04-12 06:10:11] scan | 10 routes, 5 models, 114 components → 6 articles
-
-## [2026-04-12 06:23:04] scan | 10 routes, 5 models, 114 components → 6 articles
-
-## [2026-04-13 13:29:40] scan | 10 routes, 5 models, 114 components → 7 articles
-
-## [2026-04-13 14:01:54] scan | 10 routes, 5 models, 114 components → 7 articles
-
 ## [2026-04-13 14:06:51] scan | 10 routes, 5 models, 114 components → 7 articles
 
 ## [2026-04-13 14:23:57] scan | 10 routes, 5 models, 114 components → 7 articles
@@ -40,4 +16,28 @@ History of `npx codesight --wiki` runs. Capped at 20 entries.
 
 ## [2026-04-13 21:02:45] scan | 10 routes, 5 models, 117 components → 7 articles
 
-## [2026-04-14 03:05:14] scan | 10 routes, 6 models, 117 components → 7 articles
+## [2026-04-14 01:39:20] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 02:16:51] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 02:32:34] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 02:43:18] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 02:52:25] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 11:29:47] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 11:40:53] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 11:43:21] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 11:46:51] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 11:50:28] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 11:54:24] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 12:04:33] scan | 10 routes, 5 models, 117 components → 7 articles
+
+## [2026-04-14 16:21:48] scan | 10 routes, 6 models, 117 components → 7 articles

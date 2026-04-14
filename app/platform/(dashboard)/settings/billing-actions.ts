@@ -14,6 +14,7 @@ import {
 } from '@/lib/asaas'
 import { PLAN_PRICES_BRL, PLAN_LABELS } from '@/lib/plans'
 import { eq, sql } from 'drizzle-orm'
+import { logOperationalEvent } from '@/lib/security/audit'
 import { revalidatePath } from 'next/cache'
 import type { PlanTier, BillingCycle } from '@/types'
 
@@ -110,7 +111,10 @@ export async function activateSubscription(data: {
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
-    console.error('[billing] activateSubscription error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'activateSubscription',
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:
@@ -148,7 +152,10 @@ export async function cancelSubscriptionAction(): Promise<{
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
-    console.error('[billing] cancelSubscription error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'cancelSubscription',
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:
@@ -212,7 +219,10 @@ export async function reactivateSubscription(data: {
     revalidatePath('/settings')
     return { success: true }
   } catch (error) {
-    console.error('[billing] reactivateSubscription error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'reactivateSubscription',
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:
@@ -345,7 +355,11 @@ export async function changePlanAction(data: {
       return { success: true, scheduled: true }
     }
   } catch (error) {
-    console.error('[billing] changePlan error:', error)
+    logOperationalEvent('billing_error', {
+      action: 'changePlan',
+      targetPlan: data.planTier,
+      error: error instanceof Error ? error.message : String(error),
+    })
     return {
       success: false,
       error:

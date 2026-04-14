@@ -16,7 +16,7 @@ export async function getTenantBySlug(slug: string) {
 
 export async function getTenantStorefrontStatus(
   slug: string,
-): Promise<{ tenant: Awaited<ReturnType<typeof getTenantBySlug>>; status: StorefrontStatus } | null> {
+): Promise<{ tenant: NonNullable<Awaited<ReturnType<typeof getTenantBySlug>>>; status: StorefrontStatus } | null> {
   const tenant = await getTenantBySlug(slug)
   if (!tenant) return null
   const status = getStorefrontStatus(tenant)

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import Link from 'next/link'
 import { authClient } from '@/lib/auth-client'
 import Button from '@/app/components/button'
 import { X, StoreIcon, PlusIcon, ArrowLeftIcon } from 'lucide-react'
@@ -116,13 +117,13 @@ export default function ProfileClient({
     <div className="flex items-center justify-center min-h-dvh p-6">
       <div className="w-full max-w-lg flex flex-col gap-8">
         {/* Back link */}
-        <a
+        <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white/70 transition-colors w-fit"
         >
           <ArrowLeftIcon className="w-4 h-4" />
           Voltar ao dashboard
-        </a>
+        </Link>
 
         {/* Profile form */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -232,7 +233,7 @@ export default function ProfileClient({
           ) : (
             <div className="flex flex-col gap-2">
               {stores.map((store) => (
-                <a
+                <Link
                   key={store.id}
                   href="/"
                   className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/8 border border-white/10 transition-colors"
@@ -255,7 +256,7 @@ export default function ProfileClient({
                   <span className="text-xs bg-white/10 px-2 py-0.5 rounded-full text-white/50">
                     {PLAN_LABELS[store.planTier] ?? store.planTier}
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
           )}

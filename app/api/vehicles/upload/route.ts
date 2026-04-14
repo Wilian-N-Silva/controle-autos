@@ -7,6 +7,7 @@ import { nanoid } from 'nanoid'
 import { uploadToR2 } from '@/lib/r2/upload'
 import { optimizeImage } from '@/lib/images/optimize'
 import { sanitizeLogoSvg } from '@/lib/images/sanitize-logo-svg'
+import { logOperationalEvent } from '@/lib/security/audit'
 import {
   getAllowedUploadTypes,
   isSvgLogoUpload,
@@ -87,7 +88,21 @@ export async function POST(request: NextRequest) {
   const filename = `${nanoid(12)}.${ext}`
   const key = `${tenant.slug}/${filename}`
 
-  const url = await uploadToR2(key, buffer, contentType)
-
-  return NextResponse.json({ url })
+  try {
+    const url = await uploadToR2(key, buffer, contentType)
+    return NextResponse.json({ url })
+  } catch (error) {
+    logOperationalEvent('upload_error', {
+      scope: 'vehicle',
+      tenantId: tenant.id,
+      kind,
+      contentType,
+      size: buffer.length,
+      error: error instanceof Error ? error.message : String(error),
+    })
+    return NextResponse.json(
+      { error: 'Falha ao enviar arquivo. Tente novamente.' },
+      { status: 500 },
+    )
+  }
 }

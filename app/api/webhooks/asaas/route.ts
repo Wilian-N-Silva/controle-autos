@@ -8,6 +8,7 @@ import {
   handlePaymentOverdue,
   handleSubscriptionDeleted,
 } from '@/lib/asaas'
+import { logOperationalEvent } from '@/lib/security/audit'
 import type { AsaasWebhookPayload } from '@/types'
 
 export async function POST(request: NextRequest) {
@@ -60,7 +61,12 @@ export async function POST(request: NextRequest) {
     await markEventProcessed(payload.id)
     return NextResponse.json({ status: 'ok' })
   } catch (error) {
-    console.error(`[webhook] Error handling ${payload.event}:`, error)
+    logOperationalEvent('webhook_error', {
+      eventType: payload.event,
+      eventId: payload.id,
+      error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+    })
     // Return 500 so Asaas retries the webhook
     return NextResponse.json({ error: 'Processing failed' }, { status: 500 })
   }

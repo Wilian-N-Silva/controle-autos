@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**83 library files** across 25 modules
+**86 library files** across 26 modules
 
 ## App (33 files)
 
@@ -56,7 +56,7 @@
 
 - `lib\security\domain.ts` — normalizeDomain, isValidDomain, isSafeCustomDomain
 - `lib\security\public-abuse.ts` — getPublicClientContext, enforcePublicActionRateLimit, isLikelyAutomatedLeadSubmission
-- `lib\security\audit.ts` — logSecurityEvent
+- `lib\security\audit.ts` — logSecurityEvent, logOperationalEvent
 - `lib\security\internal-token.ts` — isValidInternalToken
 - `lib\security\safe-json.ts` — serializeJsonForHtmlScript
 
@@ -79,6 +79,11 @@
 - `lib\images\optimize.ts` — optimizeImage
 - `lib\images\sanitize-logo-svg.ts` — sanitizeLogoSvg
 
+## Analytics (2 files)
+
+- `lib\analytics\funnel.ts` — trackFunnelEvent
+- `lib\analytics\track.ts` — track
+
 ## Asaas (2 files)
 
 - `lib\asaas\client.ts` — createCustomer, getCustomer, createSubscription, getSubscription, updateSubscription, cancelSubscription, …
@@ -99,9 +104,10 @@
 - `lib\tenant\public-url.ts` — getTenantCustomDomain, getStorefrontUrl
 - `lib\tenant\url-builder.ts` — buildStorefrontUrl
 
-## Analytics (1 files)
+## Tests (2 files)
 
-- `lib\analytics\track.ts` — track
+- `tests\e2e\helpers\auth.ts` — verifyUserEmail, findUserByEmail
+- `tests\e2e\helpers\db.ts` — resetDatabase
 
 ## Cache-brand-logo.ts (1 files)
 

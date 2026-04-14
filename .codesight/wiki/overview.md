@@ -6,7 +6,7 @@
 
 ## Scale
 
-10 API routes · 6 database models · 117 UI components · 83 library files · 5 middleware layers · 32 environment variables
+10 API routes · 6 database models · 117 UI components · 86 library files · 6 middleware layers · 36 environment variables
 
 ## Subsystems
 
@@ -17,7 +17,7 @@
 
 **UI:** 117 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 83 files — see [libraries.md](./libraries.md)
+**Libraries:** 86 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 
@@ -35,16 +35,14 @@ Changes to these files have the widest blast radius across the codebase:
 - `ADMIN_EMAIL` — `db\seed.ts`
 - `ADMIN_NAME` — `db\seed.ts`
 - `ADMIN_PASSWORD` — `db\seed.ts`
-- `API_PLACAS_ENDPOINT` — `.env.example`
-- `API_PLACAS_KEY` — `.env.example`
 - `API_PLACAS_LOGO_HOSTS` — `.env.example`
-- `API_PLACAS_USE_MOCK` — `.env.example`
-- `ASAAS_API_KEY` — `.env.example`
-- `ASAAS_SANDBOX` — `.env.example`
-- `ASAAS_WEBHOOK_TOKEN` — `.env.example`
-- `BETTER_AUTH_SECRET` — `.env.example`
-- `BETTER_AUTH_URL` — `.env.example`
-- _...20 more_
+- `CI` — `playwright.config.ts`
+- `INTERNAL_DOMAIN_RESOLVE_TOKEN` — `.env.example`
+- `NEWSLETTER_UNSUBSCRIBE_SECRET` — `.env.example`
+- `NEXT_PUBLIC_APP_URL` — `lib\auth-client.ts`
+- `NODE_ENV` — `lib\env.ts`
+- `PLAYWRIGHT_BASE_URL` — `playwright.config.ts`
+- `PLAYWRIGHT_SKIP_WEBSERVER` — `playwright.config.ts`
 
 ---
 _Back to [index.md](./index.md) · Generated 2026-04-14_

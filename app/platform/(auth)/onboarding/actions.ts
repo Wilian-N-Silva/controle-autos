@@ -9,6 +9,7 @@ import { profileSchema } from '@/lib/schemas/profile'
 import { redirect } from 'next/navigation'
 import { and, eq, sql } from 'drizzle-orm'
 import { PLAN_INITIAL_TOPUP_CREDITS } from '@/lib/credits/constants'
+import { trackFunnelEvent } from '@/lib/analytics/funnel'
 
 const RESERVED_SLUGS = new Set([
   'app',
@@ -331,6 +332,12 @@ export async function completeOnboarding(
       .update(tenants)
       .set({ onboardingCompletedAt: sql`now()`, updatedAt: sql`now()` })
       .where(eq(tenants.id, tenant.id))
+
+    trackFunnelEvent('onboarding_completed', {
+      userId: session.user.id,
+      tenantId: tenant.id,
+      tenantSlug: tenant.slug,
+    })
 
     // Send welcome email asynchronously
     const recipientEmail = tenant.email || session.user.email
