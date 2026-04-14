@@ -62,7 +62,14 @@ function LoginContent() {
         return
       }
 
-      // If no 2FA redirect, we are completely logged in
+      // Better Auth flags twoFactorRedirect on signIn when the account has 2FA
+      // enabled — the session is partial until TOTP is verified.
+      if ((res.data as { twoFactorRedirect?: boolean })?.twoFactorRedirect) {
+        setStep('2fa')
+        setPending(false)
+        return
+      }
+
       window.location.href = '/'
     } catch (err: unknown) {
       setState({ error: err instanceof Error ? err.message : 'Ocorreu um erro' })

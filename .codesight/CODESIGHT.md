@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 6 models | 117 components | 86 lib files | 36 env vars | 6 middleware | 19% test coverage
-> **Token savings:** this file is ~9.700 tokens. Without it, AI exploration would cost ~83.300 tokens. **Saves ~73.600 tokens per conversation.**
-> **Last scanned:** 2026-04-14 16:21 — re-run after significant changes
+> 10 routes | 6 models | 120 components | 88 lib files | 36 env vars | 6 middleware | 19% test coverage
+> **Token savings:** this file is ~9.800 tokens. Without it, AI exploration would cost ~84.800 tokens. **Saves ~74.900 tokens per conversation.**
+> **Last scanned:** 2026-04-14 16:29 — re-run after significant changes
 
 ---
 
@@ -140,9 +140,12 @@
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
+- **PasswordSection** [client] — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **SupportPage** — `app\platform\(dashboard)\support\page.tsx`
+- **SupportForm** [client] — `app\platform\(dashboard)\support\support-form.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
 - **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
 - **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
@@ -259,6 +262,7 @@
   - function removeDomain: (domainId) => Promise<
   - function verifyDomain: (domainId) => Promise<VerifyResult>
   - type VerifyResult
+- `app\platform\(dashboard)\support\actions.ts` — function submitSupportTicket: (_prev, formData) => Promise<SupportActionState>, type SupportActionState
 - `app\platform\(dashboard)\vehicles\actions-ai.ts`
   - function generateDescription: (vehicleId) => Promise<GenerateResult>
   - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
@@ -417,6 +421,7 @@
 - `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
 - `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
 - `lib\resend\send-reset-password.ts` — function sendResetPasswordEmail: (input) => Promise<
+- `lib\resend\send-support-ticket.ts` — function sendSupportTicket: (input) => Promise<
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
@@ -533,7 +538,7 @@
 ## Most Imported Files (change these carefully)
 
 - `db\schema\tenants.ts` — imported by **11** files
-- `lib\resend\client.ts` — imported by **8** files
+- `lib\resend\client.ts` — imported by **9** files
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
@@ -556,7 +561,7 @@
 ## Import Map (who imports what)
 
 - `db\schema\tenants.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\billing-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts` +6 more
-- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-reset-password.ts` +3 more
+- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-reset-password.ts` +4 more
 - `app\platform\(dashboard)\vehicles\actions.ts` ← `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`, `app\platform\(dashboard)\vehicles\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx` +2 more
 - `app\platform\(auth)\onboarding\actions.ts` ← `app\platform\(auth)\onboarding\steps\step-branding.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-context.tsx`, `app\platform\(auth)\onboarding\steps\step-profile.tsx` +1 more
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\index.ts` +1 more

@@ -6,7 +6,7 @@
 
 ## Scale
 
-10 API routes · 6 database models · 117 UI components · 86 library files · 6 middleware layers · 36 environment variables
+10 API routes · 6 database models · 120 UI components · 88 library files · 6 middleware layers · 36 environment variables
 
 ## Subsystems
 
@@ -15,16 +15,16 @@
 
 **Database:** drizzle, 6 models — see [database.md](./database.md)
 
-**UI:** 117 components (react) — see [ui.md](./ui.md)
+**UI:** 120 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 86 files — see [libraries.md](./libraries.md)
+**Libraries:** 88 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 
 Changes to these files have the widest blast radius across the codebase:
 
 - `db\schema\tenants.ts` — imported by **11** files
-- `lib\resend\client.ts` — imported by **8** files
+- `lib\resend\client.ts` — imported by **9** files
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
