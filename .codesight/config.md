@@ -14,6 +14,7 @@
 - `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
 - `BETTER_AUTH_SECRET` **required** — .env.example
 - `BETTER_AUTH_URL` **required** — .env.example
+- `CI` **required** — playwright.config.ts
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` **required** — .env.example
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
@@ -24,6 +25,8 @@
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts
 - `OPENAI_API_KEY` **required** — .env.example
+- `PLAYWRIGHT_BASE_URL` **required** — playwright.config.ts
+- `PLAYWRIGHT_SKIP_WEBSERVER` **required** — playwright.config.ts
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
 - `R2_BUCKET_NAME` **required** — .env.example

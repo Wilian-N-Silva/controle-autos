@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 117 components | 84 lib files | 32 env vars | 5 middleware
-> **Token savings:** this file is ~9.500 tokens. Without it, AI exploration would cost ~81.600 tokens. **Saves ~72.100 tokens per conversation.**
-> **Last scanned:** 2026-04-14 02:16 — re-run after significant changes
+> 10 routes | 5 models | 117 components | 85 lib files | 35 env vars | 5 middleware | 7% test coverage
+> **Token savings:** this file is ~9.600 tokens. Without it, AI exploration would cost ~82.200 tokens. **Saves ~72.600 tokens per conversation.**
+> **Last scanned:** 2026-04-14 02:32 — re-run after significant changes
 
 ---
 
@@ -443,6 +443,7 @@
   - _...2 more_
 - `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
 - `middleware.ts` — function middleware: (request) => void, const config
+- `tests\e2e\helpers\db.ts` — function resetDatabase: () => void
 
 ---
 
@@ -462,6 +463,7 @@
 - `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
 - `BETTER_AUTH_SECRET` **required** — .env.example
 - `BETTER_AUTH_URL` **required** — .env.example
+- `CI` **required** — playwright.config.ts
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` **required** — .env.example
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
@@ -472,6 +474,8 @@
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts
 - `OPENAI_API_KEY` **required** — .env.example
+- `PLAYWRIGHT_BASE_URL` **required** — playwright.config.ts
+- `PLAYWRIGHT_SKIP_WEBSERVER` **required** — playwright.config.ts
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
 - `R2_BUCKET_NAME` **required** — .env.example
@@ -552,6 +556,17 @@
 - `db\schema\enums.ts` ← `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `db\schema\tenant-domains.ts`
 - `app\platform\(dashboard)\leads\actions.ts` ← `app\components\lead-badge.tsx`, `app\platform\(dashboard)\leads\lead-detail-modal.tsx`, `app\platform\(dashboard)\leads\lead-row.tsx`, `app\platform\(dashboard)\leads\page.tsx`
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+
+---
+
+# Test Coverage
+
+> **7%** of routes and models are covered by tests
+> 1 test files found
+
+## Covered Models
+
+- user
 
 ---
 

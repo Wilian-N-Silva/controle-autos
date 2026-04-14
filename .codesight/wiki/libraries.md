@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**84 library files** across 25 modules
+**85 library files** across 26 modules
 
 ## App (33 files)
 
@@ -139,6 +139,10 @@
 ## Templates (1 files)
 
 - `lib\templates\post-template.ts` — renderPostTemplate
+
+## Tests (1 files)
+
+- `tests\e2e\helpers\db.ts` — resetDatabase
 
 ## Transform (1 files)
 
