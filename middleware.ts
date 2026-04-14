@@ -6,6 +6,15 @@ const COOKIE_MAX_AGE = 30 * 24 * 60 * 60 // 30 days
 const INTERNAL_DOMAIN_RESOLVE_TOKEN =
   process.env.INTERNAL_DOMAIN_RESOLVE_TOKEN ?? process.env.BETTER_AUTH_SECRET ?? ''
 
+// Surface at cold start so Vercel logs show whether edge middleware can read
+// the token. If both envs are missing here but the API route has them, the
+// /api/domains/resolve call will 401 with domain_resolve_invalid_token.
+if (!INTERNAL_DOMAIN_RESOLVE_TOKEN) {
+  console.error(
+    '[middleware] INTERNAL_DOMAIN_RESOLVE_TOKEN and BETTER_AUTH_SECRET are both unavailable — custom domain resolution will fail.',
+  )
+}
+
 function buildContentSecurityPolicy(request: NextRequest): string {
   const { pathname } = request.nextUrl
   const subdomain = extractSubdomain(request)
