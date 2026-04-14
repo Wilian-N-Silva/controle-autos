@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 120 UI components · 89 library files · 6 middleware layers · 36 environment variables
+11 API routes · 6 database models · 120 UI components · 89 library files · 6 middleware layers · 37 environment variables
 
 ## Subsystems
 
@@ -32,17 +32,16 @@ Changes to these files have the widest blast radius across the codebase:
 
 ## Required Environment Variables
 
-- `ADMIN_EMAIL` — `db\seed.ts`
-- `ADMIN_NAME` — `db\seed.ts`
-- `ADMIN_PASSWORD` — `db\seed.ts`
+- `ADMIN_EMAIL` — `.env.example`
+- `ADMIN_NAME` — `.env.example`
+- `ADMIN_PASSWORD` — `.env.example`
 - `API_PLACAS_LOGO_HOSTS` — `.env.example`
 - `CI` — `playwright.config.ts`
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` — `.env.example`
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` — `.env.example`
-- `NEXT_PUBLIC_APP_URL` — `lib\auth-client.ts`
 - `NODE_ENV` — `lib\env.ts`
-- `PLAYWRIGHT_BASE_URL` — `playwright.config.ts`
-- `PLAYWRIGHT_SKIP_WEBSERVER` — `playwright.config.ts`
+- `PLAYWRIGHT_BASE_URL` — `.env.example`
+- `PLAYWRIGHT_SKIP_WEBSERVER` — `.env.example`
 
 ---
 _Back to [index.md](./index.md) · Generated 2026-04-14_
