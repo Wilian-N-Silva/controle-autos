@@ -35,14 +35,32 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Minimal env vars to satisfy build validation
-          DATABASE_URL: postgres://placeholder:placeholder@localhost:5432/placeholder
-          BETTER_AUTH_SECRET: ci-build-secret-not-real
-          BETTER_AUTH_URL: http://localhost:3000
+          # Placeholder env vars to satisfy build-time validation and module init.
+          # Real secrets live in Vercel; CI only needs the schema to pass.
           NEXT_PUBLIC_ROOT_DOMAIN: localhost:3000
           NEXT_PUBLIC_APP_DOMAIN: app.localhost:3000
-          RESEND_API_KEY: re_ci_placeholder
-          CRON_SECRET: ci-cron-secret-not-real
-          ASAAS_WEBHOOK_TOKEN: ci-asaas-webhook-token-not-real
+          NEXT_PUBLIC_SHORT_DOMAIN: localhost:3000
+          DATABASE_URL: postgres://placeholder:placeholder@localhost:5432/placeholder
+          BETTER_AUTH_URL: http://localhost:3000
+          BETTER_AUTH_SECRET: ci-build-secret-not-real-please-ignore-32chars
           INTERNAL_DOMAIN_RESOLVE_TOKEN: ci-internal-domain-token-not-real
           NEWSLETTER_UNSUBSCRIBE_SECRET: ci-newsletter-secret-not-real
+          R2_ACCOUNT_ID: ci-placeholder
+          R2_ACCESS_KEY_ID: ci-placeholder
+          R2_SECRET_ACCESS_KEY: ci-placeholder
+          R2_BUCKET_NAME: ci-placeholder
+          R2_PUBLIC_URL: https://ci.placeholder.local
+          CRON_SECRET: ci-cron-secret-not-real
+          RESEND_API_KEY: re_ci_placeholder
+          RESEND_FROM_EMAIL: ci@placeholder.local
+          ASAAS_API_KEY: ci-asaas-key-not-real
+          ASAAS_SANDBOX: 'true'
+          ASAAS_WEBHOOK_TOKEN: ci-asaas-webhook-token-not-real
+          OPENAI_API_KEY: sk-ci-placeholder-not-real
+          API_PLACAS_ENDPOINT: https://ci.placeholder.local
+          API_PLACAS_KEY: ci-placeholder
+          API_PLACAS_USE_MOCK: 'true'
+          API_PLACAS_LOGO_HOSTS: ci.placeholder.local
+          VERCEL_API_TOKEN: ci-placeholder
+          VERCEL_PROJECT_ID: ci-placeholder
+          VERCEL_TEAM_ID: ci-placeholder
