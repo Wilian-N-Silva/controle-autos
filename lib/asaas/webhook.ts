@@ -2,7 +2,9 @@ import { db } from '@/db'
 import { billingEvents, tenants, creditLedger } from '@/db/schema'
 import { renewMonthlyCredits } from '@/lib/credits/renewal'
 import { createNotification } from '@/lib/notifications'
+import { trackFunnelEvent } from '@/lib/analytics/funnel'
 import { eq, sql } from 'drizzle-orm'
+import { logOperationalEvent } from '@/lib/security/audit'
 import type { AsaasWebhookPayload } from '@/types'
 
 export function verifyWebhookToken(token: string | null): boolean {
@@ -84,9 +86,11 @@ export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
 
   const tenant = await findTenantByPayment(payment)
   if (!tenant) {
-    console.error(
-      `[webhook] Tenant not found for Asaas customer ${payment.customer}`,
-    )
+    logOperationalEvent('webhook_tenant_not_found', {
+      asaasCustomerId: payment.customer,
+      externalReference: payment.externalReference,
+      eventId: payload.id,
+    })
     return
   }
 
@@ -150,6 +154,24 @@ export async function handlePaymentConfirmed(payload: AsaasWebhookPayload) {
       .where(eq(tenants.id, tenant.id))
 
     await renewMonthlyCredits(tenant.id, activePlanTier)
+
+    // Only fire funnel events on actual state transitions, not recurring payments
+    if (statusBefore !== 'active') {
+      trackFunnelEvent('subscription_activated', {
+        tenantId: tenant.id,
+        planTier: activePlanTier,
+        billingCycle: tenant.billingCycle,
+        statusBefore,
+      })
+
+      if (statusBefore === 'trialing' || statusBefore === 'pending') {
+        trackFunnelEvent('trial_converted', {
+          tenantId: tenant.id,
+          planTier: activePlanTier,
+          billingCycle: tenant.billingCycle,
+        })
+      }
+    }
   }
 
   // Update billing event with status transition

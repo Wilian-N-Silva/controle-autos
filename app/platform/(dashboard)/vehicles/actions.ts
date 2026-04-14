@@ -4,6 +4,7 @@ import { db } from '@/db'
 import { tenants, vehicles } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
 import { vehicleInsertSchema } from '@/lib/schemas/vehicle-insert'
+import { trackFunnelEvent } from '@/lib/analytics/funnel'
 import {
   generateShortCode,
   generateSlug,
@@ -49,6 +50,12 @@ export async function createVehicle(data: Partial<VehicleInsert>) {
       .update(tenants)
       .set({ firstVehicleRegistered: true, updatedAt: sql`now()` })
       .where(eq(tenants.id, tenant.id))
+
+    trackFunnelEvent('first_vehicle_registered', {
+      tenantId: tenant.id,
+      tenantSlug: tenant.slug,
+      vehicleId: vehicle.id,
+    })
   }
 
   revalidatePath('/vehicles')

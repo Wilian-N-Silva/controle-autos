@@ -3,6 +3,7 @@ import { db } from '@/db'
 import { tenants } from '@/db/schema'
 import { user } from '@/db/schema/auth-schema'
 import { sendTrialExpiringEmail } from '@/lib/resend/send-trial-expiring'
+import { logOperationalEvent } from '@/lib/security/audit'
 import { and, eq, between } from 'drizzle-orm'
 
 /**
@@ -72,11 +73,22 @@ export async function GET(request: NextRequest) {
       })
       sent++
     } catch (err) {
-      errors.push(
-        `${tenant.id}: ${err instanceof Error ? err.message : 'unknown'}`,
-      )
+      const msg = err instanceof Error ? err.message : 'unknown'
+      errors.push(`${tenant.id}: ${msg}`)
+      logOperationalEvent('email_error', {
+        template: 'trial_expiring',
+        tenantId: tenant.id,
+        error: msg,
+      })
     }
   }
+
+  logOperationalEvent('cron_completed', {
+    job: 'trial-expiring',
+    eligible: eligible.length,
+    sent,
+    errors: errors.length,
+  })
 
   return NextResponse.json({
     eligible: eligible.length,

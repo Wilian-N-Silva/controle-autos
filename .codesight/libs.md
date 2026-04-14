@@ -98,6 +98,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
   - function createCustomer: (data) => void
@@ -217,7 +218,7 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
-- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void
+- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void, function logOperationalEvent: (event, details) => void
 - `lib\security\domain.ts`
   - function normalizeDomain: (value) => string
   - function isValidDomain: (value) => boolean

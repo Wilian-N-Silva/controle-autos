@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 5 models | 117 components | 83 lib files | 32 env vars | 5 middleware
-> **Token savings:** this file is ~9.500 tokens. Without it, AI exploration would cost ~81.300 tokens. **Saves ~71.900 tokens per conversation.**
-> **Last scanned:** 2026-04-13 21:02 — re-run after significant changes
+> 10 routes | 5 models | 117 components | 84 lib files | 32 env vars | 5 middleware
+> **Token savings:** this file is ~9.500 tokens. Without it, AI exploration would cost ~81.600 tokens. **Saves ~72.100 tokens per conversation.**
+> **Last scanned:** 2026-04-14 02:16 — re-run after significant changes
 
 ---
 
@@ -294,6 +294,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
   - function createCustomer: (data) => void
@@ -413,7 +414,7 @@
 - `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
-- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void
+- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void, function logOperationalEvent: (event, details) => void
 - `lib\security\domain.ts`
   - function normalizeDomain: (value) => string
   - function isValidDomain: (value) => boolean

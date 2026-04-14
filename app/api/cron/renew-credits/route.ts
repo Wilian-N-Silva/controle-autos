@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { tenants } from '@/db/schema'
 import { renewMonthlyCredits } from '@/lib/credits'
+import { logOperationalEvent } from '@/lib/security/audit'
 import { and, eq, or, lt, isNull, inArray, sql } from 'drizzle-orm'
 import type { PlanTier } from '@/types'
 
@@ -62,9 +63,22 @@ export async function GET(request: NextRequest) {
 
       renewed++
     } catch (err) {
-      errors.push(`${tenant.id}: ${err instanceof Error ? err.message : 'unknown'}`)
+      const msg = err instanceof Error ? err.message : 'unknown'
+      errors.push(`${tenant.id}: ${msg}`)
+      logOperationalEvent('cron_error', {
+        job: 'renew-credits',
+        tenantId: tenant.id,
+        error: msg,
+      })
     }
   }
+
+  logOperationalEvent('cron_completed', {
+    job: 'renew-credits',
+    eligible: eligible.length,
+    renewed,
+    errors: errors.length,
+  })
 
   return NextResponse.json({
     eligible: eligible.length,
