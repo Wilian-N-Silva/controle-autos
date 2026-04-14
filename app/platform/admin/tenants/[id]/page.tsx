@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import TenantActions from './tenant-actions'
 import Link from 'next/link'
 import { ArrowLeftIcon, ExternalLinkIcon } from 'lucide-react'
+import { buildTenantHostname } from '@/lib/tenant/url-builder'
 
 export default async function TenantDetailPage(props: {
   params: Promise<{ id: string }>
@@ -21,7 +22,7 @@ export default async function TenantDetailPage(props: {
 
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
   const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
-  const storefrontUrl = `${protocol}://${tenant.slug}.${rootDomain}`
+  const storefrontUrl = `${protocol}://${buildTenantHostname(tenant.slug, rootDomain)}`
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl">

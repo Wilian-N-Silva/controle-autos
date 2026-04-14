@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { tenants, vehicles } from '@/db/schema'
+import { buildTenantHostname } from '@/lib/tenant/url-builder'
 import { eq, and, inArray, desc } from 'drizzle-orm'
 
 function escapeXml(str: string): string {
@@ -64,7 +65,7 @@ export async function GET(
 
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
   const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
-  const storeUrl = `${protocol}://${tenant.slug}.${rootDomain}`
+  const storeUrl = `${protocol}://${buildTenantHostname(tenant.slug, rootDomain)}`
 
   const vehicleNodes = items
     .map((v) => {

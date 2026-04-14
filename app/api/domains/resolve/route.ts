@@ -30,6 +30,14 @@ export async function GET(request: NextRequest) {
       {
         path: request.nextUrl.pathname,
         domain: request.nextUrl.searchParams.get('domain')?.trim().toLowerCase() ?? null,
+        // Lengths only — never log token values. Lets us diagnose whether the
+        // caller sent an empty string (common when edge middleware can't read
+        // process.env) vs a wrong value.
+        expectedLength: expectedToken.length,
+        receivedLength: internalToken.length,
+        expectedSource: process.env.INTERNAL_DOMAIN_RESOLVE_TOKEN
+          ? 'INTERNAL_DOMAIN_RESOLVE_TOKEN'
+          : 'BETTER_AUTH_SECRET_fallback',
       },
       request,
     )

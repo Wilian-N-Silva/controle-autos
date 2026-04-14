@@ -2,9 +2,9 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**88 library files** across 26 modules
+**89 library files** across 26 modules
 
-## App (34 files)
+## App (35 files)
 
 - `app\platform\(auth)\onboarding\actions.ts` — checkSlug, getOnboardingState, saveOnboardingStep, saveOptionalStep, completeOnboarding, resetOnboardingForNewStore, …
 - `app\platform\(dashboard)\vehicles\actions.ts` — createVehicle, updateVehicle, updateVehicleStatus, deleteVehicle, updateVehiclePhotos, getVehicles, …
@@ -24,14 +24,14 @@
 - `app\s\[slug]\track-actions.ts` — trackWhatsAppClick, trackPhoneClick
 - `app\api\cron\renew-credits\route.ts` — GET
 - `app\api\cron\trial-expiring\route.ts` — GET
+- `app\api\domains\canonical\route.ts` — GET
 - `app\api\domains\resolve\route.ts` — GET
 - `app\api\feed\[slug]\route.ts` — GET
 - `app\api\newsletter\unsubscribe\route.ts` — GET
 - `app\api\profile\upload\route.ts` — POST
 - `app\api\vehicles\description\route.ts` — POST
 - `app\api\vehicles\upload\route.ts` — POST
-- `app\api\webhooks\asaas\route.ts` — POST
-- _…and 9 more files_
+- _…and 10 more files_
 
 ## Resend (9 files)
 
@@ -103,7 +103,7 @@
 ## Tenant (2 files)
 
 - `lib\tenant\public-url.ts` — getTenantCustomDomain, getStorefrontUrl
-- `lib\tenant\url-builder.ts` — buildStorefrontUrl
+- `lib\tenant\url-builder.ts` — buildTenantHostname, buildStorefrontUrl
 
 ## Tests (2 files)
 

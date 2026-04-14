@@ -2,6 +2,7 @@
 
 - `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\domains\canonical\route.ts` — function GET: (request) => void
 - `app\api\domains\resolve\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
@@ -233,7 +234,7 @@
 - `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
-- `lib\tenant\url-builder.ts` — function buildStorefrontUrl: (opts) => string
+- `lib\tenant\url-builder.ts` — function buildTenantHostname: (slug, rootDomain) => string, function buildStorefrontUrl: (opts) => string
 - `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
 - `lib\utils\vehicle.ts`
   - function generateShortCode: () => string
