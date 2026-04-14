@@ -4,6 +4,8 @@ import {
   timestamp,
   boolean,
   index,
+  integer,
+  bigint,
   uuid,
 } from 'drizzle-orm/pg-core'
 
@@ -76,6 +78,13 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updated_at')
     .defaultNow()
     .$onUpdate(() => new Date()),
+})
+
+export const rateLimit = pgTable('rate_limit', {
+  id: text('id').primaryKey(),
+  key: text('key').unique(),
+  count: integer('count'),
+  lastRequest: bigint('last_request', { mode: 'number' }),
 })
 
 export const twoFactor = pgTable('two_factor', {

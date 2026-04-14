@@ -48,6 +48,19 @@ export const auth = betterAuth({
     `${protocol}://${rootDomain}`,
     `${protocol}://app.${rootDomain}`,
   ],
+  rateLimit: {
+    enabled: true,
+    storage: 'database',
+    window: 60,
+    max: 100,
+    customRules: {
+      '/sign-in/email': { window: 60, max: 5 },
+      '/sign-up/email': { window: 60, max: 5 },
+      '/forget-password': { window: 60, max: 3 },
+      '/reset-password': { window: 60, max: 5 },
+      '/two-factor/verify-totp': { window: 60, max: 5 },
+    },
+  },
   advanced: {
     database: {
       generateId: () => crypto.randomUUID(),
