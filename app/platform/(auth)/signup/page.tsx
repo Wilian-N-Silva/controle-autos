@@ -1,8 +1,8 @@
 'use client'
 
 import { useActionState, useState } from 'react'
-import { CheckIcon, CircleIcon } from 'lucide-react'
-import { signup } from './actions'
+import { CheckIcon, CircleIcon, MailIcon } from 'lucide-react'
+import { signup, type SignupState } from './actions'
 import Button from '@/app/components/button'
 import Link from 'next/link'
 import {
@@ -13,8 +13,8 @@ import {
 
 export default function SignupPage() {
   const [password, setPassword] = useState('')
-  const [state, formAction, pending] = useActionState(
-    async (_prev: { error: string } | null, formData: FormData) => {
+  const [state, formAction, pending] = useActionState<SignupState, FormData>(
+    async (_prev, formData) => {
       const result = await signup(formData)
       return result ?? null
     },
@@ -27,6 +27,34 @@ export default function SignupPage() {
   const inputClass =
     'bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500'
   const labelClass = 'text-sm text-white/60'
+
+  if (state && 'success' in state) {
+    return (
+      <div className="h-full flex flex-col justify-center items-center px-4">
+        <div className="w-full max-w-sm flex flex-col gap-6 text-center">
+          <div className="mx-auto w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center">
+            <MailIcon className="w-6 h-6 text-blue-400" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-semibold text-white">Confira seu email</h1>
+            <p className="text-white/60 text-sm mt-2">
+              Enviamos um link de confirmação para{' '}
+              <span className="text-white">{state.email}</span>. Confirme seu email para
+              acessar a plataforma.
+            </p>
+          </div>
+          <Link href="/login" className="w-full">
+            <Button type="button" className="w-full">
+              Ir para login
+            </Button>
+          </Link>
+          <p className="text-xs text-white/40">
+            Não recebeu? Verifique a caixa de spam.
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="h-full flex flex-col justify-center items-center px-4">
@@ -87,7 +115,7 @@ export default function SignupPage() {
             </ul>
           )}
 
-          {state?.error && (
+          {state && 'error' in state && (
             <p className="text-red-400 text-sm text-center">{state.error}</p>
           )}
 

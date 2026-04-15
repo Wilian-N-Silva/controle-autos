@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**120 components** (react)
+**121 components** (react)
 
 ## Client Components
 
@@ -48,6 +48,7 @@
 - **PhotoManager** — props: vehicleId, initialPhotos — `app\platform\(dashboard)\vehicles\[id]\photo-manager.tsx`
 - **PdfViewer** — props: vehicle, qrUrl, templateName — `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`
 - **QrPrintClient** — props: vehicle — `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`
+- **OnboardingModal** — `app\platform\(dashboard)\_components\onboarding-modal.tsx`
 - **AdminSidebar** — `app\platform\admin\admin-sidebar.tsx`
 - **NewsletterForm** — `app\platform\admin\newsletters\newsletter-form.tsx`
 - **TenantFilters** — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`

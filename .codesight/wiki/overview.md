@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 120 UI components · 90 library files · 6 middleware layers · 37 environment variables
+11 API routes · 6 database models · 121 UI components · 90 library files · 6 middleware layers · 36 environment variables
 
 ## Subsystems
 
@@ -15,7 +15,7 @@
 
 **Database:** drizzle, 6 models — see [database.md](./database.md)
 
-**UI:** 120 components (react) — see [ui.md](./ui.md)
+**UI:** 121 components (react) — see [ui.md](./ui.md)
 
 **Libraries:** 90 files — see [libraries.md](./libraries.md)
 
@@ -35,13 +35,16 @@ Changes to these files have the widest blast radius across the codebase:
 - `ADMIN_EMAIL` — `.env.example`
 - `ADMIN_NAME` — `.env.example`
 - `ADMIN_PASSWORD` — `.env.example`
+- `API_PLACAS_ENDPOINT` — `.env.example`
+- `API_PLACAS_KEY` — `.env.example`
 - `API_PLACAS_LOGO_HOSTS` — `.env.example`
+- `ASAAS_API_KEY` — `.env.example`
+- `ASAAS_WEBHOOK_TOKEN` — `.env.example`
+- `BETTER_AUTH_SECRET` — `.env.example`
 - `CI` — `playwright.config.ts`
+- `CRON_SECRET` — `.env.example`
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` — `.env.example`
-- `NEWSLETTER_UNSUBSCRIBE_SECRET` — `.env.example`
-- `NODE_ENV` — `lib\env.ts`
-- `PLAYWRIGHT_BASE_URL` — `.env.example`
-- `PLAYWRIGHT_SKIP_WEBSERVER` — `.env.example`
+- _...14 more_
 
 ---
 _Back to [index.md](./index.md) · Generated 2026-04-15_
