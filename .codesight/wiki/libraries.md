@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**89 library files** across 26 modules
+**90 library files** across 27 modules
 
 ## App (35 files)
 
@@ -113,6 +113,10 @@
 ## Cache-brand-logo.ts (1 files)
 
 - `lib\cache-brand-logo.ts` — cacheBrandLogo
+
+## Cnpj (1 files)
+
+- `lib\cnpj\index.ts` — normalizeCnpj, formatCnpjMask, isValidCnpj, hasValidCnpjShape, isAlphanumericCnpj
 
 ## Hooks (1 files)
 

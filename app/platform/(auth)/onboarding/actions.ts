@@ -10,6 +10,7 @@ import { redirect } from 'next/navigation'
 import { and, eq, sql } from 'drizzle-orm'
 import { PLAN_INITIAL_TOPUP_CREDITS } from '@/lib/credits/constants'
 import { trackFunnelEvent } from '@/lib/analytics/funnel'
+import { isValidCnpj, normalizeCnpj } from '@/lib/cnpj'
 
 const RESERVED_SLUGS = new Set([
   'app',
@@ -148,8 +149,8 @@ export async function saveOnboardingStep(
   if (step === 2) {
     if (!data.businessName?.trim()) return { success: false, error: 'Nome da unidade é obrigatório' }
 
-    const cnpjDigits = data.documentCnpj?.replace(/\D/g, '') ?? ''
-    if (cnpjDigits.length !== 14) return { success: false, error: 'CNPJ deve ter 14 dígitos' }
+    const normalizedCnpj = data.documentCnpj ? normalizeCnpj(data.documentCnpj) : ''
+    if (!isValidCnpj(normalizedCnpj)) return { success: false, error: 'CNPJ inválido' }
 
     if (!data.addressCep?.trim()) return { success: false, error: 'CEP é obrigatório' }
     if (!data.addressStreet?.trim()) return { success: false, error: 'Rua é obrigatória' }
@@ -189,7 +190,7 @@ export async function saveOnboardingStep(
         ownerId: session.user.id,
         slug,
         businessName: (mergedData.businessName ?? '').trim(),
-        documentCnpj: mergedData.documentCnpj?.replace(/\D/g, '') || null,
+        documentCnpj: mergedData.documentCnpj ? normalizeCnpj(mergedData.documentCnpj) : null,
         phoneWhatsapp: data.unitWhatsapp?.trim() || mergedData.userWhatsapp || null,
         email: data.unitEmail?.trim() || session.user.email || null,
         addressCep: mergedData.addressCep?.trim() || null,

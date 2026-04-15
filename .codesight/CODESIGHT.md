@@ -334,6 +334,12 @@
   - const PASSWORD_RULES: readonly PasswordRule[]
 - `lib\auth\require-admin.ts` — function requireAdmin: () => void
 - `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
+- `lib\cnpj\index.ts`
+  - function normalizeCnpj: (input) => string
+  - function formatCnpjMask: (input) => string
+  - function isValidCnpj: (input) => boolean
+  - function hasValidCnpjShape: (input) => boolean
+  - function isAlphanumericCnpj: (input) => boolean
 - `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
 - `lib\credits\client.ts` — function refreshCreditBadge: () => void, const CREDIT_UPDATE_EVENT
 - `lib\credits\debit.ts` — function debitCredits: (tenantId, operationType, cost, description) => Promise<DebitResult>

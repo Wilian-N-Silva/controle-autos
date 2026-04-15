@@ -7,6 +7,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { revalidatePath } from 'next/cache'
 import { PLAN_ENTITLEMENTS } from '@/lib/entitlements/plans'
 import type { PlanTier } from '@/types'
+import { normalizeCnpj } from '@/lib/cnpj'
 
 // ── List tenants ──
 
@@ -38,11 +39,12 @@ export async function listTenants(opts: {
 
   if (search) {
     const pattern = `%${search}%`
+    const cnpjPattern = `%${normalizeCnpj(search)}%`
     conditions.push(
       or(
         ilike(tenants.businessName, pattern),
         ilike(tenants.slug, pattern),
-        ilike(tenants.documentCnpj, pattern),
+        ilike(tenants.documentCnpj, cnpjPattern),
         ilike(user.email, pattern),
       ),
     )
