@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 120 UI components · 89 library files · 6 middleware layers · 37 environment variables
+11 API routes · 6 database models · 120 UI components · 90 library files · 6 middleware layers · 37 environment variables
 
 ## Subsystems
 
@@ -17,7 +17,7 @@
 
 **UI:** 120 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 89 files — see [libraries.md](./libraries.md)
+**Libraries:** 90 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 
@@ -44,4 +44,4 @@ Changes to these files have the widest blast radius across the codebase:
 - `PLAYWRIGHT_SKIP_WEBSERVER` — `.env.example`
 
 ---
-_Back to [index.md](./index.md) · Generated 2026-04-14_
+_Back to [index.md](./index.md) · Generated 2026-04-15_

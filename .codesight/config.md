@@ -51,8 +51,8 @@
 
 - better-auth: ^1.5.6
 - drizzle-orm: ^0.45.2
-- next: 16.1.4
+- next: ^16.2.3
 - openai: ^6.33.0
-- react: 19.2.3
+- react: ^19.2.5
 - resend: ^6.10.0
 - zod: ^4.3.6
