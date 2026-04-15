@@ -44,4 +44,4 @@ Changes to these files have the widest blast radius across the codebase:
 - `PLAYWRIGHT_SKIP_WEBSERVER` — `.env.example`
 
 ---
-_Back to [index.md](./index.md) · Generated 2026-04-14_
+_Back to [index.md](./index.md) · Generated 2026-04-15_
