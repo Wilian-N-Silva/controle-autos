@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 120 components | 89 lib files | 37 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~9.900 tokens. Without it, AI exploration would cost ~85.700 tokens. **Saves ~75.800 tokens per conversation.**
-> **Last scanned:** 2026-04-14 17:31 — re-run after significant changes
+> 11 routes | 6 models | 120 components | 90 lib files | 37 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~10.000 tokens. Without it, AI exploration would cost ~85.900 tokens. **Saves ~76.000 tokens per conversation.**
+> **Last scanned:** 2026-04-15 16:45 — re-run after significant changes
 
 ---
 
@@ -334,6 +334,12 @@
   - const PASSWORD_RULES: readonly PasswordRule[]
 - `lib\auth\require-admin.ts` — function requireAdmin: () => void
 - `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
+- `lib\cnpj\index.ts`
+  - function normalizeCnpj: (input) => string
+  - function formatCnpjMask: (input) => string
+  - function isValidCnpj: (input) => boolean
+  - function hasValidCnpjShape: (input) => boolean
+  - function isAlphanumericCnpj: (input) => boolean
 - `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
 - `lib\credits\client.ts` — function refreshCreditBadge: () => void, const CREDIT_UPDATE_EVENT
 - `lib\credits\debit.ts` — function debitCredits: (tenantId, operationType, cost, description) => Promise<DebitResult>
@@ -514,9 +520,9 @@
 
 - better-auth: ^1.5.6
 - drizzle-orm: ^0.45.2
-- next: 16.1.4
+- next: ^16.2.3
 - openai: ^6.33.0
-- react: 19.2.3
+- react: ^19.2.5
 - resend: ^6.10.0
 - zod: ^4.3.6
 

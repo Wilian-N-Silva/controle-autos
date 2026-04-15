@@ -3,15 +3,7 @@
 import { useState } from 'react'
 import Button from '@/app/components/button'
 import type { OnboardingData } from '../actions'
-
-function formatCnpj(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 14)
-  if (digits.length <= 2) return digits
-  if (digits.length <= 5) return `${digits.slice(0, 2)}.${digits.slice(2)}`
-  if (digits.length <= 8) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5)}`
-  if (digits.length <= 12) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8)}`
-  return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`
-}
+import { formatCnpjMask, isValidCnpj, normalizeCnpj } from '@/lib/cnpj'
 
 function formatCep(value: string): string {
   const digits = value.replace(/\D/g, '').slice(0, 8)
@@ -28,7 +20,7 @@ export default function StepStore({
 }) {
   const [businessName, setBusinessName] = useState(data.businessName ?? '')
   const [documentCnpj, setDocumentCnpj] = useState(
-    data.documentCnpj ? formatCnpj(data.documentCnpj) : '',
+    data.documentCnpj ? formatCnpjMask(data.documentCnpj) : '',
   )
   const [addressCep, setAddressCep] = useState(data.addressCep ?? '')
   const [addressStreet, setAddressStreet] = useState(data.addressStreet ?? '')
@@ -66,16 +58,16 @@ export default function StepStore({
     setLoading(true)
     setError(null)
 
-    const cnpjDigits = documentCnpj.replace(/\D/g, '')
-    if (cnpjDigits.length !== 14) {
-      setError('CNPJ deve ter 14 dígitos')
+    const normalizedCnpj = normalizeCnpj(documentCnpj)
+    if (!isValidCnpj(normalizedCnpj)) {
+      setError('CNPJ inválido')
       setLoading(false)
       return
     }
 
     const result = await onNext({
       businessName,
-      documentCnpj: cnpjDigits,
+      documentCnpj: normalizedCnpj,
       addressCep: addressCep.replace(/\D/g, '') || undefined,
       addressStreet: addressStreet.trim() || undefined,
       addressNumber: addressNumber.trim() || undefined,
@@ -124,7 +116,7 @@ export default function StepStore({
             id="documentCnpj"
             type="text"
             value={documentCnpj}
-            onChange={(e) => setDocumentCnpj(formatCnpj(e.target.value))}
+            onChange={(e) => setDocumentCnpj(formatCnpjMask(e.target.value))}
             placeholder="00.000.000/0000-00"
             className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm focus:outline-none focus:border-blue-500"
             required

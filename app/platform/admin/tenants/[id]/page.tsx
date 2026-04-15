@@ -4,6 +4,7 @@ import TenantActions from './tenant-actions'
 import Link from 'next/link'
 import { ArrowLeftIcon, ExternalLinkIcon } from 'lucide-react'
 import { buildTenantHostname } from '@/lib/tenant/url-builder'
+import { formatCnpjMask } from '@/lib/cnpj'
 
 export default async function TenantDetailPage(props: {
   params: Promise<{ id: string }>
@@ -49,7 +50,7 @@ export default async function TenantDetailPage(props: {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <InfoCard title="Cadastro">
           <InfoRow label="Nome fantasia" value={tenant.businessName} />
-          <InfoRow label="CNPJ" value={tenant.documentCnpj || '—'} />
+          <InfoRow label="CNPJ" value={tenant.documentCnpj ? formatCnpjMask(tenant.documentCnpj) : '—'} />
           <InfoRow label="Slug" value={tenant.slug} />
           <InfoRow label="Dono" value={`${ownerName} (${ownerEmail})`} />
           <InfoRow label="WhatsApp" value={tenant.phoneWhatsapp || '—'} />
