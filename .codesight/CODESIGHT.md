@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 120 components | 90 lib files | 37 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~10.000 tokens. Without it, AI exploration would cost ~85.900 tokens. **Saves ~76.000 tokens per conversation.**
-> **Last scanned:** 2026-04-15 16:45 — re-run after significant changes
+> 11 routes | 6 models | 120 components | 89 lib files | 37 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~9.900 tokens. Without it, AI exploration would cost ~85.700 tokens. **Saves ~75.800 tokens per conversation.**
+> **Last scanned:** 2026-04-15 16:49 — re-run after significant changes
 
 ---
 
