@@ -18,6 +18,7 @@
 - `app\s\[slug]\actions.ts` — getTenantBySlug, getTenantStorefrontStatus, getPublicVehicles, getPublicVehicleBySlug
 - `app\platform\(dashboard)\notification-actions.ts` — fetchNotifications, readNotification, readAllNotifications
 - `app\platform\admin\newsletters\actions.ts` — sendNewsletter, getNewsletterHistory, AudienceFilter
+- `app\platform\(auth)\signup\actions.ts` — signup, SignupState
 - `app\platform\(dashboard)\settings\actions.ts` — updateProfile, updateTrackingTags
 - `app\platform\(dashboard)\support\actions.ts` — submitSupportTicket, SupportActionState
 - `app\platform\(dashboard)\vehicles\actions-plate.ts` — lookupPlate, LookupPlateResult
@@ -30,7 +31,6 @@
 - `app\api\newsletter\unsubscribe\route.ts` — GET
 - `app\api\profile\upload\route.ts` — POST
 - `app\api\vehicles\description\route.ts` — POST
-- `app\api\vehicles\upload\route.ts` — POST
 - _…and 10 more files_
 
 ## Resend (9 files)

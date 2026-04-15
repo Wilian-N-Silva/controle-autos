@@ -21,7 +21,7 @@
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
 - `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
-- `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
+- `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => Promise<SignupState>, type SignupState
 - `app\platform\(dashboard)\actions.ts` — function signOut: () => void
 - `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>
 - `app\platform\(dashboard)\credits\actions.ts`

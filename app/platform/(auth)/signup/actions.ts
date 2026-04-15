@@ -1,13 +1,17 @@
 'use server'
 
-import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
 import { db } from '@/db'
 import { onboardingState } from '@/db/schema'
 import { validatePassword } from '@/lib/auth/password-validation'
 import { trackFunnelEvent } from '@/lib/analytics/funnel'
 
-export async function signup(formData: FormData) {
+export type SignupState =
+  | { error: string }
+  | { success: true; email: string }
+  | null
+
+export async function signup(formData: FormData): Promise<SignupState> {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
 
@@ -33,7 +37,6 @@ export async function signup(formData: FormData) {
     return { error: 'Não foi possível criar a conta.' }
   }
 
-  // Create onboarding state for the new user (starts at step 1)
   await db
     .insert(onboardingState)
     .values({ userId: result.user.id, currentStep: 1 })
@@ -41,5 +44,5 @@ export async function signup(formData: FormData) {
 
   trackFunnelEvent('signup_completed', { userId: result.user.id })
 
-  redirect('/onboarding')
+  return { success: true, email }
 }

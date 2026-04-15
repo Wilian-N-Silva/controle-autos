@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 120 components | 89 lib files | 37 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~9.900 tokens. Without it, AI exploration would cost ~85.700 tokens. **Saves ~75.800 tokens per conversation.**
-> **Last scanned:** 2026-04-15 16:49 — re-run after significant changes
+> 11 routes | 6 models | 121 components | 90 lib files | 36 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~10.000 tokens. Without it, AI exploration would cost ~86.100 tokens. **Saves ~76.100 tokens per conversation.**
+> **Last scanned:** 2026-04-15 22:11 — re-run after significant changes
 
 ---
 
@@ -172,6 +172,7 @@
 - **Classico** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`
 - **Etiqueta** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+- **OnboardingModal** [client] — `app\platform\(dashboard)\_components\onboarding-modal.tsx`
 - **AdminSidebar** [client] — `app\platform\admin\admin-sidebar.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
@@ -227,7 +228,7 @@
   - function resetOnboardingForNewStore: () => Promise<void>
   - _...2 more_
 - `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
-- `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => void
+- `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => Promise<SignupState>, type SignupState
 - `app\platform\(dashboard)\actions.ts` — function signOut: () => void
 - `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>
 - `app\platform\(dashboard)\credits\actions.ts`
@@ -474,40 +475,39 @@
 - `ADMIN_EMAIL` **required** — .env.example
 - `ADMIN_NAME` **required** — .env.example
 - `ADMIN_PASSWORD` **required** — .env.example
-- `API_PLACAS_ENDPOINT` (has default) — .env.local
-- `API_PLACAS_KEY` (has default) — .env.local
+- `API_PLACAS_ENDPOINT` **required** — .env.example
+- `API_PLACAS_KEY` **required** — .env.example
 - `API_PLACAS_LOGO_HOSTS` **required** — .env.example
-- `API_PLACAS_USE_MOCK` (has default) — .env.local
-- `ASAAS_API_KEY` (has default) — .env.local
-- `ASAAS_SANDBOX` (has default) — .env.local
-- `ASAAS_WEBHOOK_TOKEN` (has default) — .env.local
-- `BETTER_AUTH_SECRET` (has default) — .env.local
-- `BETTER_AUTH_URL` (has default) — .env.local
+- `API_PLACAS_USE_MOCK` (has default) — .env.example
+- `ASAAS_API_KEY` **required** — .env.example
+- `ASAAS_SANDBOX` (has default) — .env.example
+- `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
+- `BETTER_AUTH_SECRET` **required** — .env.example
+- `BETTER_AUTH_URL` (has default) — .env.example
 - `CI` **required** — playwright.config.ts
-- `CRON_SECRET` (has default) — .env.local
-- `DATABASE_URL` (has default) — .env.local
+- `CRON_SECRET` **required** — .env.example
+- `DATABASE_URL` (has default) — .env.example
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
-- `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.local
+- `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_APP_URL` (has default) — .env.example
-- `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.local
-- `NEXT_PUBLIC_SHORT_DOMAIN` (has default) — .env.local
+- `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.example
+- `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts
-- `OPENAI_API_KEY` (has default) — .env.local
+- `OPENAI_API_KEY` (has default) — .env
 - `PLAYWRIGHT_BASE_URL` **required** — .env.example
 - `PLAYWRIGHT_SKIP_WEBSERVER` **required** — .env.example
-- `R2_ACCESS_KEY_ID` (has default) — .env.local
-- `R2_ACCOUNT_ID` (has default) — .env.local
-- `R2_BUCKET_NAME` (has default) — .env.local
-- `R2_PUBLIC_URL` (has default) — .env.local
-- `R2_SECRET_ACCESS_KEY` (has default) — .env.local
-- `RESEND_API_KEY` (has default) — .env.local
-- `RESEND_FROM_EMAIL` (has default) — .env.local
+- `R2_ACCESS_KEY_ID` **required** — .env.example
+- `R2_ACCOUNT_ID` **required** — .env.example
+- `R2_BUCKET_NAME` **required** — .env.example
+- `R2_PUBLIC_URL` **required** — .env.example
+- `R2_SECRET_ACCESS_KEY` **required** — .env.example
+- `RESEND_API_KEY` **required** — .env.example
+- `RESEND_FROM_EMAIL` (has default) — .env.example
 - `SUPPORT_EMAIL` (has default) — .env.example
-- `VERCEL_API_TOKEN` (has default) — .env.local
-- `VERCEL_OIDC_TOKEN` (has default) — .env.local
-- `VERCEL_PROJECT_ID` (has default) — .env.local
-- `VERCEL_TEAM_ID` (has default) — .env.local
+- `VERCEL_API_TOKEN` **required** — .env.example
+- `VERCEL_PROJECT_ID` **required** — .env.example
+- `VERCEL_TEAM_ID` **required** — .env.example
 
 ## Config Files
 
