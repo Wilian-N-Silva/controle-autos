@@ -105,6 +105,8 @@
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
 - **FirstVehicleBanner** [client] — `app\components\first-vehicle-banner.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
+- **MarketingTags** — `app\components\marketing-tags.tsx`
+- **MarketingTagsNoscript** — `app\components\marketing-tags.tsx`
 - **Callout** — props: type — `app\components\mdx\callout.tsx`
 - **RelatedArticles** — props: slugs — `app\components\mdx\related-articles.tsx`
 - **Steps** — `app\components\mdx\steps.tsx`
@@ -307,6 +309,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\client-events.ts` — function emitClientFunnelEvent: (payload) => void
 - `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
@@ -491,6 +494,9 @@
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_APP_URL` (has default) — .env.example
+- `NEXT_PUBLIC_GA4_MEASUREMENT_ID` **required** — .env.example
+- `NEXT_PUBLIC_GTM_ID` **required** — .env.example
+- `NEXT_PUBLIC_META_PIXEL_ID` **required** — .env.example
 - `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts
