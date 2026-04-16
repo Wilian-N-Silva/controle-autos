@@ -7,6 +7,7 @@ import { debitCredits } from '@/lib/credits'
 import { CREDIT_COSTS } from '@/lib/credits/constants'
 import { getBalance } from '@/lib/credits/balance'
 import { buildDescriptionPrompt } from '@/lib/prompts/build-description-prompt'
+import { buildPostPrompt } from '@/lib/prompts/build-post-prompt'
 import { renderPostTemplate } from '@/lib/templates/post-template'
 import { calculateCostUsd } from '@/lib/ai/pricing'
 import { eq, and, desc } from 'drizzle-orm'
@@ -159,37 +160,32 @@ export async function generateAiPostText(
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'localhost:3000'
   const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
   const shortLink = `${protocol}://${rootDomain}/v/${vehicle.shortCode}`
-  const price = Number(vehicle.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-  const km = vehicle.usageValue?.toLocaleString('pt-BR') ?? '0'
 
-  const platformGuide: Record<string, string> = {
-    instagram: 'Instagram: até 200 palavras, use emojis com moderação, hashtags relevantes no final, tom vibrante e visual.',
-    olx: 'OLX: até 150 palavras, direto ao ponto, sem emojis excessivos, foco nos dados técnicos e diferenciais.',
-    whatsapp: 'WhatsApp: até 100 palavras, tom pessoal e amigável, inclua o link e convite para conversa.',
-  }
+  const priorPosts = await db
+    .select({ angle: aiGeneratedTexts.angle, text: aiGeneratedTexts.text })
+    .from(aiGeneratedTexts)
+    .where(
+      and(
+        eq(aiGeneratedTexts.vehicleId, vehicleId),
+        eq(aiGeneratedTexts.kind, 'post'),
+        eq(aiGeneratedTexts.platform, platform),
+      ),
+    )
+    .orderBy(desc(aiGeneratedTexts.createdAt))
+    .limit(2)
 
-  const systemPrompt = `Você é um copywriter especializado em anúncios de veículos para revendas brasileiras.
-Gere um texto de post para publicação em rede social.
-Plataforma-alvo: ${platformGuide[platform]}
-Regras:
-- Escreva em português brasileiro natural
-- Destaque os pontos fortes do veículo
-- Inclua o preço e quilometragem
-- Inclua o link curto no final
-- NÃO invente dados que não foram fornecidos
-- NÃO use markdown, apenas texto puro`
+  const excludeAngles = priorPosts[0]?.angle ? [priorPosts[0].angle] : []
+  const priorPostSnippets = priorPosts.map((p) =>
+    p.text.slice(0, 80).replace(/\s+/g, ' ').trim(),
+  )
 
-  const userPrompt = `Veículo: ${vehicle.brand} ${vehicle.model} ${vehicle.version}
-Ano: ${vehicle.yearManufacture}/${vehicle.yearModel}
-Cor: ${vehicle.color}
-Combustível: ${vehicle.fuelType}
-Câmbio: ${vehicle.transmissionType}
-KM: ${km}
-Preço: ${price}
-Blindado: ${vehicle.armored ? 'Sim' : 'Não'}
-Opcionais: ${Array.isArray(vehicle.options) ? (vehicle.options as string[]).join(', ') || 'N/A' : 'N/A'}
-Descrição existente: ${vehicle.aiDescription || 'N/A'}
-Link: ${shortLink}`
+  const { system, user, angle, promptVersion } = buildPostPrompt({
+    vehicle,
+    platform,
+    shortLink,
+    excludeAngles,
+    priorPostSnippets,
+  })
 
   const startedAt = Date.now()
 
@@ -198,9 +194,10 @@ Link: ${shortLink}`
       model: AI_MODEL,
       temperature: POST_TEMPERATURE,
       max_tokens: POST_MAX_TOKENS,
+      seed: Math.floor(Math.random() * 1_000_000_000),
       messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
+        { role: 'system', content: system },
+        { role: 'user', content: user },
       ],
     })
 
@@ -228,7 +225,8 @@ Link: ${shortLink}`
       model: AI_MODEL,
       temperature: POST_TEMPERATURE,
       maxTokens: POST_MAX_TOKENS,
-      promptVersion: 'post.inline.v1',
+      promptVersion,
+      angle,
       tokensInput,
       tokensOutput,
       latencyMs,
@@ -279,13 +277,21 @@ async function callAiDescription(
 
   if (!debit.success) return debit
 
-  const { system, user, angle, promptVersion } = buildDescriptionPrompt(vehicle)
+  const excludeAngles = opts.vehicleId
+    ? await getLastAngles(opts.vehicleId, 'description')
+    : []
+
+  const { system, user, angle, promptVersion } = buildDescriptionPrompt(
+    vehicle,
+    { excludeAngles },
+  )
 
   const startedAt = Date.now()
   const completion = await openai.chat.completions.create({
     model: AI_MODEL,
     temperature: DESCRIPTION_TEMPERATURE,
     max_tokens: DESCRIPTION_MAX_TOKENS,
+    seed: Math.floor(Math.random() * 1_000_000_000),
     messages: [
       { role: 'system', content: system },
       { role: 'user', content: user },
@@ -330,4 +336,23 @@ async function callAiDescription(
     description,
     balanceAfter: debit.balanceAfter,
   }
+}
+
+async function getLastAngles(
+  vehicleId: string,
+  kind: 'description' | 'post',
+): Promise<string[]> {
+  const rows = await db
+    .select({ angle: aiGeneratedTexts.angle })
+    .from(aiGeneratedTexts)
+    .where(
+      and(
+        eq(aiGeneratedTexts.vehicleId, vehicleId),
+        eq(aiGeneratedTexts.kind, kind),
+      ),
+    )
+    .orderBy(desc(aiGeneratedTexts.createdAt))
+    .limit(1)
+
+  return rows[0]?.angle ? [rows[0].angle] : []
 }

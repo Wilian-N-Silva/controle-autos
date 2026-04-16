@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 121 components | 91 lib files | 36 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~10.000 tokens. Without it, AI exploration would cost ~86.400 tokens. **Saves ~76.300 tokens per conversation.**
-> **Last scanned:** 2026-04-16 20:49 — re-run after significant changes
+> 11 routes | 6 models | 121 components | 92 lib files | 36 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~10.100 tokens. Without it, AI exploration would cost ~86.600 tokens. **Saves ~76.500 tokens per conversation.**
+> **Last scanned:** 2026-04-16 21:03 — re-run after significant changes
 
 ---
 
@@ -423,7 +423,13 @@
   - function getVehicleCapacity: (tenantId, planTier) => Promise<VehicleCapacity>
   - function assertCanAddVehicle: (tenantId, tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => Promise<void>
   - type VehicleCapacity
-- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle) => void
+- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle, opts) => void
+- `lib\prompts\build-post-prompt.ts`
+  - function buildPostPrompt: (input) => BuildPostPromptResult
+  - type BuildPostPromptInput
+  - type BuildPostPromptResult
+  - const POST_PROMPT_VERSION
+  - const POST_ANGLES
 - `lib\r2\delete.ts` — function deleteFromR2: (key) => Promise<void>, function extractR2Key: (url) => string | null
 - `lib\r2\upload.ts` — function uploadToR2: (key, body, contentType) => Promise<string>
 - `lib\resend\send-lead-notification.ts` — function sendLeadNotification: (input) => Promise<

@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**91 library files** across 28 modules
+**92 library files** across 28 modules
 
 ## App (35 files)
 
@@ -95,6 +95,11 @@
 - `lib\help\articles.ts` — getAllArticles, getArticlesByCategory, getArticle, getSearchIndex, ArticleMeta, Article
 - `lib\help\categories.ts` — getCategoryBySlug, HelpCategory, HELP_CATEGORIES
 
+## Prompts (2 files)
+
+- `lib\prompts\build-post-prompt.ts` — buildPostPrompt, BuildPostPromptInput, BuildPostPromptResult, POST_PROMPT_VERSION, POST_ANGLES
+- `lib\prompts\build-description-prompt.ts` — buildDescriptionPrompt
+
 ## R2 (2 files)
 
 - `lib\r2\delete.ts` — deleteFromR2, extractR2Key
@@ -145,10 +150,6 @@
 ## Plans (1 files)
 
 - `lib\plans\enforcement.ts` — getActiveVehicleCount, getVehicleCapacity, assertCanAddVehicle, VehicleCapacity
-
-## Prompts (1 files)
-
-- `lib\prompts\build-description-prompt.ts` — buildDescriptionPrompt
 
 ## Templates (1 files)
 
