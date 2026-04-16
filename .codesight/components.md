@@ -24,6 +24,8 @@
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
 - **FirstVehicleBanner** [client] — `app\components\first-vehicle-banner.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
+- **MarketingTags** — `app\components\marketing-tags.tsx`
+- **MarketingTagsNoscript** — `app\components\marketing-tags.tsx`
 - **Callout** — props: type — `app\components\mdx\callout.tsx`
 - **RelatedArticles** — props: slugs — `app\components\mdx\related-articles.tsx`
 - **Steps** — `app\components\mdx\steps.tsx`

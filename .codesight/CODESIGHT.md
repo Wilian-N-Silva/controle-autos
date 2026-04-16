@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 130 components | 93 lib files | 36 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~10.300 tokens. Without it, AI exploration would cost ~89.800 tokens. **Saves ~79.500 tokens per conversation.**
-> **Last scanned:** 2026-04-16 16:45 — re-run after significant changes
+> 11 routes | 6 models | 121 components | 90 lib files | 36 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~10.000 tokens. Without it, AI exploration would cost ~86.100 tokens. **Saves ~76.100 tokens per conversation.**
+> **Last scanned:** 2026-04-16 15:59 — re-run after significant changes
 
 ---
 
@@ -105,6 +105,8 @@
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
 - **FirstVehicleBanner** [client] — `app\components\first-vehicle-banner.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
+- **MarketingTags** — `app\components\marketing-tags.tsx`
+- **MarketingTagsNoscript** — `app\components\marketing-tags.tsx`
 - **Callout** — props: type — `app\components\mdx\callout.tsx`
 - **RelatedArticles** — props: slugs — `app\components\mdx\related-articles.tsx`
 - **Steps** — `app\components\mdx\steps.tsx`
@@ -316,6 +318,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\client-events.ts` — function emitClientFunnelEvent: (payload) => void
 - `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
@@ -325,7 +328,7 @@
   - function getSubscription: (subscriptionId) => void
   - function updateSubscription: (subscriptionId, data) => void
   - function cancelSubscription: (subscriptionId) => void
-  - _...2 more_
+  - _...6 more_
 - `lib\asaas\webhook.ts`
   - function verifyWebhookToken: (token) => boolean
   - function isEventProcessed: (eventId) => Promise<boolean>
@@ -507,6 +510,9 @@
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_APP_URL` (has default) — .env.example
+- `NEXT_PUBLIC_GA4_MEASUREMENT_ID` **required** — .env.example
+- `NEXT_PUBLIC_GTM_ID` **required** — .env.example
+- `NEXT_PUBLIC_META_PIXEL_ID` **required** — .env.example
 - `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts

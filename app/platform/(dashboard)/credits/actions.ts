@@ -3,7 +3,11 @@
 import { db } from '@/db'
 import { creditLedger } from '@/db/schema'
 import { getTenant } from '@/lib/auth/get-tenant'
-import { createPayment } from '@/lib/asaas/client'
+import {
+  createPayment,
+  getOutstandingDebt,
+  formatOutstandingDebtMessage,
+} from '@/lib/asaas/client'
 import { TOPUP_PACKAGES } from '@/lib/credits/topup-packages'
 import { eq, desc, and, gte, lt } from 'drizzle-orm'
 import { sql } from 'drizzle-orm'
@@ -101,6 +105,11 @@ export async function purchaseTopup(
   }
 
   try {
+    const debt = await getOutstandingDebt(tenant.asaasCustomerId)
+    if (debt.hasDebt) {
+      return { success: false, error: formatOutstandingDebtMessage(debt) }
+    }
+
     const today = new Date().toISOString().split('T')[0]
     const payment = await createPayment({
       customer: tenant.asaasCustomerId,

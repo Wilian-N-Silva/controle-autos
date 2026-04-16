@@ -21,6 +21,9 @@
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_APP_URL` (has default) — .env.example
+- `NEXT_PUBLIC_GA4_MEASUREMENT_ID` **required** — .env.example
+- `NEXT_PUBLIC_GTM_ID` **required** — .env.example
+- `NEXT_PUBLIC_META_PIXEL_ID` **required** — .env.example
 - `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts

@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**93 library files** across 28 modules
+**91 library files** across 27 modules
 
 ## App (35 files)
 
@@ -68,6 +68,12 @@
 - `lib\credits\debit.ts` — debitCredits
 - `lib\credits\renewal.ts` — renewMonthlyCredits
 
+## Analytics (3 files)
+
+- `lib\analytics\client-events.ts` — emitClientFunnelEvent
+- `lib\analytics\funnel.ts` — trackFunnelEvent
+- `lib\analytics\track.ts` — track
+
 ## Auth (3 files)
 
 - `lib\auth\password-validation.ts` — validatePassword, PasswordRuleKey, PasswordRule, PasswordValidationResult, PASSWORD_MIN_LENGTH, PASSWORD_RULES
@@ -79,17 +85,6 @@
 - `lib\images\upload-policy.ts` — parseUploadKind, getAllowedUploadTypes, isSvgLogoUpload, UploadKind
 - `lib\images\optimize.ts` — optimizeImage
 - `lib\images\sanitize-logo-svg.ts` — sanitizeLogoSvg
-
-## Themes (3 files)
-
-- `themes\default\actions.ts` — getTenantBySlug, getTenantStorefrontStatus, getPublicVehicles, getPublicVehicleBySlug
-- `themes\default\track-actions.ts` — trackWhatsAppClick, trackPhoneClick
-- `themes\default\lead-actions.ts` — submitLead
-
-## Analytics (2 files)
-
-- `lib\analytics\funnel.ts` — trackFunnelEvent
-- `lib\analytics\track.ts` — track
 
 ## Asaas (2 files)
 
