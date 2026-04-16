@@ -7,7 +7,9 @@ import { debitCredits } from '@/lib/credits'
 import { CREDIT_COSTS } from '@/lib/credits/constants'
 import { getBalance } from '@/lib/credits/balance'
 import { buildDescriptionPrompt } from '@/lib/prompts/build-description-prompt'
+import { buildPostPrompt } from '@/lib/prompts/build-post-prompt'
 import { renderPostTemplate } from '@/lib/templates/post-template'
+import { calculateCostUsd } from '@/lib/ai/pricing'
 import { eq, and, desc } from 'drizzle-orm'
 import { assertNotReadOnly } from '@/lib/entitlements'
 import { revalidatePath } from 'next/cache'
@@ -15,6 +17,11 @@ import OpenAI from 'openai'
 import type { Vehicle, VehicleInsert, CreditBalance } from '@/types'
 
 const openai = new OpenAI()
+const AI_MODEL = 'gpt-4o-mini'
+const POST_TEMPERATURE = 0.8
+const POST_MAX_TOKENS = 400
+const DESCRIPTION_TEMPERATURE = 0.7
+const DESCRIPTION_MAX_TOKENS = 300
 
 type GenerateResult =
   | { success: true; description: string; balanceAfter: number }
@@ -27,7 +34,7 @@ type GenerateResult =
 export async function generateDescription(
   vehicleId: string,
 ): Promise<GenerateResult> {
-  const { tenant } = await getTenant()
+  const { tenant, userId } = await getTenant()
   assertNotReadOnly(tenant)
 
   const vehicle = await db.query.vehicles.findFirst({
@@ -36,7 +43,10 @@ export async function generateDescription(
 
   if (!vehicle) return { success: false, error: 'Veículo não encontrado' }
 
-  const result = await callAiDescription(tenant.id, vehicle)
+  const result = await callAiDescription(tenant.id, vehicle, {
+    userId,
+    vehicleId,
+  })
   if (!result.success) return result
 
   await db
@@ -56,7 +66,7 @@ export async function generateDescription(
 export async function generateDescriptionFromDraft(
   data: Partial<VehicleInsert>,
 ): Promise<GenerateResult> {
-  const { tenant } = await getTenant()
+  const { tenant, userId } = await getTenant()
   assertNotReadOnly(tenant)
 
   // Build a "fake" Vehicle from draft data for the prompt builder
@@ -81,7 +91,7 @@ export async function generateDescriptionFromDraft(
     return { success: false, error: 'Preencha marca e modelo antes de gerar a descrição' }
   }
 
-  return callAiDescription(tenant.id, draft)
+  return callAiDescription(tenant.id, draft, { userId })
 }
 
 /**
@@ -128,7 +138,7 @@ export async function generateAiPostText(
   vehicleId: string,
   platform: 'instagram' | 'olx' | 'whatsapp' = 'instagram',
 ): Promise<AiPostResult> {
-  const { tenant } = await getTenant()
+  const { tenant, userId } = await getTenant()
   assertNotReadOnly(tenant)
 
   const vehicle = await db.query.vehicles.findFirst({
@@ -150,61 +160,77 @@ export async function generateAiPostText(
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'localhost:3000'
   const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
   const shortLink = `${protocol}://${rootDomain}/v/${vehicle.shortCode}`
-  const price = Number(vehicle.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-  const km = vehicle.usageValue?.toLocaleString('pt-BR') ?? '0'
 
-  const platformGuide: Record<string, string> = {
-    instagram: 'Instagram: até 200 palavras, use emojis com moderação, hashtags relevantes no final, tom vibrante e visual.',
-    olx: 'OLX: até 150 palavras, direto ao ponto, sem emojis excessivos, foco nos dados técnicos e diferenciais.',
-    whatsapp: 'WhatsApp: até 100 palavras, tom pessoal e amigável, inclua o link e convite para conversa.',
-  }
+  const priorPosts = await db
+    .select({ angle: aiGeneratedTexts.angle, text: aiGeneratedTexts.text })
+    .from(aiGeneratedTexts)
+    .where(
+      and(
+        eq(aiGeneratedTexts.vehicleId, vehicleId),
+        eq(aiGeneratedTexts.kind, 'post'),
+        eq(aiGeneratedTexts.platform, platform),
+      ),
+    )
+    .orderBy(desc(aiGeneratedTexts.createdAt))
+    .limit(2)
 
-  const systemPrompt = `Você é um copywriter especializado em anúncios de veículos para revendas brasileiras.
-Gere um texto de post para publicação em rede social.
-Plataforma-alvo: ${platformGuide[platform]}
-Regras:
-- Escreva em português brasileiro natural
-- Destaque os pontos fortes do veículo
-- Inclua o preço e quilometragem
-- Inclua o link curto no final
-- NÃO invente dados que não foram fornecidos
-- NÃO use markdown, apenas texto puro`
+  const excludeAngles = priorPosts[0]?.angle ? [priorPosts[0].angle] : []
+  const priorPostSnippets = priorPosts.map((p) =>
+    p.text.slice(0, 80).replace(/\s+/g, ' ').trim(),
+  )
 
-  const userPrompt = `Veículo: ${vehicle.brand} ${vehicle.model} ${vehicle.version}
-Ano: ${vehicle.yearManufacture}/${vehicle.yearModel}
-Cor: ${vehicle.color}
-Combustível: ${vehicle.fuelType}
-Câmbio: ${vehicle.transmissionType}
-KM: ${km}
-Preço: ${price}
-Blindado: ${vehicle.armored ? 'Sim' : 'Não'}
-Opcionais: ${Array.isArray(vehicle.options) ? (vehicle.options as string[]).join(', ') || 'N/A' : 'N/A'}
-Descrição existente: ${vehicle.aiDescription || 'N/A'}
-Link: ${shortLink}`
+  const { system, user, angle, promptVersion } = buildPostPrompt({
+    vehicle,
+    platform,
+    shortLink,
+    excludeAngles,
+    priorPostSnippets,
+  })
+
+  const startedAt = Date.now()
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      temperature: 0.8,
-      max_tokens: 400,
+      model: AI_MODEL,
+      temperature: POST_TEMPERATURE,
+      max_tokens: POST_MAX_TOKENS,
+      seed: Math.floor(Math.random() * 1_000_000_000),
       messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
+        { role: 'system', content: system },
+        { role: 'user', content: user },
       ],
     })
 
+    const latencyMs = Date.now() - startedAt
     const text = completion.choices[0]?.message?.content?.trim()
 
     if (!text) {
       return { success: false, error: 'Falha ao gerar texto de post' }
     }
 
-    // Persist generated text for later reuse
+    const tokensInput = completion.usage?.prompt_tokens ?? null
+    const tokensOutput = completion.usage?.completion_tokens ?? null
+    const costUsd =
+      tokensInput != null && tokensOutput != null
+        ? calculateCostUsd(AI_MODEL, tokensInput, tokensOutput)
+        : null
+
     await db.insert(aiGeneratedTexts).values({
       vehicleId,
       tenantId: tenant.id,
+      userId,
+      kind: 'post',
       platform,
       text,
+      model: AI_MODEL,
+      temperature: POST_TEMPERATURE,
+      maxTokens: POST_MAX_TOKENS,
+      promptVersion,
+      angle,
+      tokensInput,
+      tokensOutput,
+      latencyMs,
+      costUsd: costUsd != null ? costUsd.toFixed(6) : null,
     })
 
     return { success: true, text, balanceAfter: debit.balanceAfter }
@@ -227,6 +253,7 @@ export async function getSavedPostTexts(vehicleId: string) {
       and(
         eq(aiGeneratedTexts.vehicleId, vehicleId),
         eq(aiGeneratedTexts.tenantId, tenant.id),
+        eq(aiGeneratedTexts.kind, 'post'),
       ),
     )
     .orderBy(desc(aiGeneratedTexts.createdAt))
@@ -238,6 +265,7 @@ export async function getSavedPostTexts(vehicleId: string) {
 async function callAiDescription(
   tenantId: string,
   vehicle: Vehicle,
+  opts: { userId: string; vehicleId?: string },
 ): Promise<GenerateResult> {
   const cost = CREDIT_COSTS.ai_description!
   const debit = await debitCredits(
@@ -249,22 +277,58 @@ async function callAiDescription(
 
   if (!debit.success) return debit
 
-  const { system, user } = buildDescriptionPrompt(vehicle)
+  const excludeAngles = opts.vehicleId
+    ? await getLastAngles(opts.vehicleId, 'description')
+    : []
 
+  const { system, user, angle, promptVersion } = buildDescriptionPrompt(
+    vehicle,
+    { excludeAngles },
+  )
+
+  const startedAt = Date.now()
   const completion = await openai.chat.completions.create({
-    model: 'gpt-4o-mini',
-    temperature: 0.7,
-    max_tokens: 300,
+    model: AI_MODEL,
+    temperature: DESCRIPTION_TEMPERATURE,
+    max_tokens: DESCRIPTION_MAX_TOKENS,
+    seed: Math.floor(Math.random() * 1_000_000_000),
     messages: [
       { role: 'system', content: system },
       { role: 'user', content: user },
     ],
   })
 
+  const latencyMs = Date.now() - startedAt
   const description = completion.choices[0]?.message?.content?.trim()
 
   if (!description) {
     return { success: false, error: 'Falha ao gerar descrição' }
+  }
+
+  if (opts.vehicleId) {
+    const tokensInput = completion.usage?.prompt_tokens ?? null
+    const tokensOutput = completion.usage?.completion_tokens ?? null
+    const costUsd =
+      tokensInput != null && tokensOutput != null
+        ? calculateCostUsd(AI_MODEL, tokensInput, tokensOutput)
+        : null
+
+    await db.insert(aiGeneratedTexts).values({
+      vehicleId: opts.vehicleId,
+      tenantId,
+      userId: opts.userId,
+      kind: 'description',
+      text: description,
+      model: AI_MODEL,
+      temperature: DESCRIPTION_TEMPERATURE,
+      maxTokens: DESCRIPTION_MAX_TOKENS,
+      promptVersion,
+      angle,
+      tokensInput,
+      tokensOutput,
+      latencyMs,
+      costUsd: costUsd != null ? costUsd.toFixed(6) : null,
+    })
   }
 
   return {
@@ -272,4 +336,23 @@ async function callAiDescription(
     description,
     balanceAfter: debit.balanceAfter,
   }
+}
+
+async function getLastAngles(
+  vehicleId: string,
+  kind: 'description' | 'post',
+): Promise<string[]> {
+  const rows = await db
+    .select({ angle: aiGeneratedTexts.angle })
+    .from(aiGeneratedTexts)
+    .where(
+      and(
+        eq(aiGeneratedTexts.vehicleId, vehicleId),
+        eq(aiGeneratedTexts.kind, kind),
+      ),
+    )
+    .orderBy(desc(aiGeneratedTexts.createdAt))
+    .limit(1)
+
+  return rows[0]?.angle ? [rows[0].angle] : []
 }

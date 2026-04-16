@@ -1,11 +1,17 @@
 import type { Vehicle } from '@/types'
 import { vehicleDescriptionPromptV3 as prompt } from './vehicleDescription.v3'
 
-export function buildDescriptionPrompt(vehicle: Vehicle): {
+export function buildDescriptionPrompt(
+  vehicle: Vehicle,
+  opts: { excludeAngles?: string[] } = {},
+): {
   system: string
   user: string
+  angle: string
+  promptVersion: string
 } {
   const currentYear = new Date().getFullYear()
+  const excludeAngles = opts.excludeAngles ?? []
 
   // Resolve which highlights apply to this vehicle
   const highlights = resolveHighlights(vehicle, currentYear)
@@ -34,9 +40,13 @@ export function buildDescriptionPrompt(vehicle: Vehicle): {
   const rulesBlock = prompt.constraints.hardRules.join('\n')
   const bannedBlock = prompt.constraints.bannedWords.join(', ')
 
-  // Pick a random editorial angle
-  const randomAngle =
-    prompt.angles[Math.floor(Math.random() * prompt.angles.length)]
+  // Pick a random editorial angle, excluding recently used ones
+  const availableAngles = prompt.angles.filter(
+    (a) => !excludeAngles.includes(a),
+  )
+  const anglePool =
+    availableAngles.length > 0 ? availableAngles : prompt.angles
+  const randomAngle = anglePool[Math.floor(Math.random() * anglePool.length)]!
 
   const userPrompt = `AdDescription_Data:
 ${JSON.stringify(adData, null, 2)}
@@ -64,6 +74,8 @@ Máximo ${prompt.outputFormat.maxCharacters} caracteres. Texto corrido, sem queb
   return {
     system: prompt.system,
     user: userPrompt,
+    angle: randomAngle,
+    promptVersion: 'v3',
   }
 }
 

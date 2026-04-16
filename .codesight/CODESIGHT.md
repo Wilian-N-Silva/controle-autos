@@ -176,6 +176,7 @@
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 - **OnboardingModal** [client] — `app\platform\(dashboard)\_components\onboarding-modal.tsx`
 - **AdminSidebar** [client] — `app\platform\admin\admin-sidebar.tsx`
+- **AdminAiPage** — `app\platform\admin\ai\page.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
 - **NewsletterForm** [client] — `app\platform\admin\newsletters\newsletter-form.tsx`
@@ -434,7 +435,13 @@
   - function getVehicleCapacity: (tenantId, planTier) => Promise<VehicleCapacity>
   - function assertCanAddVehicle: (tenantId, tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => Promise<void>
   - type VehicleCapacity
-- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle) => void
+- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle, opts) => void
+- `lib\prompts\build-post-prompt.ts`
+  - function buildPostPrompt: (input) => BuildPostPromptResult
+  - type BuildPostPromptInput
+  - type BuildPostPromptResult
+  - const POST_PROMPT_VERSION
+  - const POST_ANGLES
 - `lib\r2\delete.ts` — function deleteFromR2: (key) => Promise<void>, function extractR2Key: (url) => string | null
 - `lib\r2\upload.ts` — function uploadToR2: (key, body, contentType) => Promise<string>
 - `lib\resend\send-lead-notification.ts` — function sendLeadNotification: (input) => Promise<
@@ -552,10 +559,8 @@
 
 # Middleware
 
-## custom
-- ai-generated-texts — `db\schema\ai-generated-texts.ts`
-
 ## auth
+- ai-generated-texts — `db\schema\ai-generated-texts.ts`
 - auth-schema — `db\schema\auth-schema.ts`
 - auth-client — `lib\auth-client.ts`
 - auth — `lib\auth.ts`
@@ -573,11 +578,12 @@
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
+- `db\schema\enums.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **5** files
 - `db\schema\vehicles.ts` — imported by **5** files
-- `db\schema\enums.ts` — imported by **5** files
 - `app\platform\(dashboard)\leads\actions.ts` — imported by **4** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — imported by **4** files
+- `db\schema\auth-schema.ts` — imported by **4** files
 - `app\platform\(dashboard)\analytics\actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\credits\actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\settings\domains-actions.ts` — imported by **3** files
@@ -596,9 +602,9 @@
 - `app\platform\(dashboard)\vehicles\actions.ts` ← `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`, `app\platform\(dashboard)\vehicles\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx` +2 more
 - `app\platform\(auth)\onboarding\actions.ts` ← `app\platform\(auth)\onboarding\steps\step-branding.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-context.tsx`, `app\platform\(auth)\onboarding\steps\step-profile.tsx` +1 more
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\index.ts` +1 more
+- `db\schema\enums.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts` +1 more
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` ← `app\components\credit-badge.tsx`, `app\platform\(dashboard)\credits\page.tsx`, `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`, `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx`
 - `db\schema\vehicles.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `types\vehicles.ts`
-- `db\schema\enums.ts` ← `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `db\schema\tenant-domains.ts`
 - `app\platform\(dashboard)\leads\actions.ts` ← `app\components\lead-badge.tsx`, `app\platform\(dashboard)\leads\lead-detail-modal.tsx`, `app\platform\(dashboard)\leads\lead-row.tsx`, `app\platform\(dashboard)\leads\page.tsx`
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 

@@ -6,6 +6,7 @@ import {
   LayoutDashboardIcon,
   StoreIcon,
   MailIcon,
+  SparklesIcon,
   ArrowLeftIcon,
   LogOutIcon,
 } from 'lucide-react'
@@ -14,6 +15,7 @@ import { signOut } from '@/app/platform/(dashboard)/actions'
 const links = [
   { href: '/admin', label: 'Visão geral', icon: <LayoutDashboardIcon /> },
   { href: '/admin/tenants', label: 'Unidades', icon: <StoreIcon /> },
+  { href: '/admin/ai', label: 'IA', icon: <SparklesIcon /> },
   { href: '/admin/newsletters', label: 'Newsletters', icon: <MailIcon /> },
 ]
 

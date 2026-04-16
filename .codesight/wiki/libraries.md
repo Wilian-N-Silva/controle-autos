@@ -96,6 +96,11 @@
 - `lib\help\articles.ts` — getAllArticles, getArticlesByCategory, getArticle, getSearchIndex, ArticleMeta, Article
 - `lib\help\categories.ts` — getCategoryBySlug, HelpCategory, HELP_CATEGORIES
 
+## Prompts (2 files)
+
+- `lib\prompts\build-post-prompt.ts` — buildPostPrompt, BuildPostPromptInput, BuildPostPromptResult, POST_PROMPT_VERSION, POST_ANGLES
+- `lib\prompts\build-description-prompt.ts` — buildDescriptionPrompt
+
 ## R2 (2 files)
 
 - `lib\r2\delete.ts` — deleteFromR2, extractR2Key
@@ -110,6 +115,10 @@
 
 - `tests\e2e\helpers\auth.ts` — verifyUserEmail, findUserByEmail
 - `tests\e2e\helpers\db.ts` — resetDatabase
+
+## Ai (1 files)
+
+- `lib\ai\pricing.ts` — calculateCostUsd, AI_PRICING_LAST_UPDATED
 
 ## Cache-brand-logo.ts (1 files)
 
@@ -142,10 +151,6 @@
 ## Plans (1 files)
 
 - `lib\plans\enforcement.ts` — getActiveVehicleCount, getVehicleCapacity, assertCanAddVehicle, VehicleCapacity
-
-## Prompts (1 files)
-
-- `lib\prompts\build-description-prompt.ts` — buildDescriptionPrompt
 
 ## Templates (1 files)
 

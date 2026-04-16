@@ -216,7 +216,13 @@
   - function getVehicleCapacity: (tenantId, planTier) => Promise<VehicleCapacity>
   - function assertCanAddVehicle: (tenantId, tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => Promise<void>
   - type VehicleCapacity
-- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle) => void
+- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle, opts) => void
+- `lib\prompts\build-post-prompt.ts`
+  - function buildPostPrompt: (input) => BuildPostPromptResult
+  - type BuildPostPromptInput
+  - type BuildPostPromptResult
+  - const POST_PROMPT_VERSION
+  - const POST_ANGLES
 - `lib\r2\delete.ts` — function deleteFromR2: (key) => Promise<void>, function extractR2Key: (url) => string | null
 - `lib\r2\upload.ts` — function uploadToR2: (key, body, contentType) => Promise<string>
 - `lib\resend\send-lead-notification.ts` — function sendLeadNotification: (input) => Promise<

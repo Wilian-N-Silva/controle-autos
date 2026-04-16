@@ -28,7 +28,7 @@ Changes to these files have the widest blast radius across the codebase:
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
-- `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **5** files
+- `db\schema\enums.ts` — imported by **6** files
 
 ## Required Environment Variables
 
