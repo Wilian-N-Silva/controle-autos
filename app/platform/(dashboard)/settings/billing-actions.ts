@@ -11,6 +11,8 @@ import {
   cancelSubscription,
   createPayment,
   getSubscriptionPayments,
+  getOutstandingDebt,
+  formatOutstandingDebtMessage,
 } from '@/lib/asaas'
 import { PLAN_PRICES_BRL, PLAN_LABELS } from '@/lib/plans'
 import { eq, sql } from 'drizzle-orm'
@@ -47,6 +49,13 @@ export async function activateSubscription(data: {
     }
 
     let asaasCustomerId = tenant.asaasCustomerId
+
+    if (asaasCustomerId) {
+      const debt = await getOutstandingDebt(asaasCustomerId)
+      if (debt.hasDebt) {
+        return { success: false, error: formatOutstandingDebtMessage(debt) }
+      }
+    }
 
     // Create Asaas customer if needed
     if (!asaasCustomerId) {
@@ -178,6 +187,11 @@ export async function reactivateSubscription(data: {
       return { success: false, error: 'Cliente Asaas não encontrado' }
     }
 
+    const debt = await getOutstandingDebt(tenant.asaasCustomerId)
+    if (debt.hasDebt) {
+      return { success: false, error: formatOutstandingDebtMessage(debt) }
+    }
+
     const planTier = data.planTier
     const value = getPlanPrice(planTier, data.billingCycle)
     const label = PLAN_LABELS[planTier]
@@ -279,6 +293,11 @@ export async function changePlanAction(data: {
     const isUpgrade = newPrice > currentPrice
 
     if (isUpgrade) {
+      const debt = await getOutstandingDebt(tenant.asaasCustomerId)
+      if (debt.hasDebt) {
+        return { success: false, error: formatOutstandingDebtMessage(debt) }
+      }
+
       // Upgrade: apply immediately + prorated charge + update subscription
       const nextDue = tenant.subscriptionNextDueDate ?? new Date()
       const proratedValue = calculateProration(currentPrice, newPrice, nextDue)

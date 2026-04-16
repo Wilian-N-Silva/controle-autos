@@ -143,3 +143,93 @@ export async function getSubscriptionPayments(subscriptionId: string) {
     }[]
   }>(`/subscriptions/${subscriptionId}/payments`)
 }
+
+export async function listCustomerPayments(
+  customerId: string,
+  opts: { status?: string; limit?: number; offset?: number } = {},
+) {
+  const params = new URLSearchParams({ customer: customerId })
+  if (opts.status) params.set('status', opts.status)
+  if (opts.limit != null) params.set('limit', String(opts.limit))
+  if (opts.offset != null) params.set('offset', String(opts.offset))
+  return asaasFetch<{
+    data: {
+      id: string
+      status: string
+      value: number
+      dueDate: string
+      invoiceUrl: string | null
+    }[]
+    totalCount: number
+    hasMore: boolean
+  }>(`/payments?${params.toString()}`)
+}
+
+const OVERDUE_STATUSES = new Set([
+  'OVERDUE',
+  'DUNNING_REQUESTED',
+  'DUNNING_RECEIVED',
+])
+
+const CHARGEBACK_STATUSES = new Set([
+  'CHARGEBACK_REQUESTED',
+  'CHARGEBACK_DISPUTE',
+  'AWAITING_CHARGEBACK_REVERSAL',
+])
+
+export type OutstandingDebt = {
+  hasDebt: boolean
+  reason: 'overdue' | 'chargeback' | null
+  count: number
+  invoiceUrl: string | null
+}
+
+export async function getOutstandingDebt(
+  customerId: string,
+): Promise<OutstandingDebt> {
+  const res = await listCustomerPayments(customerId, { limit: 100 })
+
+  let overdueCount = 0
+  let chargebackCount = 0
+  let overdueInvoice: string | null = null
+  let chargebackInvoice: string | null = null
+
+  for (const p of res.data) {
+    if (CHARGEBACK_STATUSES.has(p.status)) {
+      chargebackCount++
+      chargebackInvoice ??= p.invoiceUrl
+    } else if (OVERDUE_STATUSES.has(p.status)) {
+      overdueCount++
+      overdueInvoice ??= p.invoiceUrl
+    }
+  }
+
+  if (chargebackCount > 0) {
+    return {
+      hasDebt: true,
+      reason: 'chargeback',
+      count: chargebackCount,
+      invoiceUrl: chargebackInvoice,
+    }
+  }
+  if (overdueCount > 0) {
+    return {
+      hasDebt: true,
+      reason: 'overdue',
+      count: overdueCount,
+      invoiceUrl: overdueInvoice,
+    }
+  }
+  return { hasDebt: false, reason: null, count: 0, invoiceUrl: null }
+}
+
+export function formatOutstandingDebtMessage(debt: OutstandingDebt): string {
+  if (debt.reason === 'chargeback') {
+    return 'Há um chargeback em análise na sua conta. Entre em contato com o suporte para regularizar antes de continuar.'
+  }
+  if (debt.reason === 'overdue') {
+    const plural = debt.count > 1 ? `${debt.count} faturas em atraso` : 'uma fatura em atraso'
+    return `Identificamos ${plural}. Regularize o pagamento anterior para continuar.`
+  }
+  return ''
+}
