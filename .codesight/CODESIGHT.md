@@ -4,7 +4,7 @@
 
 > 11 routes | 6 models | 121 components | 90 lib files | 36 env vars | 6 middleware | 18% test coverage
 > **Token savings:** this file is ~10.000 tokens. Without it, AI exploration would cost ~86.100 tokens. **Saves ~76.100 tokens per conversation.**
-> **Last scanned:** 2026-04-15 22:11 — re-run after significant changes
+> **Last scanned:** 2026-04-16 15:59 — re-run after significant changes
 
 ---
 
@@ -316,7 +316,7 @@
   - function getSubscription: (subscriptionId) => void
   - function updateSubscription: (subscriptionId, data) => void
   - function cancelSubscription: (subscriptionId) => void
-  - _...2 more_
+  - _...6 more_
 - `lib\asaas\webhook.ts`
   - function verifyWebhookToken: (token) => boolean
   - function isEventProcessed: (eventId) => Promise<boolean>
