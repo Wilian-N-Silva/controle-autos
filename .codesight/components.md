@@ -123,3 +123,12 @@
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **VerifyEmailTemplate** — props: verificationUrl — `lib\resend\templates\verify-email.tsx`
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
+- **TenantLayout** — props: params — `themes\default\layout.tsx`
+- **LeadForm** [client] — props: slug, vehicleId — `themes\default\lead-form.tsx`
+- **StorePage** — props: params — `themes\default\page.tsx`
+- **PhoneCta** [client] — props: phone, slug, vehicleId — `themes\default\phone-cta.tsx`
+- **StoreUnavailable** — props: businessName — `themes\default\store-unavailable.tsx`
+- **TrackingScripts** — props: config — `themes\default\tracking-scripts.tsx`
+- **VehicleDetailPage** — props: params — `themes\default\veiculo\[vehicleSlug]\page.tsx`
+- **PhotoGallery** [client] — props: photos, alt — `themes\default\veiculo\[vehicleSlug]\photo-gallery.tsx`
+- **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `themes\default\whatsapp-cta.tsx`

@@ -59,6 +59,10 @@
 - **PhotoGallery** — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** — props: value — `lib\contexts\tenant-context.tsx`
+- **LeadForm** — props: slug, vehicleId — `themes\default\lead-form.tsx`
+- **PhoneCta** — props: phone, slug, vehicleId — `themes\default\phone-cta.tsx`
+- **PhotoGallery** — props: photos, alt — `themes\default\veiculo\[vehicleSlug]\photo-gallery.tsx`
+- **WhatsAppCta** — props: phone, vehicleTitle, slug, vehicleId — `themes\default\whatsapp-cta.tsx`
 
 ## Components
 
@@ -132,6 +136,11 @@
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **VerifyEmailTemplate** — props: verificationUrl — `lib\resend\templates\verify-email.tsx`
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
+- **TenantLayout** — props: params — `themes\default\layout.tsx`
+- **StorePage** — props: params — `themes\default\page.tsx`
+- **StoreUnavailable** — props: businessName — `themes\default\store-unavailable.tsx`
+- **TrackingScripts** — props: config — `themes\default\tracking-scripts.tsx`
+- **VehicleDetailPage** — props: params — `themes\default\veiculo\[vehicleSlug]\page.tsx`
 
 ---
 _Back to [overview.md](./overview.md)_

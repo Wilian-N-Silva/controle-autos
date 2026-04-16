@@ -259,3 +259,10 @@
 - `middleware.ts` — function middleware: (request) => void, const config
 - `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
 - `tests\e2e\helpers\db.ts` — function resetDatabase: () => void
+- `themes\default\actions.ts`
+  - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
+  - function getPublicVehicles: (tenantId) => void
+  - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
+- `themes\default\lead-actions.ts` — function submitLead: (input) => void
+- `themes\default\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
