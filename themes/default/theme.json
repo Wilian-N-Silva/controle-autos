@@ -1,0 +1,8 @@
+{
+  "name": "default",
+  "version": "0.1.0",
+  "author": "controle.autos",
+  "description": "Reference snapshot of the live storefront theme (React + Next.js + Tailwind). Copied from app/s/[slug]. Not loaded at runtime — see docs/storefront-themes.md for the spec that a future theme engine will consume.",
+  "engine": "react-next",
+  "source": "app/s/[slug]"
+}

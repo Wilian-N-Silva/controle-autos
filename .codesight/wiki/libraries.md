@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**90 library files** across 27 modules
+**93 library files** across 28 modules
 
 ## App (35 files)
 
@@ -79,6 +79,12 @@
 - `lib\images\upload-policy.ts` — parseUploadKind, getAllowedUploadTypes, isSvgLogoUpload, UploadKind
 - `lib\images\optimize.ts` — optimizeImage
 - `lib\images\sanitize-logo-svg.ts` — sanitizeLogoSvg
+
+## Themes (3 files)
+
+- `themes\default\actions.ts` — getTenantBySlug, getTenantStorefrontStatus, getPublicVehicles, getPublicVehicleBySlug
+- `themes\default\track-actions.ts` — trackWhatsAppClick, trackPhoneClick
+- `themes\default\lead-actions.ts` — submitLead
 
 ## Analytics (2 files)
 

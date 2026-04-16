@@ -20,8 +20,8 @@
 - `app\s\[slug]\actions.ts` — imported by **3** files
 - `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
 - `db\schema\auth-schema.ts` — imported by **3** files
-- `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
-- `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
+- `themes\default\actions.ts` — imported by **3** files
+- `themes\default\store-unavailable.tsx` — imported by **3** files
 
 ## Import Map (who imports what)
 
