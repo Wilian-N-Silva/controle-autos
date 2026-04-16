@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 121 UI components · 90 library files · 6 middleware layers · 36 environment variables
+11 API routes · 6 database models · 121 UI components · 91 library files · 6 middleware layers · 36 environment variables
 
 ## Subsystems
 
@@ -17,7 +17,7 @@
 
 **UI:** 121 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 90 files — see [libraries.md](./libraries.md)
+**Libraries:** 91 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 
@@ -28,7 +28,7 @@ Changes to these files have the widest blast radius across the codebase:
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
-- `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **5** files
+- `db\schema\enums.ts` — imported by **6** files
 
 ## Required Environment Variables
 
@@ -47,4 +47,4 @@ Changes to these files have the widest blast radius across the codebase:
 - _...14 more_
 
 ---
-_Back to [index.md](./index.md) · Generated 2026-04-15_
+_Back to [index.md](./index.md) · Generated 2026-04-16_

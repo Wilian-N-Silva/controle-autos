@@ -8,7 +8,7 @@ import { Sparkles, Loader2, Copy, Check, FileText, Wand2 } from 'lucide-react'
 
 type SavedText = {
   id: string
-  platform: string
+  platform: string | null
   text: string
   createdAt: Date
 }
@@ -251,7 +251,7 @@ function SavedTextCard({ item }: { item: SavedText }) {
     <div className="relative bg-white/5 border border-white/10 rounded-lg p-3">
       <div className="flex items-center gap-2 mb-1.5">
         <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white/50">
-          {PLATFORM_LABELS[item.platform] ?? item.platform}
+          {(item.platform && PLATFORM_LABELS[item.platform]) ?? item.platform ?? 'Post'}
         </span>
         <span className="text-[10px] text-white/30">
           {new Date(item.createdAt).toLocaleDateString('pt-BR', {

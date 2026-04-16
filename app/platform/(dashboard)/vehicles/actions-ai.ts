@@ -8,6 +8,7 @@ import { CREDIT_COSTS } from '@/lib/credits/constants'
 import { getBalance } from '@/lib/credits/balance'
 import { buildDescriptionPrompt } from '@/lib/prompts/build-description-prompt'
 import { renderPostTemplate } from '@/lib/templates/post-template'
+import { calculateCostUsd } from '@/lib/ai/pricing'
 import { eq, and, desc } from 'drizzle-orm'
 import { assertNotReadOnly } from '@/lib/entitlements'
 import { revalidatePath } from 'next/cache'
@@ -15,6 +16,11 @@ import OpenAI from 'openai'
 import type { Vehicle, VehicleInsert, CreditBalance } from '@/types'
 
 const openai = new OpenAI()
+const AI_MODEL = 'gpt-4o-mini'
+const POST_TEMPERATURE = 0.8
+const POST_MAX_TOKENS = 400
+const DESCRIPTION_TEMPERATURE = 0.7
+const DESCRIPTION_MAX_TOKENS = 300
 
 type GenerateResult =
   | { success: true; description: string; balanceAfter: number }
@@ -27,7 +33,7 @@ type GenerateResult =
 export async function generateDescription(
   vehicleId: string,
 ): Promise<GenerateResult> {
-  const { tenant } = await getTenant()
+  const { tenant, userId } = await getTenant()
   assertNotReadOnly(tenant)
 
   const vehicle = await db.query.vehicles.findFirst({
@@ -36,7 +42,10 @@ export async function generateDescription(
 
   if (!vehicle) return { success: false, error: 'Veículo não encontrado' }
 
-  const result = await callAiDescription(tenant.id, vehicle)
+  const result = await callAiDescription(tenant.id, vehicle, {
+    userId,
+    vehicleId,
+  })
   if (!result.success) return result
 
   await db
@@ -56,7 +65,7 @@ export async function generateDescription(
 export async function generateDescriptionFromDraft(
   data: Partial<VehicleInsert>,
 ): Promise<GenerateResult> {
-  const { tenant } = await getTenant()
+  const { tenant, userId } = await getTenant()
   assertNotReadOnly(tenant)
 
   // Build a "fake" Vehicle from draft data for the prompt builder
@@ -81,7 +90,7 @@ export async function generateDescriptionFromDraft(
     return { success: false, error: 'Preencha marca e modelo antes de gerar a descrição' }
   }
 
-  return callAiDescription(tenant.id, draft)
+  return callAiDescription(tenant.id, draft, { userId })
 }
 
 /**
@@ -128,7 +137,7 @@ export async function generateAiPostText(
   vehicleId: string,
   platform: 'instagram' | 'olx' | 'whatsapp' = 'instagram',
 ): Promise<AiPostResult> {
-  const { tenant } = await getTenant()
+  const { tenant, userId } = await getTenant()
   assertNotReadOnly(tenant)
 
   const vehicle = await db.query.vehicles.findFirst({
@@ -182,29 +191,48 @@ Opcionais: ${Array.isArray(vehicle.options) ? (vehicle.options as string[]).join
 Descrição existente: ${vehicle.aiDescription || 'N/A'}
 Link: ${shortLink}`
 
+  const startedAt = Date.now()
+
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      temperature: 0.8,
-      max_tokens: 400,
+      model: AI_MODEL,
+      temperature: POST_TEMPERATURE,
+      max_tokens: POST_MAX_TOKENS,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt },
       ],
     })
 
+    const latencyMs = Date.now() - startedAt
     const text = completion.choices[0]?.message?.content?.trim()
 
     if (!text) {
       return { success: false, error: 'Falha ao gerar texto de post' }
     }
 
-    // Persist generated text for later reuse
+    const tokensInput = completion.usage?.prompt_tokens ?? null
+    const tokensOutput = completion.usage?.completion_tokens ?? null
+    const costUsd =
+      tokensInput != null && tokensOutput != null
+        ? calculateCostUsd(AI_MODEL, tokensInput, tokensOutput)
+        : null
+
     await db.insert(aiGeneratedTexts).values({
       vehicleId,
       tenantId: tenant.id,
+      userId,
+      kind: 'post',
       platform,
       text,
+      model: AI_MODEL,
+      temperature: POST_TEMPERATURE,
+      maxTokens: POST_MAX_TOKENS,
+      promptVersion: 'post.inline.v1',
+      tokensInput,
+      tokensOutput,
+      latencyMs,
+      costUsd: costUsd != null ? costUsd.toFixed(6) : null,
     })
 
     return { success: true, text, balanceAfter: debit.balanceAfter }
@@ -227,6 +255,7 @@ export async function getSavedPostTexts(vehicleId: string) {
       and(
         eq(aiGeneratedTexts.vehicleId, vehicleId),
         eq(aiGeneratedTexts.tenantId, tenant.id),
+        eq(aiGeneratedTexts.kind, 'post'),
       ),
     )
     .orderBy(desc(aiGeneratedTexts.createdAt))
@@ -238,6 +267,7 @@ export async function getSavedPostTexts(vehicleId: string) {
 async function callAiDescription(
   tenantId: string,
   vehicle: Vehicle,
+  opts: { userId: string; vehicleId?: string },
 ): Promise<GenerateResult> {
   const cost = CREDIT_COSTS.ai_description!
   const debit = await debitCredits(
@@ -249,22 +279,50 @@ async function callAiDescription(
 
   if (!debit.success) return debit
 
-  const { system, user } = buildDescriptionPrompt(vehicle)
+  const { system, user, angle, promptVersion } = buildDescriptionPrompt(vehicle)
 
+  const startedAt = Date.now()
   const completion = await openai.chat.completions.create({
-    model: 'gpt-4o-mini',
-    temperature: 0.7,
-    max_tokens: 300,
+    model: AI_MODEL,
+    temperature: DESCRIPTION_TEMPERATURE,
+    max_tokens: DESCRIPTION_MAX_TOKENS,
     messages: [
       { role: 'system', content: system },
       { role: 'user', content: user },
     ],
   })
 
+  const latencyMs = Date.now() - startedAt
   const description = completion.choices[0]?.message?.content?.trim()
 
   if (!description) {
     return { success: false, error: 'Falha ao gerar descrição' }
+  }
+
+  if (opts.vehicleId) {
+    const tokensInput = completion.usage?.prompt_tokens ?? null
+    const tokensOutput = completion.usage?.completion_tokens ?? null
+    const costUsd =
+      tokensInput != null && tokensOutput != null
+        ? calculateCostUsd(AI_MODEL, tokensInput, tokensOutput)
+        : null
+
+    await db.insert(aiGeneratedTexts).values({
+      vehicleId: opts.vehicleId,
+      tenantId,
+      userId: opts.userId,
+      kind: 'description',
+      text: description,
+      model: AI_MODEL,
+      temperature: DESCRIPTION_TEMPERATURE,
+      maxTokens: DESCRIPTION_MAX_TOKENS,
+      promptVersion,
+      angle,
+      tokensInput,
+      tokensOutput,
+      latencyMs,
+      costUsd: costUsd != null ? costUsd.toFixed(6) : null,
+    })
   }
 
   return {

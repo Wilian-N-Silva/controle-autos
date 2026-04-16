@@ -114,6 +114,13 @@ export const creditOperationTypeEnum = pgEnum('credit_operation_type', [
   'manual_adjustment',
 ])
 
+// --- AI generations ---
+
+export const aiGenerationKindEnum = pgEnum('ai_generation_kind', [
+  'description',
+  'post',
+])
+
 // --- Analytics ---
 
 export const analyticsEventTypeEnum = pgEnum('analytics_event_type', [

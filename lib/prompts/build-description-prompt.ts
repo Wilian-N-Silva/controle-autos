@@ -4,6 +4,8 @@ import { vehicleDescriptionPromptV3 as prompt } from './vehicleDescription.v3'
 export function buildDescriptionPrompt(vehicle: Vehicle): {
   system: string
   user: string
+  angle: string
+  promptVersion: string
 } {
   const currentYear = new Date().getFullYear()
 
@@ -64,6 +66,8 @@ Máximo ${prompt.outputFormat.maxCharacters} caracteres. Texto corrido, sem queb
   return {
     system: prompt.system,
     user: userPrompt,
+    angle: randomAngle,
+    promptVersion: 'v3',
   }
 }
 

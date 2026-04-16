@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**90 library files** across 27 modules
+**91 library files** across 28 modules
 
 ## App (35 files)
 
@@ -109,6 +109,10 @@
 
 - `tests\e2e\helpers\auth.ts` — verifyUserEmail, findUserByEmail
 - `tests\e2e\helpers\db.ts` — resetDatabase
+
+## Ai (1 files)
+
+- `lib\ai\pricing.ts` — calculateCostUsd, AI_PRICING_LAST_UPDATED
 
 ## Cache-brand-logo.ts (1 files)
 
