@@ -100,6 +100,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\analytics\client-events.ts` — function emitClientFunnelEvent: (payload) => void
 - `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`

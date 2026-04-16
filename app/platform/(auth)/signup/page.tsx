@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 import { CheckIcon, CircleIcon, MailIcon } from 'lucide-react'
 import { signup, type SignupState } from './actions'
 import Button from '@/app/components/button'
@@ -10,6 +10,7 @@ import {
   PASSWORD_RULES,
   validatePassword,
 } from '@/lib/auth/password-validation'
+import { emitClientFunnelEvent } from '@/lib/analytics/client-events'
 
 export default function SignupPage() {
   const [password, setPassword] = useState('')
@@ -20,6 +21,12 @@ export default function SignupPage() {
     },
     null,
   )
+
+  useEffect(() => {
+    if (state && 'success' in state) {
+      emitClientFunnelEvent({ event: 'signup_completed' })
+    }
+  }, [state])
 
   const check = validatePassword(password)
   const showRules = password.length > 0

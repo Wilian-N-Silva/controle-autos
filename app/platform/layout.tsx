@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import MarketingTags, {
+  MarketingTagsNoscript,
+} from '@/app/components/marketing-tags'
 import '../globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -16,9 +19,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <MarketingTags />
+      </head>
       <body
         className={`${inter.className} bg-linear-to-t to-nocturne-700 from-nocturne-900 bg-cover h-dvh`}
       >
+        <MarketingTagsNoscript />
         {children}
       </body>
     </html>
