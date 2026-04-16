@@ -64,7 +64,7 @@ export default async function AdminAiPage() {
       .from(aiGeneratedTexts)
       .innerJoin(tenants, eq(tenants.id, aiGeneratedTexts.tenantId))
       .where(gte(aiGeneratedTexts.createdAt, thirtyDaysAgo))
-      .groupBy(aiGeneratedTexts.tenantId, tenants.businessName)
+      .groupBy(aiGeneratedTexts.tenantId, tenants.businessName, tenants.slug)
       .orderBy(desc(sql`count(*)`))
       .limit(10),
 
@@ -73,9 +73,9 @@ export default async function AdminAiPage() {
         to_char(date_trunc('day', created_at), 'YYYY-MM-DD') AS day,
         count(*)::int AS count
       FROM ${aiGeneratedTexts}
-      WHERE created_at >= ${thirtyDaysAgo}
-      GROUP BY day
-      ORDER BY day ASC
+      WHERE created_at >= ${thirtyDaysAgo.toISOString()}
+      GROUP BY date_trunc('day', created_at)
+      ORDER BY date_trunc('day', created_at) ASC
     `),
 
     db.execute<{ rate: number; total: number }>(sql`
@@ -94,7 +94,7 @@ export default async function AdminAiPage() {
             ORDER BY created_at ASC
           ) AS prior
         FROM ${aiGeneratedTexts}
-        WHERE created_at >= ${thirtyDaysAgo}
+        WHERE created_at >= ${thirtyDaysAgo.toISOString()}
       ) sub
     `),
 
