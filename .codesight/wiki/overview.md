@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 122 UI components · 92 library files · 6 middleware layers · 36 environment variables
+11 API routes · 6 database models · 123 UI components · 91 library files · 6 middleware layers · 39 environment variables
 
 ## Subsystems
 
@@ -15,9 +15,9 @@
 
 **Database:** drizzle, 6 models — see [database.md](./database.md)
 
-**UI:** 122 components (react) — see [ui.md](./ui.md)
+**UI:** 123 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 92 files — see [libraries.md](./libraries.md)
+**Libraries:** 91 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 
@@ -44,7 +44,7 @@ Changes to these files have the widest blast radius across the codebase:
 - `CI` — `playwright.config.ts`
 - `CRON_SECRET` — `.env.example`
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` — `.env.example`
-- _...14 more_
+- _...17 more_
 
 ---
 _Back to [index.md](./index.md) · Generated 2026-04-16_

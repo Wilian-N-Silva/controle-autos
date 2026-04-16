@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 122 components | 92 lib files | 36 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~10.100 tokens. Without it, AI exploration would cost ~87.000 tokens. **Saves ~76.800 tokens per conversation.**
-> **Last scanned:** 2026-04-16 21:49 — re-run after significant changes
+> 11 routes | 6 models | 121 components | 90 lib files | 36 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~10.000 tokens. Without it, AI exploration would cost ~86.100 tokens. **Saves ~76.100 tokens per conversation.**
+> **Last scanned:** 2026-04-16 15:59 — re-run after significant changes
 
 ---
 
@@ -105,6 +105,8 @@
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
 - **FirstVehicleBanner** [client] — `app\components\first-vehicle-banner.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
+- **MarketingTags** — `app\components\marketing-tags.tsx`
+- **MarketingTagsNoscript** — `app\components\marketing-tags.tsx`
 - **Callout** — props: type — `app\components\mdx\callout.tsx`
 - **RelatedArticles** — props: slugs — `app\components\mdx\related-articles.tsx`
 - **Steps** — `app\components\mdx\steps.tsx`
@@ -203,6 +205,15 @@
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **VerifyEmailTemplate** — props: verificationUrl — `lib\resend\templates\verify-email.tsx`
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
+- **TenantLayout** — props: params — `themes\default\layout.tsx`
+- **LeadForm** [client] — props: slug, vehicleId — `themes\default\lead-form.tsx`
+- **StorePage** — props: params — `themes\default\page.tsx`
+- **PhoneCta** [client] — props: phone, slug, vehicleId — `themes\default\phone-cta.tsx`
+- **StoreUnavailable** — props: businessName — `themes\default\store-unavailable.tsx`
+- **TrackingScripts** — props: config — `themes\default\tracking-scripts.tsx`
+- **VehicleDetailPage** — props: params — `themes\default\veiculo\[vehicleSlug]\page.tsx`
+- **PhotoGallery** [client] — props: photos, alt — `themes\default\veiculo\[vehicleSlug]\photo-gallery.tsx`
+- **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `themes\default\whatsapp-cta.tsx`
 
 ---
 
@@ -308,7 +319,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
-- `lib\ai\pricing.ts` — function calculateCostUsd: (model, tokensInput, tokensOutput) => number | null, const AI_PRICING_LAST_UPDATED
+- `lib\analytics\client-events.ts` — function emitClientFunnelEvent: (payload) => void
 - `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
 - `lib\asaas\client.ts`
@@ -318,7 +329,7 @@
   - function getSubscription: (subscriptionId) => void
   - function updateSubscription: (subscriptionId, data) => void
   - function cancelSubscription: (subscriptionId) => void
-  - _...2 more_
+  - _...6 more_
 - `lib\asaas\webhook.ts`
   - function verifyWebhookToken: (token) => boolean
   - function isEventProcessed: (eventId) => Promise<boolean>
@@ -473,6 +484,13 @@
 - `middleware.ts` — function middleware: (request) => void, const config
 - `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
 - `tests\e2e\helpers\db.ts` — function resetDatabase: () => void
+- `themes\default\actions.ts`
+  - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
+  - function getPublicVehicles: (tenantId) => void
+  - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
+- `themes\default\lead-actions.ts` — function submitLead: (input) => void
+- `themes\default\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 
 ---
 
@@ -499,6 +517,9 @@
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_APP_URL` (has default) — .env.example
+- `NEXT_PUBLIC_GA4_MEASUREMENT_ID` **required** — .env.example
+- `NEXT_PUBLIC_GTM_ID` **required** — .env.example
+- `NEXT_PUBLIC_META_PIXEL_ID` **required** — .env.example
 - `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts
@@ -570,8 +591,9 @@
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
 - `app\s\[slug]\actions.ts` — imported by **3** files
 - `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
-- `app\(marketing)\sections\faq\faq.types.ts` — imported by **2** files
-- `app\(marketing)\sections\plans\plans.types.ts` — imported by **2** files
+- `db\schema\auth-schema.ts` — imported by **3** files
+- `themes\default\actions.ts` — imported by **3** files
+- `themes\default\store-unavailable.tsx` — imported by **3** files
 
 ## Import Map (who imports what)
 

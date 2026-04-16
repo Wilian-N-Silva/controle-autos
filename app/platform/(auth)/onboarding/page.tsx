@@ -17,6 +17,7 @@ import StepCommunication from './steps/step-communication'
 import StepBranding from './steps/step-branding'
 import StepContext from './steps/step-context'
 import StepActivation from './steps/step-activation'
+import { emitClientFunnelEvent } from '@/lib/analytics/client-events'
 
 const TOTAL_STEPS = 6
 
@@ -65,10 +66,12 @@ function OnboardingContent() {
   }
 
   async function handleComplete() {
+    emitClientFunnelEvent({ event: 'onboarding_completed' })
     await completeOnboarding('/vehicles')
   }
 
   async function handleRegisterVehicle() {
+    emitClientFunnelEvent({ event: 'onboarding_completed' })
     await completeOnboarding('/vehicles/new')
   }
 
