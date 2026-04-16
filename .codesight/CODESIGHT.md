@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 121 components | 92 lib files | 36 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~10.100 tokens. Without it, AI exploration would cost ~86.600 tokens. **Saves ~76.500 tokens per conversation.**
-> **Last scanned:** 2026-04-16 21:03 — re-run after significant changes
+> 11 routes | 6 models | 122 components | 92 lib files | 36 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~10.100 tokens. Without it, AI exploration would cost ~87.000 tokens. **Saves ~76.800 tokens per conversation.**
+> **Last scanned:** 2026-04-16 21:09 — re-run after significant changes
 
 ---
 
@@ -174,6 +174,7 @@
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 - **OnboardingModal** [client] — `app\platform\(dashboard)\_components\onboarding-modal.tsx`
 - **AdminSidebar** [client] — `app\platform\admin\admin-sidebar.tsx`
+- **AdminAiPage** — `app\platform\admin\ai\page.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
 - **NewsletterForm** [client] — `app\platform\admin\newsletters\newsletter-form.tsx`

@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**121 components** (react)
+**122 components** (react)
 
 ## Client Components
 
@@ -111,6 +111,7 @@
 - **Classico** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`
 - **Etiqueta** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+- **AdminAiPage** — `app\platform\admin\ai\page.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
 - **NewslettersPage** — `app\platform\admin\newsletters\page.tsx`

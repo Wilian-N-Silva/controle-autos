@@ -93,6 +93,7 @@
 - **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 - **OnboardingModal** [client] — `app\platform\(dashboard)\_components\onboarding-modal.tsx`
 - **AdminSidebar** [client] — `app\platform\admin\admin-sidebar.tsx`
+- **AdminAiPage** — `app\platform\admin\ai\page.tsx`
 - **AdminLayout** — `app\platform\admin\layout.tsx`
 - **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
 - **NewsletterForm** [client] — `app\platform\admin\newsletters\newsletter-form.tsx`
