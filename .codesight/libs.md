@@ -110,7 +110,7 @@
   - function getSubscription: (subscriptionId) => void
   - function updateSubscription: (subscriptionId, data) => void
   - function cancelSubscription: (subscriptionId) => void
-  - _...2 more_
+  - _...6 more_
 - `lib\asaas\webhook.ts`
   - function verifyWebhookToken: (token) => boolean
   - function isEventProcessed: (eventId) => Promise<boolean>

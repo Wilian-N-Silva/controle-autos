@@ -7,7 +7,12 @@ export {
   cancelSubscription,
   createPayment,
   getSubscriptionPayments,
+  listCustomerPayments,
+  getOutstandingDebt,
+  formatOutstandingDebtMessage,
 } from './client'
+
+export type { OutstandingDebt } from './client'
 
 export {
   verifyWebhookToken,
