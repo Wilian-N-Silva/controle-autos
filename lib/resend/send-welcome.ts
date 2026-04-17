@@ -1,4 +1,4 @@
-import { resend, EMAIL_FROM } from './client'
+import { EMAIL_FROM, EMAIL_REPLY_TO_SUPPORT, resend } from './client'
 import WelcomeEmail from './templates/welcome'
 
 type SendWelcomeInput = {
@@ -15,6 +15,7 @@ export async function sendWelcomeEmail(
     const { error } = await resend.emails.send({
       from: EMAIL_FROM,
       to: input.to,
+      replyTo: EMAIL_REPLY_TO_SUPPORT,
       subject: `Bem-vindo ao Controle.autos, ${input.businessName}!`,
       react: WelcomeEmail({
         businessName: input.businessName,

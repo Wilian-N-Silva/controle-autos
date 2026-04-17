@@ -1,4 +1,4 @@
-import { resend, EMAIL_FROM } from './client'
+import { EMAIL_FROM, resend } from './client'
 import { env } from '../env'
 
 type SendSupportTicketInput = {

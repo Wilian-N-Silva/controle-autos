@@ -1,4 +1,4 @@
-import { resend, EMAIL_FROM } from './client'
+import { EMAIL_FROM, EMAIL_REPLY_TO_SUPPORT, resend } from './client'
 import NewLeadEmail from './templates/new-lead'
 
 type SendLeadNotificationInput = {
@@ -18,6 +18,7 @@ export async function sendLeadNotification(
     const { error } = await resend.emails.send({
       from: EMAIL_FROM,
       to: input.to,
+      replyTo: EMAIL_REPLY_TO_SUPPORT,
       subject: `Novo lead: ${input.leadName}${input.vehicleTitle ? ` — ${input.vehicleTitle}` : ''}`,
       react: NewLeadEmail({
         leadName: input.leadName,

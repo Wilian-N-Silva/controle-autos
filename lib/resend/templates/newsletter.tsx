@@ -1,14 +1,5 @@
-import {
-  Body,
-  Container,
-  Head,
-  Heading,
-  Hr,
-  Html,
-  Markdown,
-  Preview,
-  Text,
-} from '@react-email/components'
+import { Hr, Link, Markdown, Text } from '@react-email/components'
+import { EmailLayout, styles } from './components'
 
 type NewsletterEmailProps = {
   subject: string
@@ -22,79 +13,56 @@ export default function NewsletterEmail({
   unsubscribeUrl,
 }: NewsletterEmailProps) {
   return (
-    <Html>
-      <Head />
-      <Preview>{subject}</Preview>
-      <Body style={main}>
-        <Container style={container}>
-          <Heading style={heading}>{subject}</Heading>
+    <EmailLayout
+      preview={subject}
+      eyebrow="Novidades"
+      title={subject}
+      footer={
+        <>
+          Voce recebeu este e-mail porque sua unidade esta cadastrada no controle.autos.
+          {unsubscribeUrl && (
+            <>
+              {' '}
+              <Link href={unsubscribeUrl} style={unsubscribeLink}>
+                Cancelar inscricao
+              </Link>
+            </>
+          )}
+        </>
+      }
+    >
+      <Markdown
+        markdownCustomStyles={{
+          p: { ...styles.paragraph },
+          link: { color: '#2563eb' },
+          h2: {
+            color: '#111827',
+            fontSize: '18px',
+            fontWeight: '700',
+            margin: '24px 0 8px',
+          },
+          h3: {
+            color: '#111827',
+            fontSize: '15px',
+            fontWeight: '700',
+            margin: '20px 0 8px',
+          },
+          ul: { color: '#374151', fontSize: '15px', lineHeight: '24px' },
+          ol: { color: '#374151', fontSize: '15px', lineHeight: '24px' },
+        }}
+      >
+        {body}
+      </Markdown>
 
-          <Markdown
-            markdownCustomStyles={{
-              p: { fontSize: '14px', color: '#374151', lineHeight: '22px' },
-              link: { color: '#3b82f6' },
-              h2: { fontSize: '16px', fontWeight: '600', color: '#1a1a2e', margin: '20px 0 8px' },
-              h3: { fontSize: '14px', fontWeight: '600', color: '#1a1a2e', margin: '16px 0 8px' },
-              ul: { fontSize: '14px', color: '#374151', lineHeight: '22px' },
-              ol: { fontSize: '14px', color: '#374151', lineHeight: '22px' },
-            }}
-          >
-            {body}
-          </Markdown>
-
-          <Hr style={hr} />
-
-          <Text style={footer}>
-            Você recebeu este e-mail porque sua unidade está cadastrada no
-            Controle.autos.
-            {unsubscribeUrl && (
-              <>
-                {' '}
-                <a href={unsubscribeUrl} style={unsubscribeLink}>
-                  Cancelar inscrição
-                </a>
-              </>
-            )}
-          </Text>
-        </Container>
-      </Body>
-    </Html>
+      <Hr style={{ borderColor: '#e5e7eb', margin: '20px 0' }} />
+      <Text style={styles.small}>
+        Dica: responda este e-mail se quiser falar com o time.
+      </Text>
+    </EmailLayout>
   )
 }
 
-const main = {
-  backgroundColor: '#f6f9fc',
-  fontFamily:
-    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
-}
-
-const container = {
-  backgroundColor: '#ffffff',
-  margin: '0 auto',
-  padding: '24px',
-  borderRadius: '8px',
-  maxWidth: '560px',
-}
-
-const heading = {
-  fontSize: '20px',
-  fontWeight: '700' as const,
-  color: '#1a1a2e',
-  margin: '0 0 20px',
-}
-
-const hr = {
-  borderColor: '#e5e7eb',
-  margin: '24px 0 16px',
-}
-
-const footer = {
-  fontSize: '12px',
-  color: '#9ca3af',
-  lineHeight: '18px',
-}
-
 const unsubscribeLink = {
-  color: '#9ca3af',
+  color: '#6b7280',
   textDecoration: 'underline',
 }

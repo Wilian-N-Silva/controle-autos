@@ -1,4 +1,4 @@
-import { resend, EMAIL_FROM } from './client'
+import { EMAIL_FROM, EMAIL_REPLY_TO_SUPPORT, resend } from './client'
 import VerifyEmailTemplate from './templates/verify-email'
 
 type SendVerificationEmailInput = {
@@ -13,6 +13,7 @@ export async function sendVerificationEmail(
     const { error } = await resend.emails.send({
       from: EMAIL_FROM,
       to: input.to,
+      replyTo: EMAIL_REPLY_TO_SUPPORT,
       subject: 'Verifique seu e-mail — Controle.autos',
       react: VerifyEmailTemplate({
         verificationUrl: input.url,
