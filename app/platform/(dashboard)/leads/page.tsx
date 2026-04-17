@@ -1,6 +1,9 @@
 import { getLeads, getTenantVehiclesForFilter } from './actions'
+import { getTenant } from '@/lib/auth/get-tenant'
+import { getEntitlements } from '@/lib/entitlements'
 import LeadRow from './lead-row'
 import LeadFilters from './lead-filters'
+import LeadKanban from './lead-kanban'
 
 type Props = {
   searchParams: Promise<Record<string, string | undefined>>
@@ -15,10 +18,12 @@ export default async function LeadsPage({ searchParams }: Props) {
     from: params.from,
     to: params.to,
   }
-  const [leads, vehicles] = await Promise.all([
+  const [{ tenant }, leads, vehicles] = await Promise.all([
+    getTenant(),
     getLeads(filters),
     getTenantVehiclesForFilter(),
   ])
+  const entitlements = getEntitlements(tenant.planTier)
 
   return (
     <div className="flex flex-col gap-6">
@@ -39,6 +44,8 @@ export default async function LeadsPage({ searchParams }: Props) {
             clicam no WhatsApp na sua vitrine.
           </p>
         </div>
+      ) : entitlements.crmMode === 'kanban' ? (
+        <LeadKanban leads={leads} />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-white/10">
           <table className="w-full text-left">

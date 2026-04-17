@@ -132,6 +132,9 @@ async function seed() {
         color: 'Preto',
         usageValue: 28000,
         price: '134900.00',
+        photos: [
+          'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=80',
+        ],
         aiDescription:
           'Honda Civic EXL em excelente estado. Unico dono, revisoes em dia na concessionaria. Interior em couro, teto solar, central multimidia com Apple CarPlay e Android Auto. IPVA pago, pronto para transferencia.',
       },
@@ -150,6 +153,9 @@ async function seed() {
         color: 'Branco Perola',
         usageValue: 12000,
         price: '189900.00',
+        photos: [
+          'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1400&q=80',
+        ],
         aiDescription:
           'Corolla Cross hibrido com baixissima quilometragem. Motor flex hibrido com consumo excepcional. Completo de fabrica com sensores de estacionamento, camera de re e assistente de faixa.',
       },
@@ -168,6 +174,9 @@ async function seed() {
         color: 'Cinza Platinum',
         usageValue: 42000,
         price: '84900.00',
+        photos: [
+          'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=80',
+        ],
         aiDescription:
           'Polo TSI turbo automatico. Carro economico e esportivo. Rodas de liga leve, ar condicionado digital, direcao eletrica e vidros eletricos. Excelente custo-beneficio.',
       },
@@ -186,6 +195,9 @@ async function seed() {
         color: 'Vermelho',
         usageValue: 35000,
         price: '119900.00',
+        photos: [
+          'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1400&q=80',
+        ],
         aiDescription:
           'Toro Freedom turbo flex com cambio automatico CVT de 7 marchas. Cacamba com capacidade de 937 litros, ideal para trabalho e lazer. Multimidia de 7 polegadas com conexao sem fio.',
       },
@@ -205,6 +217,9 @@ async function seed() {
         usageValue: 55000,
         price: '68900.00',
         status: 'reserved' as const,
+        photos: [
+          'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+        ],
         aiDescription:
           'HB20S sedan com porta-malas de 475 litros. Carro ideal para familia e aplicativo. Ar condicionado, direcao eletrica, vidros e travas eletricas. Pneus novos, revisado.',
       },
