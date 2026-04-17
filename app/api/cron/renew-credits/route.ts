@@ -3,6 +3,7 @@ import { db } from '@/db'
 import { tenants } from '@/db/schema'
 import { renewMonthlyCredits } from '@/lib/credits'
 import { logOperationalEvent } from '@/lib/security/audit'
+import { isValidBearerToken } from '@/lib/security/bearer-token'
 import { and, eq, or, lt, isNull, inArray, sql } from 'drizzle-orm'
 import type { PlanTier } from '@/types'
 
@@ -14,10 +15,12 @@ import type { PlanTier } from '@/types'
  * Usage: GET /api/cron/renew-credits with Authorization: Bearer <CRON_SECRET>
  */
 export async function GET(request: NextRequest) {
-  const authHeader = request.headers.get('authorization')
-  const expected = process.env.CRON_SECRET
-
-  if (!expected || authHeader !== `Bearer ${expected}`) {
+  if (
+    !isValidBearerToken(
+      request.headers.get('authorization'),
+      process.env.CRON_SECRET,
+    )
+  ) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

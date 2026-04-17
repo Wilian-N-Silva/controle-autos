@@ -20,6 +20,13 @@ async function main() {
     sanitizeLogoSvgSource,
     publicAbuseSource,
     trackingScriptsSource,
+    bearerTokenSource,
+    webhookSource,
+    renewCreditsSource,
+    trialExpiringSource,
+    middlewareSource,
+    maskPlateSource,
+    feedSource,
   ] = await Promise.all([
     read('lib/security/safe-json.ts'),
     read('lib/security/internal-token.ts'),
@@ -31,6 +38,13 @@ async function main() {
     read('lib/images/sanitize-logo-svg.ts'),
     read('lib/security/public-abuse.ts'),
     read('app/s/[slug]/tracking-scripts.tsx'),
+    read('lib/security/bearer-token.ts'),
+    read('lib/asaas/webhook.ts'),
+    read('app/api/cron/renew-credits/route.ts'),
+    read('app/api/cron/trial-expiring/route.ts'),
+    read('middleware.ts'),
+    read('lib/security/mask-license-plate.ts'),
+    read('app/api/feed/[slug]/route.ts'),
   ])
 
   assert.match(safeJsonSource, /\[<>&\\u2028\\u2029\]/)
@@ -67,6 +81,29 @@ async function main() {
   assert.match(publicAbuseSource, /lead_submit: \{ windowMs: 10 \* 60 \* 1000, maxHits: 3 \}/)
   assert.match(publicAbuseSource, /whatsapp_click: \{ windowMs: 60 \* 1000, maxHits: 8 \}/)
   assert.match(publicAbuseSource, /phone_click: \{ windowMs: 60 \* 1000, maxHits: 8 \}/)
+
+  // Bearer token helper — timing-safe via isValidInternalToken
+  assert.match(bearerTokenSource, /isValidInternalToken/)
+  assert.match(bearerTokenSource, /authorizationHeader\.slice\(BEARER_PREFIX\.length\)/)
+
+  // Webhook Asaas uses timing-safe comparison
+  assert.match(webhookSource, /isValidInternalToken\(process\.env\.ASAAS_WEBHOOK_TOKEN, token\)/)
+  assert.doesNotMatch(webhookSource, /token === expected/)
+
+  // Cron routes use isValidBearerToken, not raw !==
+  assert.match(renewCreditsSource, /isValidBearerToken\(/)
+  assert.doesNotMatch(renewCreditsSource, /authHeader !== `Bearer \$\{expected\}`/)
+  assert.match(trialExpiringSource, /isValidBearerToken\(/)
+  assert.doesNotMatch(trialExpiringSource, /authHeader !== `Bearer \$\{expected\}`/)
+
+  // Middleware sets HSTS in production
+  assert.match(middlewareSource, /Strict-Transport-Security/)
+  assert.match(middlewareSource, /max-age=31536000; includeSubDomains; preload/)
+
+  // License plate mask helper + applied in public XML feed
+  assert.match(maskPlateSource, /'\*'\.repeat\(trimmed\.length - 1\) \+ trimmed\.slice\(-1\)/)
+  assert.match(feedSource, /maskLicensePlate\(v\.licensePlate\)/)
+  assert.doesNotMatch(feedSource, /escapeXml\(v\.licensePlate\)/)
 
   console.log('Security checks passed.')
 }

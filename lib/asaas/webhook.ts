@@ -5,12 +5,11 @@ import { createNotification } from '@/lib/notifications'
 import { trackFunnelEvent } from '@/lib/analytics/funnel'
 import { eq, sql } from 'drizzle-orm'
 import { logOperationalEvent } from '@/lib/security/audit'
+import { isValidInternalToken } from '@/lib/security/internal-token'
 import type { AsaasWebhookPayload } from '@/types'
 
 export function verifyWebhookToken(token: string | null): boolean {
-  const expected = process.env.ASAAS_WEBHOOK_TOKEN
-  if (!expected || !token) return false
-  return token === expected
+  return isValidInternalToken(process.env.ASAAS_WEBHOOK_TOKEN, token)
 }
 
 export async function isEventProcessed(eventId: string): Promise<boolean> {

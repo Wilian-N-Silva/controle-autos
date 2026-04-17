@@ -1,6 +1,6 @@
 # controle-autos — Wiki
 
-_Generated 2026-04-16 — re-run `npx codesight --wiki` if the codebase has changed._
+_Generated 2026-04-17 — re-run `npx codesight --wiki` if the codebase has changed._
 
 Structural map compiled from source code via AST. No LLM — deterministic, 200ms.
 
@@ -17,9 +17,9 @@ Structural map compiled from source code via AST. No LLM — deterministic, 200m
 
 ## Quick Stats
 
-- Routes: **11**
+- Routes: **10**
 - Models: **6**
-- Components: **123**
+- Components: **133**
 - Env vars: **29** required, **10** with defaults
 
 ## How to Use
@@ -47,4 +47,4 @@ These exist in your codebase but are **not** reflected in wiki articles:
 When in doubt, search the source. The wiki is a starting point, not a complete inventory.
 
 ---
-_Last compiled: 2026-04-16 · 7 articles · [codesight](https://github.com/Houseofmvps/codesight)_
+_Last compiled: 2026-04-17 · 7 articles · [codesight](https://github.com/Houseofmvps/codesight)_

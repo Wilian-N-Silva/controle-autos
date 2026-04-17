@@ -4,6 +4,7 @@ import { tenants } from '@/db/schema'
 import { user } from '@/db/schema/auth-schema'
 import { sendTrialExpiringEmail } from '@/lib/resend/send-trial-expiring'
 import { logOperationalEvent } from '@/lib/security/audit'
+import { isValidBearerToken } from '@/lib/security/bearer-token'
 import { and, eq, between } from 'drizzle-orm'
 
 /**
@@ -14,10 +15,12 @@ import { and, eq, between } from 'drizzle-orm'
  * Usage: GET /api/cron/trial-expiring with Authorization: Bearer <CRON_SECRET>
  */
 export async function GET(request: NextRequest) {
-  const authHeader = request.headers.get('authorization')
-  const expected = process.env.CRON_SECRET
-
-  if (!expected || authHeader !== `Bearer ${expected}`) {
+  if (
+    !isValidBearerToken(
+      request.headers.get('authorization'),
+      process.env.CRON_SECRET,
+    )
+  ) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

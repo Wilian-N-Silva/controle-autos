@@ -7,7 +7,6 @@
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
 - `app\api\profile\upload\route.ts` — function POST: (request) => void
-- `app\api\vehicles\description\route.ts` — function POST: () => void
 - `app\api\vehicles\upload\route.ts` — function POST: (request) => void
 - `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
 - `app\platform\(auth)\forgot-password\actions.ts` — function requestPasswordReset: (formData) => void
@@ -100,6 +99,7 @@
 - `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
 - `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
 - `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\ai\pricing.ts` — function calculateCostUsd: (model, tokensInput, tokensOutput) => number | null, const AI_PRICING_LAST_UPDATED
 - `lib\analytics\client-events.ts` — function emitClientFunnelEvent: (payload) => void
 - `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
 - `lib\analytics\track.ts` — function track: (params) => Promise<void>
@@ -235,11 +235,13 @@
 - `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
 - `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
 - `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void, function logOperationalEvent: (event, details) => void
+- `lib\security\bearer-token.ts` — function isValidBearerToken: (authorizationHeader, expectedToken) => boolean
 - `lib\security\domain.ts`
   - function normalizeDomain: (value) => string
   - function isValidDomain: (value) => boolean
   - function isSafeCustomDomain: (value) => boolean
 - `lib\security\internal-token.ts` — function isValidInternalToken: (expectedToken, candidateToken) => boolean
+- `lib\security\mask-license-plate.ts` — function maskLicensePlate: (plate) => string
 - `lib\security\public-abuse.ts`
   - function getPublicClientContext: () => Promise<PublicClientContext>
   - function enforcePublicActionRateLimit: (action, tenantId, context) => Promise<RateLimitResult>

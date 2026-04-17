@@ -2,9 +2,9 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**91 library files** across 27 modules
+**97 library files** across 29 modules
 
-## App (35 files)
+## App (34 files)
 
 - `app\platform\(auth)\onboarding\actions.ts` — checkSlug, getOnboardingState, saveOnboardingStep, saveOptionalStep, completeOnboarding, resetOnboardingForNewStore, …
 - `app\platform\(dashboard)\vehicles\actions.ts` — createVehicle, updateVehicle, updateVehicleStatus, deleteVehicle, updateVehiclePhotos, getVehicles, …
@@ -30,8 +30,8 @@
 - `app\api\feed\[slug]\route.ts` — GET
 - `app\api\newsletter\unsubscribe\route.ts` — GET
 - `app\api\profile\upload\route.ts` — POST
-- `app\api\vehicles\description\route.ts` — POST
-- _…and 10 more files_
+- `app\api\vehicles\upload\route.ts` — POST
+- _…and 9 more files_
 
 ## Resend (9 files)
 
@@ -45,6 +45,16 @@
 - `lib\resend\send-verification-email.ts` — sendVerificationEmail
 - `lib\resend\send-welcome.ts` — sendWelcomeEmail
 
+## Security (7 files)
+
+- `lib\security\domain.ts` — normalizeDomain, isValidDomain, isSafeCustomDomain
+- `lib\security\public-abuse.ts` — getPublicClientContext, enforcePublicActionRateLimit, isLikelyAutomatedLeadSubmission
+- `lib\security\audit.ts` — logSecurityEvent, logOperationalEvent
+- `lib\security\bearer-token.ts` — isValidBearerToken
+- `lib\security\internal-token.ts` — isValidInternalToken
+- `lib\security\mask-license-plate.ts` — maskLicensePlate
+- `lib\security\safe-json.ts` — serializeJsonForHtmlScript
+
 ## Entitlements (5 files)
 
 - `lib\entitlements\plans.ts` — getEntitlements, CrmMode, PostTemplateMode, MetricsMode, PlateSearchCycle, PlanEntitlements, …
@@ -52,14 +62,6 @@
 - `lib\entitlements\plate-search.ts` — getPlateSearchBalance, resetPlateSearchCycleIfNeeded, assertCanSearchPlate, consumePlateSearch, PlateSearchBalance
 - `lib\entitlements\pricing.ts` — getPlanPrice, PLAN_LABELS, UPSELL_PRICES
 - `lib\entitlements\storefront.ts` — getStorefrontStatus, isStorefrontAvailable, StorefrontStatus
-
-## Security (5 files)
-
-- `lib\security\domain.ts` — normalizeDomain, isValidDomain, isSafeCustomDomain
-- `lib\security\public-abuse.ts` — getPublicClientContext, enforcePublicActionRateLimit, isLikelyAutomatedLeadSubmission
-- `lib\security\audit.ts` — logSecurityEvent, logOperationalEvent
-- `lib\security\internal-token.ts` — isValidInternalToken
-- `lib\security\safe-json.ts` — serializeJsonForHtmlScript
 
 ## Credits (4 files)
 
@@ -85,6 +87,12 @@
 - `lib\images\upload-policy.ts` — parseUploadKind, getAllowedUploadTypes, isSvgLogoUpload, UploadKind
 - `lib\images\optimize.ts` — optimizeImage
 - `lib\images\sanitize-logo-svg.ts` — sanitizeLogoSvg
+
+## Themes (3 files)
+
+- `themes\default\actions.ts` — getTenantBySlug, getTenantStorefrontStatus, getPublicVehicles, getPublicVehicleBySlug
+- `themes\default\track-actions.ts` — trackWhatsAppClick, trackPhoneClick
+- `themes\default\lead-actions.ts` — submitLead
 
 ## Asaas (2 files)
 

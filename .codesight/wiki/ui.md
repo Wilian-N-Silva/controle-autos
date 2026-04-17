@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**123 components** (react)
+**133 components** (react)
 
 ## Client Components
 
