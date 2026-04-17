@@ -1,4 +1,8 @@
-import { resend, EMAIL_FROM } from './client'
+import {
+  EMAIL_FROM_NEWSLETTER,
+  EMAIL_REPLY_TO_CONTACT,
+  resend,
+} from './client'
 import NewsletterEmail from './templates/newsletter'
 import { buildUnsubscribeUrl } from '@/lib/newsletter/unsubscribe-token'
 
@@ -25,8 +29,9 @@ export async function sendNewsletterEmail(
       const batch = input.recipients.slice(i, i + batchSize)
 
       const emails = batch.map((recipient) => ({
-        from: EMAIL_FROM,
+        from: EMAIL_FROM_NEWSLETTER,
         to: recipient.email,
+        replyTo: EMAIL_REPLY_TO_CONTACT,
         subject: input.subject,
         react: NewsletterEmail({
           subject: input.subject,

@@ -62,9 +62,16 @@ Uploads enter through:
 | Variable | Used by | Notes |
 | --- | --- | --- |
 | `RESEND_API_KEY` | `lib/resend/client.ts`, `lib/env.ts` | Required for all transactional and newsletter email. |
-| `RESEND_FROM_EMAIL` | `lib/resend/client.ts`, `lib/env.ts` | Shared sender address. |
+| `RESEND_FROM_EMAIL` | `lib/resend/client.ts`, `lib/env.ts` | Product/support sender. Recommended: `controle.autos <notificacoes@controle.autos>`. |
+| `RESEND_BILLING_FROM_EMAIL` | `lib/resend/client.ts`, `lib/env.ts` | Billing sender. Recommended: `controle.autos Financeiro <financeiro@controle.autos>`. |
+| `RESEND_NEWSLETTER_FROM_EMAIL` | `lib/resend/client.ts`, `lib/env.ts` | Newsletter sender. Recommended: `controle.autos <newsletter@controle.autos>`. |
+| `SUPPORT_EMAIL` | `lib/resend/client.ts`, `lib/resend/send-support-ticket.ts`, `lib/env.ts` | Support inbox and transactional reply-to. Recommended: `suporte@controle.autos`. |
+| `BILLING_EMAIL` | `lib/resend/client.ts`, `lib/env.ts` | Billing reply-to. Recommended: `financeiro@controle.autos`. |
+| `CONTACT_EMAIL` | `lib/resend/client.ts`, `lib/env.ts` | General contact and newsletter reply-to. Recommended: `contato@controle.autos`. |
+| `PRIVACY_EMAIL` | `lib/env.ts` | LGPD/privacy operational alias. Recommended: `privacidade@controle.autos`. |
+| `SECURITY_EMAIL` | `lib/env.ts` | Security report operational alias. Recommended: `security@controle.autos`. |
 
-Email modules live under `lib/resend/` and include welcome, verification, reset password, lead notifications, newsletters, trial-expiring reminders, and billing notifications.
+Email modules live under `lib/resend/` and include welcome, verification, reset password, lead notifications, newsletters, trial-expiring reminders, and billing notifications. Shared editable layout primitives live in `lib/resend/templates/components.tsx`.
 
 ## Asaas Billing
 
@@ -144,6 +151,8 @@ Also configure:
 
 - `RESEND_API_KEY`
 - `RESEND_FROM_EMAIL`
+- optionally `RESEND_BILLING_FROM_EMAIL`
+- optionally `RESEND_NEWSLETTER_FROM_EMAIL`
 
 ### Add billing flows
 

@@ -1,4 +1,4 @@
-import { resend, EMAIL_FROM } from './client'
+import { EMAIL_FROM, EMAIL_REPLY_TO_SUPPORT, resend } from './client'
 import ResetPasswordEmail from './templates/reset-password'
 
 type SendResetPasswordInput = {
@@ -14,6 +14,7 @@ export async function sendResetPasswordEmail(
     const { error } = await resend.emails.send({
       from: EMAIL_FROM,
       to: input.to,
+      replyTo: EMAIL_REPLY_TO_SUPPORT,
       subject: 'Redefinir sua senha — Controle.autos',
       react: ResetPasswordEmail({
         resetUrl: input.resetUrl,

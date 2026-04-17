@@ -24,9 +24,25 @@ const serverSchema = z.object({
     ? z.string().default('re_123')
     : z.string().startsWith('re_', 'RESEND_API_KEY must start with re_'),
 
-  RESEND_FROM_EMAIL: z.string().default('onboarding@resend.dev'),
+  RESEND_FROM_EMAIL: z.string().default('controle.autos <notificacoes@controle.autos>'),
+
+  RESEND_BILLING_FROM_EMAIL: z
+    .string()
+    .default('controle.autos Financeiro <financeiro@controle.autos>'),
+
+  RESEND_NEWSLETTER_FROM_EMAIL: z
+    .string()
+    .default('controle.autos <newsletter@controle.autos>'),
 
   SUPPORT_EMAIL: z.string().default('suporte@controle.autos'),
+
+  BILLING_EMAIL: z.string().default('financeiro@controle.autos'),
+
+  CONTACT_EMAIL: z.string().default('contato@controle.autos'),
+
+  PRIVACY_EMAIL: z.string().default('privacidade@controle.autos'),
+
+  SECURITY_EMAIL: z.string().default('security@controle.autos'),
 
   CRON_SECRET: isDev
     ? z.string().default('dev-cron-secret')
