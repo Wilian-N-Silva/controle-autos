@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { tenants, vehicles } from '@/db/schema'
 import { buildTenantHostname } from '@/lib/tenant/url-builder'
+import { maskLicensePlate } from '@/lib/security/mask-license-plate'
 import { eq, and, inArray, desc } from 'drizzle-orm'
 
 function escapeXml(str: string): string {
@@ -89,7 +90,7 @@ export async function GET(
     <price>${v.price}</price>${v.promotionalPrice ? `\n    <promotional_price>${v.promotionalPrice}</promotional_price>` : ''}
     <type>${escapeXml(v.type)}</type>
     <body_type>${escapeXml(v.bodyType)}</body_type>
-    <license_plate>${escapeXml(v.licensePlate)}</license_plate>
+    <license_plate>${escapeXml(maskLicensePlate(v.licensePlate))}</license_plate>
     <armored>${v.armored ? 'true' : 'false'}</armored>
     <status>${escapeXml(v.status)}</status>
     <url>${escapeXml(`${storeUrl}/veiculo/${v.slug}`)}</url>

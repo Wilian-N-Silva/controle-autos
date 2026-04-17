@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Route list and file locations extracted via AST. Read the source files listed below before implementing or modifying this subsystem.
 
-The Route subsystem handles **10 routes** and touches: auth, db, email, cache.
+The Route subsystem handles **9 routes** and touches: auth, db, email, cache.
 
 ## Routes
 
@@ -20,8 +20,6 @@ The Route subsystem handles **10 routes** and touches: auth, db, email, cache.
   `app/api/newsletter/unsubscribe/route.ts`
 - `POST` `/api/profile/upload` → out: { error } [auth, upload]
   `app/api/profile/upload/route.ts`
-- `POST` `/api/vehicles/description` → out: { error }
-  `app/api/vehicles/description/route.ts`
 - `POST` `/api/vehicles/upload` → out: { error } [auth, db, upload]
   `app/api/vehicles/upload/route.ts`
 - `GET` `/v/[code]` params(code) [db]
@@ -37,7 +35,6 @@ Read these before implementing or modifying this subsystem:
 - `app/api/feed/[slug]/route.ts`
 - `app/api/newsletter/unsubscribe/route.ts`
 - `app/api/profile/upload/route.ts`
-- `app/api/vehicles/description/route.ts`
 - `app/api/vehicles/upload/route.ts`
 - `app/v/[code]/route.ts`
 

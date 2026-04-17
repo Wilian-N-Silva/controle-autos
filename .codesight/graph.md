@@ -20,7 +20,6 @@
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
 - `app\s\[slug]\actions.ts` — imported by **3** files
 - `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
-- `db\schema\auth-schema.ts` — imported by **3** files
 - `themes\default\actions.ts` — imported by **3** files
 - `themes\default\store-unavailable.tsx` — imported by **3** files
 

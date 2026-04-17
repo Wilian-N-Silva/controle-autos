@@ -71,6 +71,12 @@ function withSecurityHeaders(
     'camera=(), microphone=(), geolocation=(), payment=()',
   )
   response.headers.set('Content-Security-Policy', buildContentSecurityPolicy(request))
+  if (process.env.NODE_ENV === 'production') {
+    response.headers.set(
+      'Strict-Transport-Security',
+      'max-age=31536000; includeSubDomains; preload',
+    )
+  }
   return response
 }
 
