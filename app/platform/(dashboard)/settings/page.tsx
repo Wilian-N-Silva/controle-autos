@@ -55,7 +55,9 @@ export default async function SettingsPage({ searchParams }: Props) {
         <BillingSection tenant={tenant} paymentLink={paymentLink} />
       )}
       {activeTab === 'integracoes' && <TrackingTagsSection config={config} />}
-      {activeTab === 'dominio' && <DomainsSection domains={domains} />}
+      {activeTab === 'dominio' && (
+        <DomainsSection domains={domains} tenantSlug={tenant.slug} />
+      )}
       {activeTab === 'seguranca' && <TwoFactorSection />}
       {activeTab === 'senha' && <PasswordSection />}
     </div>

@@ -1,6 +1,11 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 export default function ShowcaseSection() {
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+  const protocol = rootDomain.includes('localhost') ? 'http' : 'https'
+  const demoUrl = `${protocol}://demo.${rootDomain}`
+
   return (
     <section className="flex justify-center  bg-white text-nocturne-800">
       <div className="flex flex-col w-full max-w-304 gap-6 items-center py-16">
@@ -13,6 +18,15 @@ export default function ShowcaseSection() {
             e publique sua vitrine em segundos. Sem curvas de aprendizado, sem
             perda de tempo.
           </h2>
+          <div className="flex justify-center">
+            <Link
+              href={demoUrl}
+              target="_blank"
+              className="rounded-lg bg-nocturne-900 px-5 py-3 text-sm font-semibold text-white hover:bg-nocturne-800"
+            >
+              Ver vitrine demo
+            </Link>
+          </div>
         </div>
         <div className="rounded-4xl overflow-hidden">
           <Image

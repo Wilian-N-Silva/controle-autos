@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import { Inter } from 'next/font/google'
 import { getTenantBySlug, getTenantStorefrontStatus } from './actions'
 import StoreUnavailable from './store-unavailable'
-import TrackingScripts from './tracking-scripts'
+import ConsentTracking from './consent-tracking'
 import type { TenantConfig } from '@/types/tenant-config'
 import type { Metadata } from 'next'
 import '../../globals.css'
@@ -68,30 +69,17 @@ export default async function TenantLayout({ children, params }: LayoutProps) {
 
   return (
     <html lang="pt-BR">
-      <head>
-        <TrackingScripts config={config} />
-      </head>
       <body className={`${inter.className} min-h-screen bg-white text-gray-900`} style={{ '--tenant-primary': primaryColor } as React.CSSProperties}>
-      {/* GTM noscript fallback */}
-      {config.gtmId && (
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${config.gtmId}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-      )}
+      <ConsentTracking config={config} />
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-3">
             {tenant.logoUrl ? (
               <img
                 src={tenant.logoUrl}
                 alt={tenant.businessName}
-                className="h-10 w-auto object-contain"
+                className="h-10 max-w-40 object-contain"
               />
             ) : (
               <span
@@ -104,12 +92,16 @@ export default async function TenantLayout({ children, params }: LayoutProps) {
           </div>
 
           <div className="flex items-center gap-4 text-sm text-gray-500">
+            <Link href="/" className="hidden hover:text-gray-900 sm:inline">
+              Estoque
+            </Link>
             {tenant.phoneWhatsapp && (
               <a
                 href={`https://wa.me/55${tenant.phoneWhatsapp.replace(/\D/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gray-900 transition-colors"
+                className="rounded-lg px-3 py-2 font-medium text-white transition-colors"
+                style={{ backgroundColor: primaryColor }}
               >
                 WhatsApp
               </a>
@@ -126,10 +118,16 @@ export default async function TenantLayout({ children, params }: LayoutProps) {
       <main>{children}</main>
 
       {/* Footer */}
-      <footer className="border-t border-gray-100 py-8 mt-12">
-        <div className="max-w-6xl mx-auto px-4 text-sm text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="mt-12 border-t border-gray-100 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-gray-400 sm:flex-row">
           <span>&copy; {new Date().getFullYear()} {tenant.businessName}</span>
-          <span>
+          <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <a
+              href="https://controle.autos/legal/politica-de-privacidade"
+              className="text-gray-500 hover:text-gray-700 transition-colors"
+            >
+              Privacidade
+            </a>
             Powered by{' '}
             <a
               href="https://controle.autos"

@@ -34,10 +34,43 @@ const statusConfig: Record<
   disabled: { label: 'Desativado', color: 'bg-white/10 text-white/50' },
 }
 
+function HealthRow({
+  label,
+  value,
+  action,
+  copied,
+  onCopy,
+}: {
+  label: string
+  value: string
+  action?: string
+  copied?: boolean
+  onCopy?: () => void
+}) {
+  return (
+    <div className="min-w-0 rounded-lg bg-white/5 p-3">
+      <p className="text-xs text-white/35">{label}</p>
+      <p className="mt-1 truncate text-sm font-medium text-white/75">{value}</p>
+      {onCopy && action && (
+        <button
+          type="button"
+          onClick={onCopy}
+          className="mt-2 inline-flex items-center gap-1.5 text-xs text-blue-300 hover:text-blue-200"
+        >
+          {copied ? <CheckIcon className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
+          {copied ? 'Copiado' : action}
+        </button>
+      )}
+    </div>
+  )
+}
+
 export default function DomainsSection({
   domains: initialDomains,
+  tenantSlug,
 }: {
   domains: TenantDomain[]
+  tenantSlug: string
 }) {
   const [domains, setDomains] = useState(initialDomains)
   const [domainInput, setDomainInput] = useState('')
@@ -105,6 +138,16 @@ export default function DomainsSection({
 
   if (entitlement === null) return null
 
+  const activeDomain = domains.find((domain) => domain.status === 'active')
+  const storefrontUrl = activeDomain
+    ? `https://${activeDomain.domain}`
+    : `${protocol}://${tenantSlug}.${rootDomain}`
+  const feedUrl = `${protocol}://${rootDomain}/api/feed/${tenantSlug}`
+  const lastCheck = domains
+    .map((domain) => domain.lastCheckAt)
+    .filter(Boolean)
+    .sort((a, b) => new Date(b!).getTime() - new Date(a!).getTime())[0]
+
   if (entitlement === 'locked') {
     return (
       <section className="flex flex-col gap-4 bg-white/5 rounded-xl p-6">
@@ -159,6 +202,41 @@ export default function DomainsSection({
           <ExternalLinkIcon className="w-3 h-3" />
           Como configurar
         </a>
+      </div>
+
+      <div className="grid gap-3 rounded-lg border border-white/10 bg-nocturne-950/60 p-4 md:grid-cols-2">
+        <HealthRow
+          label="Vitrine canonica"
+          value={storefrontUrl}
+          action="Copiar URL"
+          onCopy={() => copyToClipboard(storefrontUrl)}
+          copied={copiedValue === storefrontUrl}
+        />
+        <HealthRow
+          label="Feed XML para portais"
+          value={feedUrl}
+          action="Copiar feed"
+          onCopy={() => copyToClipboard(feedUrl)}
+          copied={copiedValue === feedUrl}
+        />
+        <HealthRow
+          label="Status do dominio"
+          value={
+            activeDomain
+              ? `Ativo: ${activeDomain.domain}`
+              : domains[0]
+                ? statusConfig[domains[0].status]?.label ?? domains[0].status
+                : 'Sem dominio personalizado'
+          }
+        />
+        <HealthRow
+          label="Ultima verificacao"
+          value={
+            lastCheck
+              ? new Date(lastCheck).toLocaleString('pt-BR')
+              : 'Ainda nao verificado'
+          }
+        />
       </div>
 
       <form onSubmit={handleAdd} className="flex gap-2">
