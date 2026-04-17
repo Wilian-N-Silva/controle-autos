@@ -19,7 +19,17 @@ export type LookupPlateResult =
   | { ok: true; data: PlateTransformResult }
   | { ok: false; error: string }
 
+function normalizePlate(value: string): string | null {
+  const normalized = value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()
+  return /^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(normalized) ? normalized : null
+}
+
 export async function lookupPlate(plate: string): Promise<LookupPlateResult> {
+  const normalizedPlate = normalizePlate(plate)
+  if (!normalizedPlate) {
+    return { ok: false, error: 'Placa invalida' }
+  }
+
   const { tenant } = await getTenant()
 
   // Check plate search quota (also checks read-only/trial status)
@@ -39,7 +49,10 @@ export async function lookupPlate(plate: string): Promise<LookupPlateResult> {
         throw new Error('Plate API not configured')
       }
 
-      const res = await fetch(`${endpoint}/${plate}/${token}`)
+      const normalizedEndpoint = endpoint.replace(/\/+$/, '')
+      const res = await fetch(
+        `${normalizedEndpoint}/${encodeURIComponent(normalizedPlate)}/${encodeURIComponent(token)}`,
+      )
       if (!res.ok) {
         throw new Error(`API returned ${res.status}`)
       }
@@ -62,7 +75,7 @@ export async function lookupPlate(plate: string): Promise<LookupPlateResult> {
     // Persist audit trail
     await db.insert(vehiclePlateQueries).values({
       tenantId: tenant.id,
-      plate,
+      plate: normalizedPlate,
       rawPayload: responseData,
       status,
       detectedMissingFields: transformed.missingFields,
@@ -78,7 +91,7 @@ export async function lookupPlate(plate: string): Promise<LookupPlateResult> {
       .insert(vehiclePlateQueries)
       .values({
         tenantId: tenant.id,
-        plate,
+        plate: normalizedPlate,
         rawPayload: null,
         status: 'error',
         detectedMissingFields: null,

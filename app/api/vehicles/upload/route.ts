@@ -11,6 +11,7 @@ import { logOperationalEvent } from '@/lib/security/audit'
 import {
   getAllowedUploadTypes,
   isSvgLogoUpload,
+  matchesUploadSignature,
   parseUploadKind,
 } from '@/lib/images/upload-policy'
 
@@ -50,7 +51,9 @@ export async function POST(request: NextRequest) {
         error:
           kind === 'logo'
             ? 'Invalid file type. Accepted: JPEG, PNG, WebP or sanitized SVG for logos.'
-            : 'Invalid file type. Accepted: JPEG, PNG, WebP or ICO.',
+            : kind === 'favicon'
+              ? 'Invalid file type. Accepted: JPEG, PNG, WebP or ICO.'
+              : 'Invalid file type. Accepted: JPEG, PNG or WebP.',
       },
       { status: 400 },
     )
@@ -64,6 +67,13 @@ export async function POST(request: NextRequest) {
   }
 
   const raw = Buffer.from(await file.arrayBuffer())
+
+  if (!matchesUploadSignature(kind, file.type, raw)) {
+    return NextResponse.json(
+      { error: 'Invalid file content for declared type.' },
+      { status: 400 },
+    )
+  }
 
   let buffer: Buffer
   let contentType: string
@@ -82,7 +92,7 @@ export async function POST(request: NextRequest) {
   } else {
     buffer = raw
     contentType = file.type
-    ext = file.name.split('.').pop() || 'bin'
+    ext = 'ico'
   }
 
   const filename = `${nanoid(12)}.${ext}`

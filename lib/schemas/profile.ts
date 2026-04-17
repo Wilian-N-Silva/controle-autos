@@ -5,7 +5,7 @@ function emptyToUndefined(value: string | undefined) {
   return trimmed ? trimmed : undefined
 }
 
-const safePublicUrl = z
+const safeHttpUrl = z
   .string()
   .trim()
   .url('URL inválida')
@@ -18,9 +18,31 @@ const safePublicUrl = z
     }
   }, 'Use apenas URLs HTTP ou HTTPS')
 
-const optionalSafePublicUrl = z.preprocess(
+function isControlledPublicAssetUrl(value: string): boolean {
+  const publicUrl = process.env.R2_PUBLIC_URL
+  if (!publicUrl) return false
+
+  try {
+    const asset = new URL(value)
+    const base = new URL(publicUrl)
+    const basePath = base.pathname.endsWith('/')
+      ? base.pathname
+      : `${base.pathname}/`
+
+    return asset.origin === base.origin && asset.pathname.startsWith(basePath)
+  } catch {
+    return false
+  }
+}
+
+const controlledPublicAssetUrl = safeHttpUrl.refine(
+  isControlledPublicAssetUrl,
+  'Envie logotipo e favicon pelo upload da plataforma.',
+)
+
+const optionalControlledPublicAssetUrl = z.preprocess(
   (value) => emptyToUndefined(typeof value === 'string' ? value : undefined),
-  safePublicUrl.optional(),
+  controlledPublicAssetUrl.optional(),
 )
 
 const optionalTrimmedEmail = z.preprocess(
@@ -55,12 +77,12 @@ const optionalInstagramHandle = z.preprocess(
 
 const optionalFacebookUrl = z.preprocess(
   (value) => emptyToUndefined(typeof value === 'string' ? value : undefined),
-  safePublicUrl.optional(),
+  safeHttpUrl.optional(),
 )
 
 export const profileSchema = z.object({
-  logoUrl: optionalSafePublicUrl,
-  faviconUrl: optionalSafePublicUrl,
+  logoUrl: optionalControlledPublicAssetUrl,
+  faviconUrl: optionalControlledPublicAssetUrl,
   primaryColor: optionalHexColor,
   phoneWhatsapp: optionalWhatsapp,
   email: optionalTrimmedEmail,

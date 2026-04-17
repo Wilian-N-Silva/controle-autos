@@ -27,6 +27,9 @@ async function main() {
     middlewareSource,
     maskPlateSource,
     feedSource,
+    apiFeedRouteSource,
+    profileSchemaSource,
+    plateLookupSource,
   ] = await Promise.all([
     read('lib/security/safe-json.ts'),
     read('lib/security/internal-token.ts'),
@@ -44,7 +47,10 @@ async function main() {
     read('app/api/cron/trial-expiring/route.ts'),
     read('middleware.ts'),
     read('lib/security/mask-license-plate.ts'),
-    read('app/api/feed/[slug]/route.ts'),
+    read('lib/feed/vehicle-feed.ts'),
+    read('app/api/feed/route.ts'),
+    read('lib/schemas/profile.ts'),
+    read('app/platform/(dashboard)/vehicles/actions-plate.ts'),
   ])
 
   assert.match(safeJsonSource, /\[<>&\\u2028\\u2029\]/)
@@ -62,10 +68,18 @@ async function main() {
 
   assert.match(uploadPolicySource, /type UploadKind = 'photo' \| 'logo' \| 'favicon'/)
   assert.match(uploadPolicySource, /kind === 'logo'/)
+  assert.match(uploadPolicySource, /kind === 'favicon'/)
   assert.match(uploadPolicySource, /SVG_LOGO_TYPE/)
+  assert.match(uploadPolicySource, /matchesUploadSignature/)
+  assert.doesNotMatch(
+    uploadPolicySource,
+    /const RASTER_ALLOWED_TYPES = \[[\s\S]*image\/x-icon[\s\S]*\] as const\s+const FAVICON_ALLOWED_TYPES/,
+  )
   assert.match(uploadRouteSource, /parseUploadKind\(formData\.get\('kind'\)\)/)
   assert.match(uploadRouteSource, /getAllowedUploadTypes\(kind\)/)
   assert.match(uploadRouteSource, /isSvgLogoUpload\(kind, file\.type\)/)
+  assert.match(uploadRouteSource, /matchesUploadSignature\(kind, file\.type, raw\)/)
+  assert.match(uploadRouteSource, /ext = 'ico'/)
 
   assert.match(sanitizeLogoSvgSource, /\.webp\(\{ quality: LOGO_QUALITY \}\)/)
   assert.match(sanitizeLogoSvgSource, /contentType: 'image\/webp'/)
@@ -104,6 +118,23 @@ async function main() {
   assert.match(maskPlateSource, /'\*'\.repeat\(trimmed\.length - 1\) \+ trimmed\.slice\(-1\)/)
   assert.match(feedSource, /maskLicensePlate\(v\.licensePlate\)/)
   assert.doesNotMatch(feedSource, /escapeXml\(v\.licensePlate\)/)
+
+  // Public XML feed follows storefront entitlement rules and exposes /api/feed by host
+  assert.match(feedSource, /getStorefrontStatus\(tenant\)/)
+  assert.match(feedSource, /status === 'unavailable'/)
+  assert.match(feedSource, /'Cache-Control': cacheControl/)
+  assert.match(apiFeedRouteSource, /resolveFeedSlugFromHost/)
+  assert.match(middlewareSource, /'\/api\/feed'/)
+
+  // Public branding assets must use controlled uploaded asset URLs
+  assert.match(profileSchemaSource, /isControlledPublicAssetUrl/)
+  assert.match(profileSchemaSource, /process\.env\.R2_PUBLIC_URL/)
+  assert.match(profileSchemaSource, /optionalControlledPublicAssetUrl/)
+
+  // Server-side plate lookup normalization and URL encoding
+  assert.match(plateLookupSource, /normalizePlate/)
+  assert.match(plateLookupSource, /encodeURIComponent\(normalizedPlate\)/)
+  assert.match(plateLookupSource, /encodeURIComponent\(token\)/)
 
   console.log('Security checks passed.')
 }
