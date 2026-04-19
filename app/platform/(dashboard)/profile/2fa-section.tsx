@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { authClient } from '@/lib/auth-client'
 import { useTenant } from '@/lib/contexts/tenant-context'
 import Button from '@/app/components/button'
-import Image from 'next/image'
 
 export default function TwoFactorSection() {
   const { user } = useTenant()
@@ -38,7 +37,7 @@ export default function TwoFactorSection() {
         const parsedUrl = new URL(res.data.totpURI)
         const secretParam = parsedUrl.searchParams.get('secret')
         if (secretParam) rawSecret = secretParam
-      } catch (e) {}
+      } catch {}
 
       setQrCode({ uri: res.data.totpURI, secret: rawSecret })
       setQrImage(qrDataUrl)

@@ -1,12 +1,22 @@
 'use client'
 
-import { ChevronDownIcon, ExternalLinkIcon } from 'lucide-react'
+import { ChevronDownIcon, ExternalLinkIcon, LogOutIcon, UserRoundIcon } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import NotificationDropdown from './notification-dropdown'
 import { useTenant } from '@/lib/contexts/tenant-context'
 import { buildStorefrontUrl } from '@/lib/tenant/url-builder'
 import { Button } from '@/app/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/app/components/ui/dropdown-menu'
+import { signOut } from '@/app/platform/(dashboard)/actions'
 
 export const routeTitles: Record<string, string> = {
   '/': 'Início',
@@ -18,6 +28,7 @@ export const routeTitles: Record<string, string> = {
   '/finance': 'Financeiro',
   '/settings': 'Configurações',
   '/support': 'Suporte',
+  '/profile': 'Minha conta',
 }
 
 export default function DashBoardHeader() {
@@ -57,27 +68,55 @@ export default function DashBoardHeader() {
           </a>
         </Button>
         <NotificationDropdown />
-        <a
-          href="/profile"
-          className="flex min-w-0 flex-1 items-center justify-end gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground sm:flex-none"
-        >
-          {user.image ? (
-            <div className="size-9 shrink-0 overflow-hidden rounded-full">
-              <Image
-                src={user.image}
-                alt={user.name}
-                width={36}
-                height={36}
-              />
-            </div>
-          ) : (
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
-              {initials}
-            </div>
-          )}
-          <span className="max-w-36 truncate text-sm">{user.name || user.email}</span>
-          <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
-        </a>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              className="flex min-w-0 flex-1 items-center justify-end gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent hover:text-accent-foreground sm:flex-none"
+            >
+              {user.image ? (
+                <div className="size-9 shrink-0 overflow-hidden rounded-full">
+                  <Image
+                    src={user.image}
+                    alt={user.name}
+                    width={36}
+                    height={36}
+                  />
+                </div>
+              ) : (
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
+                  {initials}
+                </div>
+              )}
+              <span className="max-w-36 truncate text-sm">{user.name || user.email}</span>
+              <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuLabel>
+              <span className="block truncate text-foreground">
+                {user.name || 'Minha conta'}
+              </span>
+              <span className="block truncate font-normal">{user.email}</span>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/profile">
+                <UserRoundIcon className="size-4" />
+                Minha conta
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <form action={signOut}>
+              <DropdownMenuItem asChild variant="destructive">
+                <button type="submit" className="w-full">
+                  <LogOutIcon className="size-4" />
+                  Sair
+                </button>
+              </DropdownMenuItem>
+            </form>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   )
