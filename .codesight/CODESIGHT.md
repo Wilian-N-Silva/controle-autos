@@ -4,7 +4,7 @@
 
 > 11 routes | 6 models | 144 components | 101 lib files | 47 env vars | 6 middleware | 18% test coverage
 > **Token savings:** this file is ~11.100 tokens. Without it, AI exploration would cost ~97.900 tokens. **Saves ~86.800 tokens per conversation.**
-> **Last scanned:** 2026-04-19 17:58 — re-run after significant changes
+> **Last scanned:** 2026-04-19 18:21 — re-run after significant changes
 
 ---
 
@@ -140,11 +140,13 @@
 - **LeadRow** [client] — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
 - **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
-- **TwoFactorSection** [client] — `app\platform\(dashboard)\settings\2fa-section.tsx`
+- **TwoFactorSection** [client] — `app\platform\(dashboard)\profile\2fa-section.tsx`
+- **ProfilePage** — `app\platform\(dashboard)\profile\page.tsx`
+- **PasswordSection** [client] — `app\platform\(dashboard)\profile\password-section.tsx`
+- **ProfileClient** [client] — props: user, stores — `app\platform\(dashboard)\profile\profile-client.tsx`
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** [client] — props: initialDomains, tenantSlug — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
-- **PasswordSection** [client] — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** [client] — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** [client] — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
@@ -188,8 +190,6 @@
 - **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
 - **TenantActions** [client] — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
 - **RootLayout** — `app\platform\layout.tsx`
-- **ProfilePage** — `app\platform\profile\page.tsx`
-- **ProfileClient** [client] — props: user, stores — `app\platform\profile\profile-client.tsx`
 - **ConsentTracking** [client] — props: config — `app\s\[slug]\consent-tracking.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`

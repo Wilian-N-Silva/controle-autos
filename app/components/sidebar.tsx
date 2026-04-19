@@ -2,13 +2,11 @@
 
 import Image from 'next/image'
 import Button from './button'
-import { signOut } from '../platform/(dashboard)/actions'
 import {
   BarChart3Icon,
   CircleQuestionMarkIcon,
   LayoutDashboardIcon,
   LifeBuoyIcon,
-  LogOutIcon,
   ReceiptTextIcon,
   SettingsIcon,
   SparklesIcon,
@@ -114,15 +112,6 @@ export default function Sidebar() {
               )}
             >
               Suporte
-            </Button>
-            <Button
-              onClick={signOut}
-              icon={<LogOutIcon />}
-              variant="ghost"
-              align="left"
-              className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            >
-              Sair
             </Button>
           </div>
         </div>

@@ -9,8 +9,6 @@ import TrackingTagsSection from './tracking-tags-section'
 import DomainsSection from './domains-section'
 import BillingSection from './billing-section'
 import SettingsTabs from './settings-tabs'
-import TwoFactorSection from './2fa-section'
-import PasswordSection from './password-section'
 import type { SettingsTab } from './settings-tabs'
 import type { TenantConfig } from '@/types'
 
@@ -20,7 +18,7 @@ type Props = {
 
 export default async function SettingsPage({ searchParams }: Props) {
   const params = await searchParams
-  const activeTab = (params.tab ?? 'loja') as SettingsTab
+  const activeTab = getTenantSettingsTab(params.tab)
 
   let { tenant } = await getTenant()
 
@@ -58,8 +56,19 @@ export default async function SettingsPage({ searchParams }: Props) {
       {activeTab === 'dominio' && (
         <DomainsSection domains={domains} tenantSlug={tenant.slug} />
       )}
-      {activeTab === 'seguranca' && <TwoFactorSection />}
-      {activeTab === 'senha' && <PasswordSection />}
     </div>
   )
+}
+
+function getTenantSettingsTab(tab: string | undefined): SettingsTab {
+  if (
+    tab === 'assinatura' ||
+    tab === 'integracoes' ||
+    tab === 'dominio' ||
+    tab === 'loja'
+  ) {
+    return tab
+  }
+
+  return 'loja'
 }

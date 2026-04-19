@@ -8,8 +8,6 @@ const TABS = [
   { key: 'assinatura', label: 'Assinatura' },
   { key: 'integracoes', label: 'Integracoes' },
   { key: 'dominio', label: 'Dominio' },
-  { key: 'seguranca', label: 'Seguranca' },
-  { key: 'senha', label: 'Senha' },
 ] as const
 
 export type SettingsTab = (typeof TABS)[number]['key']

@@ -30,7 +30,7 @@ export async function requireAdmin() {
       userId: session.user.id,
       email: session.user.email,
     })
-    redirect('/settings?section=security&require2fa=1')
+    redirect('/profile?require2fa=1')
   }
 
   return { userId: session.user.id, email: session.user.email }

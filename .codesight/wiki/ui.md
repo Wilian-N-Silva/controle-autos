@@ -32,10 +32,11 @@
 - **LeadFilters** — props: vehicles — `app\platform\(dashboard)\leads\lead-filters.tsx`
 - **LeadKanban** — props: leads — `app\platform\(dashboard)\leads\lead-kanban.tsx`
 - **LeadRow** — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
-- **TwoFactorSection** — `app\platform\(dashboard)\settings\2fa-section.tsx`
+- **TwoFactorSection** — `app\platform\(dashboard)\profile\2fa-section.tsx`
+- **PasswordSection** — `app\platform\(dashboard)\profile\password-section.tsx`
+- **ProfileClient** — props: user, stores — `app\platform\(dashboard)\profile\profile-client.tsx`
 - **BillingSection** — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
 - **DomainsSection** — props: initialDomains, tenantSlug — `app\platform\(dashboard)\settings\domains-section.tsx`
-- **PasswordSection** — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
 - **TrackingTagsSection** — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
@@ -52,7 +53,6 @@
 - **NewsletterForm** — `app\platform\admin\newsletters\newsletter-form.tsx`
 - **TenantFilters** — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
 - **TenantActions** — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
-- **ProfileClient** — props: user, stores — `app\platform\profile\profile-client.tsx`
 - **ConsentTracking** — props: config — `app\s\[slug]\consent-tracking.tsx`
 - **LeadForm** — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **PhoneCta** — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
@@ -100,6 +100,7 @@
 - **DashboardLayout** — `app\platform\(dashboard)\layout.tsx`
 - **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
+- **ProfilePage** — `app\platform\(dashboard)\profile\page.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
 - **SupportPage** — `app\platform\(dashboard)\support\page.tsx`
 - **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
@@ -128,7 +129,6 @@
 - **TenantsPage** — props: searchParams — `app\platform\admin\tenants\page.tsx`
 - **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
 - **RootLayout** — `app\platform\layout.tsx`
-- **ProfilePage** — `app\platform\profile\page.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **StorePage** — props: params, searchParams — `app\s\[slug]\page.tsx`
 - **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
