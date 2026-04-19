@@ -17,9 +17,13 @@ import {
 import Button from '@/app/components/button'
 import Link from 'next/link'
 import UpgradeBanner from '@/app/components/upgrade-banner'
-import FirstVehicleBanner from '@/app/components/first-vehicle-banner'
-import CompleteProfileBanner from '@/app/components/complete-profile-banner'
 import type { TenantConfig } from '@/types'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/app/components/ui/card'
 
 export default async function DashboardPage() {
   const { tenant } = await getTenant()
@@ -40,72 +44,83 @@ export default async function DashboardPage() {
   })
 
   return (
-    <div className="flex flex-col gap-6 max-w-4xl">
+    <div className="flex w-full flex-col gap-6">
       <UpgradeBanner />
-      <FirstVehicleBanner />
-      <CompleteProfileBanner />
-      <h1 className="text-xl font-semibold">Início</h1>
 
-      <section className="rounded-xl border border-white/10 bg-white/5 p-5">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+      <Card>
+        <CardHeader className="gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold">Checklist de lancamento</h2>
-            <p className="mt-1 text-sm text-white/45">
-              {launch.completed}/{launch.items.length} etapas prontas para publicar sua vitrine.
+            <CardTitle>Checklist de lancamento</CardTitle>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {launch.completed}/{launch.items.length} etapas prontas para
+              publicar sua vitrine.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <a
-              href={storefrontUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-sm text-white/70 hover:bg-white/5"
-            >
+            <Button href={storefrontUrl} external variant="outline" size="sm">
               <ExternalLink className="h-4 w-4" />
               Abrir vitrine
-            </a>
+            </Button>
             <Button href={launch.next.href} size="sm">
               {launch.next.action}
             </Button>
           </div>
-        </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {launch.items.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="flex items-start gap-3 rounded-lg border border-white/10 bg-nocturne-950/60 p-3 hover:bg-white/5"
-            >
-              {item.done ? (
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-400" />
-              ) : (
-                <Circle className="mt-0.5 h-5 w-5 shrink-0 text-white/25" />
-              )}
-              <span>
-                <span className="block text-sm font-medium">{item.label}</span>
-                <span className="mt-0.5 block text-xs text-white/40">{item.detail}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {launch.items.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="flex items-start gap-3 rounded-lg border border-border bg-[var(--bg-sunken)] p-3 transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                {item.done ? (
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-success-fg)]" />
+                ) : (
+                  <Circle className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
+                )}
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium">{item.label}</span>
+                  <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                    {item.detail}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
-      {/* Analytics summary */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card icon={<Eye className="w-5 h-5 text-blue-400" />} label="Visitas à unidade" value={s.storeViews} />
-        <Card icon={<Car className="w-5 h-5 text-green-400" />} label="Veículos vistos" value={s.vehicleViews} />
-        <Card icon={<MessageCircle className="w-5 h-5 text-emerald-400" />} label="Cliques WhatsApp" value={s.whatsappClicks} />
-        <Card icon={<UserPlus className="w-5 h-5 text-purple-400" />} label="Leads recebidos" value={s.leadSubmissions} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          icon={<Eye className="h-5 w-5 text-[var(--accent-fg)]" />}
+          label="Visitas a unidade"
+          value={s.storeViews}
+        />
+        <StatCard
+          icon={<Car className="h-5 w-5 text-[var(--status-success-fg)]" />}
+          label="Veiculos vistos"
+          value={s.vehicleViews}
+        />
+        <StatCard
+          icon={<MessageCircle className="h-5 w-5 text-[var(--accent-fg)]" />}
+          label="Cliques WhatsApp"
+          value={s.whatsappClicks}
+        />
+        <StatCard
+          icon={<UserPlus className="h-5 w-5 text-[var(--status-info-fg)]" />}
+          label="Leads recebidos"
+          value={s.leadSubmissions}
+        />
       </div>
 
-      <p className="text-sm text-white/40">Últimos 7 dias</p>
+      <p className="text-sm text-muted-foreground">Ultimos 7 dias</p>
 
-      {/* Vehicle section */}
       {vehicleStats.total > 0 ? (
         <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-lg font-medium">
-              Seus veículos ({vehicleStats.total})
+              Seus veiculos ({vehicleStats.total})
             </h2>
             <Button href="/vehicles" variant="outline" size="sm">
               Ver todos
@@ -114,21 +129,22 @@ export default async function DashboardPage() {
 
           {vehicleStats.topViewed.length > 0 && (
             <div className="flex flex-col gap-2">
-              <p className="text-sm text-white/50 flex items-center gap-1.5">
-                <TrendingUp className="w-4 h-4" /> Mais vistos nos últimos 7 dias
+              <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <TrendingUp className="h-4 w-4" /> Mais vistos nos ultimos 7
+                dias
               </p>
-              <div className="flex flex-col gap-1">
+              <div className="grid gap-2 lg:grid-cols-3">
                 {vehicleStats.topViewed.map((v, i) => (
                   <Link
                     key={v.vehicleId}
                     href={`/vehicles/${v.vehicleId}`}
-                    className="flex items-center justify-between bg-white/5 rounded-lg px-4 py-2.5 hover:bg-white/8 transition-colors"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-2.5 transition-colors hover:bg-accent hover:text-accent-foreground"
                   >
-                    <span className="text-sm">
-                      <span className="text-white/40 mr-2">{i + 1}.</span>
+                    <span className="min-w-0 truncate text-sm">
+                      <span className="mr-2 text-muted-foreground">{i + 1}.</span>
                       {v.title}
                     </span>
-                    <span className="text-xs text-white/40">
+                    <span className="shrink-0 text-xs text-muted-foreground">
                       {v.views} {v.views === 1 ? 'visita' : 'visitas'}
                     </span>
                   </Link>
@@ -138,20 +154,21 @@ export default async function DashboardPage() {
           )}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-4 bg-white/5 rounded-xl p-8 text-center">
-          <Car className="w-10 h-10 text-white/20" />
+        <Card className="flex flex-col items-center gap-4 p-8 text-center">
+          <Car className="h-10 w-10 text-muted-foreground" />
           <div>
-            <h2 className="text-lg font-medium">Nenhum veículo cadastrado</h2>
-            <p className="text-sm text-white/50 mt-1">
-              Cadastre seu primeiro veículo para começar a receber visitas e leads.
+            <h2 className="text-lg font-medium">Nenhum veiculo cadastrado</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Cadastre seu primeiro veiculo para comecar a receber visitas e
+              leads.
             </p>
           </div>
-          <Button href="/vehicles/new">Cadastrar veículo</Button>
-        </div>
+          <Button href="/vehicles/new">Cadastrar veiculo</Button>
+        </Card>
       )}
 
       <Button href="/analytics" variant="outline" size="sm" className="self-start">
-        Ver relatório completo
+        Ver relatorio completo
       </Button>
     </div>
   )
@@ -171,20 +188,27 @@ function buildLaunchReadiness({
   const config = (tenant.config as TenantConfig) ?? {}
   const hasTracking = Boolean(config.gtmId || config.gaId || config.metaPixelId)
   const hasContact = Boolean(tenant.phoneWhatsapp || tenant.email)
+  const hasBranding = Boolean(tenant.logoUrl || tenant.primaryColor)
+  const hasBusinessProfile = Boolean(tenant.businessName) && hasContact && hasBranding
   const isBillable = tenant.subscriptionStatus !== 'canceled'
   const feedUrl = `${storefrontUrl.replace(/\/$/, '')}/api/feed/${tenant.slug}`
 
   const items = [
     {
-      label: 'Perfil comercial',
-      detail: hasContact ? 'Contato publico configurado' : 'Adicione WhatsApp ou email',
-      done: hasContact && Boolean(tenant.businessName),
+      label: 'Perfil e identidade',
+      detail: hasBusinessProfile
+        ? 'Nome, marca e contato configurados'
+        : 'Complete nome, logo, cor e contato',
+      done: hasBusinessProfile,
       href: '/settings?tab=loja',
       action: 'Completar perfil',
     },
     {
       label: 'Primeiro veiculo',
-      detail: vehicleCount > 0 ? `${vehicleCount} veiculos cadastrados` : 'Cadastre o primeiro estoque',
+      detail:
+        vehicleCount > 0
+          ? `${vehicleCount} veiculos cadastrados`
+          : 'Cadastre o primeiro estoque',
       done: vehicleCount > 0,
       href: '/vehicles/new',
       action: 'Cadastrar veiculo',
@@ -212,7 +236,9 @@ function buildLaunchReadiness({
     },
     {
       label: 'Tags e consentimento',
-      detail: hasTracking ? 'Tags configuradas com banner de consentimento' : 'Opcional para campanhas',
+      detail: hasTracking
+        ? 'Tags configuradas com banner de consentimento'
+        : 'Opcional para campanhas',
       done: hasTracking,
       href: '/settings?tab=integracoes',
       action: 'Configurar tags',
@@ -231,15 +257,27 @@ function buildLaunchReadiness({
   }
 }
 
-function Card({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
+function StatCard({
+  icon,
+  label,
+  value,
+}: {
+  icon: React.ReactNode
+  label: string
+  value: number
+}) {
   return (
-    <div className="flex flex-col gap-1 bg-white/5 rounded-xl p-4">
-      <span className="text-xs text-white/40">{label}</span>
-      <div className="flex items-center gap-2">
-        {icon}
-        <span className="text-2xl font-bold">{value.toLocaleString('pt-BR')}</span>
-      </div>
-    </div>
+    <Card>
+      <CardContent className="flex flex-col gap-1 p-4">
+        <span className="text-xs text-muted-foreground">{label}</span>
+        <div className="flex items-center gap-2">
+          {icon}
+          <span className="text-2xl font-bold">
+            {value.toLocaleString('pt-BR')}
+          </span>
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -275,6 +313,10 @@ async function getVehicleStats(tenantId: string) {
 
   return {
     total: countResult[0]?.count ?? 0,
-    topViewed: topViewed as { vehicleId: string; title: string; views: number }[],
+    topViewed: topViewed as {
+      vehicleId: string
+      title: string
+      views: number
+    }[],
   }
 }

@@ -73,7 +73,7 @@ export default async function AdminOverviewPage() {
   const totalTenants = tenantsByPlan.reduce((s, r) => s + r.count, 0)
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl">
+    <div className="flex w-full flex-col gap-6">
       <h1 className="text-xl font-semibold">Visão geral</h1>
 
       {/* Top-line stats */}

@@ -71,10 +71,10 @@ export default async function VehicleDetailPage({ params }: Props) {
   const badge = STATUS_BADGE[vehicle.status] ?? STATUS_BADGE.hidden
 
   return (
-    <div className="flex flex-col gap-6 max-w-4xl">
+    <div className="flex w-full flex-col gap-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-xl font-semibold">{vehicle.title}</h1>
           <span
             className={`text-xs px-2 py-0.5 rounded-full ${badge.className}`}
@@ -82,7 +82,7 @@ export default async function VehicleDetailPage({ params }: Props) {
             {badge.label}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href={publicUrl}
             target="_blank"

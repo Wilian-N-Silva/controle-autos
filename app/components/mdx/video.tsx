@@ -6,7 +6,7 @@ export function Video({ url }: { url: string }) {
   }
 
   return (
-    <div className="my-4 aspect-video rounded-lg overflow-hidden">
+    <div className="my-5 aspect-video overflow-hidden rounded-lg border border-white/10 bg-black">
       <iframe
         src={`https://www.youtube.com/embed/${videoId}`}
         title="Video tutorial"

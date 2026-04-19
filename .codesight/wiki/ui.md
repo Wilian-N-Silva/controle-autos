@@ -2,15 +2,13 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**133 components** (react)
+**144 components** (react)
 
 ## Client Components
 
 - **HelpSearch** — props: articles — `app\(marketing)\ajuda\help-search.tsx`
-- **CompleteProfileBanner** — `app\components\complete-profile-banner.tsx`
 - **CreditBadge** — `app\components\credit-badge.tsx`
 - **DashBoardHeader** — `app\components\DashboardHeader.tsx`
-- **FirstVehicleBanner** — `app\components\first-vehicle-banner.tsx`
 - **LeadBadge** — `app\components\lead-badge.tsx`
 - **Modal** — props: open, onClose, title, size — `app\components\modal.tsx`
 - **NotificationDropdown** — `app\components\notification-dropdown.tsx`
@@ -32,10 +30,11 @@
 - **TopupSection** — props: planTier — `app\platform\(dashboard)\credits\topup-section.tsx`
 - **LeadDetailModal** — props: lead, open, onClose — `app\platform\(dashboard)\leads\lead-detail-modal.tsx`
 - **LeadFilters** — props: vehicles — `app\platform\(dashboard)\leads\lead-filters.tsx`
+- **LeadKanban** — props: leads — `app\platform\(dashboard)\leads\lead-kanban.tsx`
 - **LeadRow** — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
 - **TwoFactorSection** — `app\platform\(dashboard)\settings\2fa-section.tsx`
 - **BillingSection** — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
-- **DomainsSection** — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
+- **DomainsSection** — props: initialDomains, tenantSlug — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **PasswordSection** — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
 - **SettingsTabs** — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
@@ -54,8 +53,10 @@
 - **TenantFilters** — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
 - **TenantActions** — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
 - **ProfileClient** — props: user, stores — `app\platform\profile\profile-client.tsx`
+- **ConsentTracking** — props: config — `app\s\[slug]\consent-tracking.tsx`
 - **LeadForm** — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
 - **PhoneCta** — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **StorefrontWhatsAppCta** — props: phone, slug — `app\s\[slug]\storefront-whatsapp-cta.tsx`
 - **PhotoGallery** — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** — props: value — `lib\contexts\tenant-context.tsx`
@@ -66,6 +67,8 @@
 
 ## Components
 
+- **HelpDocsNav** — props: articles, activeCategory, activeSlug — `app\(marketing)\ajuda\help-docs-nav.tsx`
+- **HelpHeader** — `app\(marketing)\ajuda\help-header.tsx`
 - **HelpHomePage** — `app\(marketing)\ajuda\page.tsx`
 - **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
 - **ArticlePage** — props: params — `app\(marketing)\ajuda\[categoria]\[slug]\page.tsx`
@@ -127,12 +130,20 @@
 - **RootLayout** — `app\platform\layout.tsx`
 - **ProfilePage** — `app\platform\profile\page.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
-- **StorePage** — props: params — `app\s\[slug]\page.tsx`
+- **StorePage** — props: params, searchParams — `app\s\[slug]\page.tsx`
 - **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
+- **EmailLayout** — props: preview, title, eyebrow, footer — `lib\resend\templates\components.tsx`
+- **EmailButton** — props: href, variant — `lib\resend\templates\components.tsx`
+- **EmailCard** — props: tone — `lib\resend\templates\components.tsx`
+- **Field** — props: label, value — `lib\resend\templates\components.tsx`
+- **Paragraph** — `lib\resend\templates\components.tsx`
+- **SmallText** — `lib\resend\templates\components.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **PaymentConfirmedEmail** — props: businessName, amount, dueDate, dashboardUrl — `lib\resend\templates\payment-confirmed.tsx`
+- **PlanChangedEmail** — props: businessName, oldPlan, newPlan, dashboardUrl — `lib\resend\templates\plan-changed.tsx`
 - **ResetPasswordEmail** — props: resetUrl, expiresInMinutes — `lib\resend\templates\reset-password.tsx`
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **VerifyEmailTemplate** — props: verificationUrl — `lib\resend\templates\verify-email.tsx`

@@ -2,16 +2,16 @@ import { InfoIcon, AlertTriangleIcon, LightbulbIcon } from 'lucide-react'
 
 const styles = {
   info: {
-    bg: 'bg-blue-500/10 border-blue-500/30',
-    icon: <InfoIcon className="w-5 h-5 text-blue-400 shrink-0" />,
+    bg: 'border-blue-400/30 bg-blue-500/10 text-blue-50',
+    icon: <InfoIcon className="h-5 w-5 shrink-0 text-blue-300" />,
   },
   warning: {
-    bg: 'bg-yellow-500/10 border-yellow-500/30',
-    icon: <AlertTriangleIcon className="w-5 h-5 text-yellow-400 shrink-0" />,
+    bg: 'border-amber-400/30 bg-amber-500/10 text-amber-50',
+    icon: <AlertTriangleIcon className="h-5 w-5 shrink-0 text-amber-300" />,
   },
   tip: {
-    bg: 'bg-emerald-500/10 border-emerald-500/30',
-    icon: <LightbulbIcon className="w-5 h-5 text-emerald-400 shrink-0" />,
+    bg: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-50',
+    icon: <LightbulbIcon className="h-5 w-5 shrink-0 text-emerald-300" />,
   },
 }
 
@@ -24,7 +24,7 @@ export function Callout({
 }) {
   const s = styles[type]
   return (
-    <div className={`flex gap-3 rounded-lg border p-4 my-4 ${s.bg}`}>
+    <div className={`my-5 flex gap-3 rounded-lg border p-4 ${s.bg}`}>
       {s.icon}
       <div className="text-sm leading-relaxed">{children}</div>
     </div>

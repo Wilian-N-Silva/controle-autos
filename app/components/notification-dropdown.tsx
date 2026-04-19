@@ -1,7 +1,15 @@
 'use client'
 
 import { useState, useEffect, useRef, useTransition, useCallback } from 'react'
-import { BellIcon, BellRingIcon, CheckCheckIcon, UsersIcon, CreditCardIcon, AlertCircleIcon, InfoIcon } from 'lucide-react'
+import {
+  BellIcon,
+  BellRingIcon,
+  CheckCheckIcon,
+  UsersIcon,
+  CreditCardIcon,
+  AlertCircleIcon,
+  InfoIcon,
+} from 'lucide-react'
 import {
   fetchNotifications,
   readNotification,
@@ -9,6 +17,9 @@ import {
 } from '@/app/platform/(dashboard)/notification-actions'
 import { useBrowserNotifications } from '@/lib/hooks/use-browser-notifications'
 import type { Notification } from '@/types'
+import { Badge } from '@/app/components/ui/badge'
+import { Button } from '@/app/components/ui/button'
+import { cn } from '@/lib/utils/cn'
 
 const typeIcons: Record<string, typeof UsersIcon> = {
   new_lead: UsersIcon,
@@ -35,13 +46,13 @@ export default function NotificationDropdown() {
   const [, startTransition] = useTransition()
   const dropdownRef = useRef<HTMLDivElement>(null)
   const prevUnreadRef = useRef(0)
-  const { permission, requestPermission, showNotification } = useBrowserNotifications()
+  const { permission, requestPermission, showNotification } =
+    useBrowserNotifications()
 
   const loadNotifications = useCallback(() => {
     startTransition(async () => {
       const data = await fetchNotifications()
 
-      // Trigger OS notification if new unread items appeared since last poll
       if (data.unreadCount > prevUnreadRef.current && prevUnreadRef.current >= 0) {
         const newest = data.items.find((n) => !n.read)
         if (newest) {
@@ -61,7 +72,6 @@ export default function NotificationDropdown() {
     })
   }, [showNotification, startTransition])
 
-  // Load notifications on mount and when opened
   useEffect(() => {
     loadNotifications()
   }, [loadNotifications])
@@ -70,7 +80,6 @@ export default function NotificationDropdown() {
     if (open) loadNotifications()
   }, [open, loadNotifications])
 
-  // Close on outside click
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -81,7 +90,6 @@ export default function NotificationDropdown() {
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
-  // Poll every 30s for new notifications
   useEffect(() => {
     const interval = setInterval(loadNotifications, 30000)
     return () => clearInterval(interval)
@@ -113,39 +121,44 @@ export default function NotificationDropdown() {
 
   return (
     <div ref={dropdownRef} className="relative">
-      <button
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
         onClick={() => setOpen(!open)}
-        className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-transparent hover:bg-white/10 transition-colors"
+        className="relative rounded-full"
+        aria-label="Abrir notificacoes"
       >
-        <BellIcon className="w-5 h-5 text-white" />
+        <BellIcon className="h-5 w-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+          <Badge
+            variant="destructive"
+            className="absolute -right-1 -top-1 flex h-5 min-w-5 justify-center px-1 text-[10px]"
+          >
             {unreadCount > 9 ? '9+' : unreadCount}
-          </span>
+          </Badge>
         )}
-      </button>
+      </Button>
 
       {open && (
-        <div className="absolute right-0 top-12 w-96 bg-nocturne-800 border border-white/10 rounded-xl shadow-2xl z-50 overflow-hidden">
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-            <span className="font-semibold text-sm">Notificações</span>
+        <div className="absolute right-0 top-12 z-50 w-[calc(100vw-2rem)] max-w-96 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-xl">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+            <span className="font-semibold text-sm">Notificacoes</span>
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
-                className="inline-flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 transition-colors"
+                className="inline-flex items-center gap-1 text-xs text-[var(--accent-fg)] transition-colors hover:text-[var(--accent-fg-hover)]"
               >
-                <CheckCheckIcon className="w-3.5 h-3.5" />
+                <CheckCheckIcon className="h-3.5 w-3.5" />
                 Marcar todas como lidas
               </button>
             )}
           </div>
 
-          {/* List */}
           <div className="max-h-96 overflow-y-auto">
             {items.length === 0 ? (
-              <div className="px-4 py-8 text-center text-sm text-white/40">
-                Nenhuma notificação
+              <div className="px-4 py-8 text-center text-sm text-muted-foreground">
+                Nenhuma notificacao
               </div>
             ) : (
               items.map((notif) => {
@@ -154,38 +167,43 @@ export default function NotificationDropdown() {
                   <button
                     key={notif.id}
                     onClick={() => handleClickNotification(notif)}
-                    className={`w-full flex items-start gap-3 px-4 py-3 text-left hover:bg-white/5 transition-colors ${
-                      !notif.read ? 'bg-blue-500/5' : ''
-                    }`}
+                    className={cn(
+                      'flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-accent hover:text-accent-foreground',
+                      !notif.read && 'bg-[var(--accent-bg-subtle)]',
+                    )}
                   >
                     <div
-                      className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
+                      className={cn(
+                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-md',
                         !notif.read
-                          ? 'bg-blue-500/20 text-blue-400'
-                          : 'bg-white/5 text-white/40'
-                      }`}
+                          ? 'bg-[var(--accent-bg-subtle-hover)] text-[var(--accent-fg)]'
+                          : 'bg-muted text-muted-foreground',
+                      )}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="h-4 w-4" />
                     </div>
-                    <div className="flex-1 min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p
-                        className={`text-sm leading-tight ${
-                          !notif.read ? 'font-medium text-white' : 'text-white/70'
-                        }`}
+                        className={cn(
+                          'text-sm leading-tight',
+                          !notif.read
+                            ? 'font-medium text-foreground'
+                            : 'text-muted-foreground',
+                        )}
                       >
                         {notif.title}
                       </p>
                       {notif.body && (
-                        <p className="text-xs text-white/40 mt-0.5 truncate">
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
                           {notif.body}
                         </p>
                       )}
-                      <p className="text-[11px] text-white/30 mt-1">
+                      <p className="mt-1 text-[11px] text-muted-foreground">
                         {timeAgo(new Date(notif.createdAt))}
                       </p>
                     </div>
                     {!notif.read && (
-                      <span className="shrink-0 w-2 h-2 mt-2 rounded-full bg-blue-400" />
+                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--accent-fg)]" />
                     )}
                   </button>
                 )
@@ -193,22 +211,21 @@ export default function NotificationDropdown() {
             )}
           </div>
 
-          {/* Browser notification permission */}
           {permission === 'default' && (
-            <div className="px-4 py-3 border-t border-white/10">
+            <div className="border-t border-border px-4 py-3">
               <button
                 onClick={requestPermission}
-                className="w-full flex items-center gap-2 justify-center text-xs text-white/50 hover:text-white/70 transition-colors py-1"
+                className="flex w-full items-center justify-center gap-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
-                <BellRingIcon className="w-3.5 h-3.5" />
-                Ativar notificações no navegador
+                <BellRingIcon className="h-3.5 w-3.5" />
+                Ativar notificacoes no navegador
               </button>
             </div>
           )}
           {permission === 'granted' && (
-            <div className="px-4 py-2 border-t border-white/10 text-center">
-              <span className="text-[11px] text-green-400/60">
-                Notificações do navegador ativas
+            <div className="border-t border-border px-4 py-2 text-center">
+              <span className="text-[11px] text-[var(--status-success-fg)]">
+                Notificacoes do navegador ativas
               </span>
             </div>
           )}

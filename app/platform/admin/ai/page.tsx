@@ -142,7 +142,7 @@ export default async function AdminAiPage() {
   )
 
   return (
-    <div className="flex flex-col gap-6 max-w-6xl">
+    <div className="flex w-full flex-col gap-6">
       <div className="flex items-center gap-2">
         <SparklesIcon className="w-5 h-5 text-fuchsia-400" />
         <h1 className="text-xl font-semibold">IA — Observabilidade</h1>

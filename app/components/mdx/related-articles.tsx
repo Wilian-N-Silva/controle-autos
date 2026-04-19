@@ -18,8 +18,8 @@ export function RelatedArticles({ slugs }: { slugs: string[] }) {
   if (articles.length === 0) return null
 
   return (
-    <div className="mt-8 pt-6 border-t border-white/10">
-      <h3 className="text-sm font-medium text-white/60 mb-3">
+    <div className="mt-8 rounded-lg border border-white/10 bg-white/[0.04] p-5">
+      <h3 className="mb-3 text-sm font-medium text-white/65">
         Artigos relacionados
       </h3>
       <ul className="space-y-2">
@@ -27,9 +27,9 @@ export function RelatedArticles({ slugs }: { slugs: string[] }) {
           <li key={a!.href}>
             <Link
               href={a!.href}
-              className="flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors"
+              className="flex items-center gap-2 text-sm text-[var(--accent-fg)] transition-colors hover:text-white"
             >
-              <ArrowRightIcon className="w-3.5 h-3.5" />
+              <ArrowRightIcon className="h-3.5 w-3.5" />
               {a!.title}
             </Link>
           </li>

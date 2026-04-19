@@ -1,55 +1,45 @@
 import Link from 'next/link'
-import { type ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+import { Button as UIButton } from '@/app/components/ui/button'
+import { cn } from '@/lib/utils/cn'
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline'
 type Size = 'sm' | 'md' | 'lg'
 type Align = 'center' | 'left'
+
+const variantMap = {
+  primary: 'default',
+  secondary: 'secondary',
+  ghost: 'ghost',
+  danger: 'destructive',
+  outline: 'outline',
+} as const
+
+const sizeMap = {
+  sm: 'sm',
+  md: 'default',
+  lg: 'lg',
+} as const
 
 const aligns: Record<Align, string> = {
   center: 'justify-center',
   left: 'justify-start',
 }
 
-const variants: Record<Variant, string> = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700',
-  secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200',
-  ghost: 'bg-transparent text-white hover:bg-slate-100 hover:text-nocturne-800',
-  outline:
-    'bg-transparent text-slate-700 hover:bg-slate-100 border border-white',
-  danger: 'bg-red-600 text-white hover:bg-red-700',
-}
-
-const sizes: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-sm',
-  md: 'px-4 py-2 text-base',
-  lg: 'px-6 py-3 text-lg',
-}
-
-const base = `
-  inline-flex items-center justify-center gap-2
-  font-medium rounded-full transition-colors
-  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
-  disabled:opacity-40 disabled:cursor-not-allowed
-  aria-[busy=true]:cursor-wait hover:cursor-pointer
-  
-`
-
 type BaseProps = {
   variant?: Variant
   size?: Size
   loading?: boolean
-  icon?: React.ReactNode
+  icon?: ReactNode
   align?: Align
 }
 
-// Quando tem href → renderiza Link
 type AsLink = BaseProps &
-  ComponentProps<typeof Link> & {
+  Omit<ComponentProps<typeof Link>, 'href'> & {
     href: string
     external?: boolean
   }
 
-// Quando não tem href → renderiza button
 type AsButton = BaseProps &
   ComponentProps<'button'> & {
     href?: never
@@ -65,19 +55,10 @@ export default function Button({
   icon,
   align,
   children,
-  className = '',
+  className,
   ...props
 }: Props) {
-  const classes = [
-    base,
-    variants[variant],
-    sizes[size],
-    aligns[align ?? 'center'],
-    className,
-  ]
-    .join(' ')
-    .trim()
-
+  const classes = cn(aligns[align ?? 'center'], className)
   const content = (
     <>
       {loading && <Spinner />}
@@ -87,46 +68,58 @@ export default function Button({
   )
 
   if ('href' in props && props.href) {
-    const { href: to, external, ...rest } = props as AsLink
-    return (
-      <Link href={to} className={classes} {...rest}>
-        {content}
-      </Link>
-    )
-  }
+    const { href, external, ...rest } = props as AsLink
 
-  if ('href' in props && props.external) {
-    const { href: to, external, ...rest } = props as AsLink
+    if (external) {
+      return (
+        <UIButton
+          asChild
+          variant={variantMap[variant]}
+          size={sizeMap[size]}
+          className={classes}
+          aria-busy={loading}
+        >
+          <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>
+            {content}
+          </a>
+        </UIButton>
+      )
+    }
+
     return (
-      <a
-        href={to}
-        target="_blank"
-        rel="noopener noreferrer"
+      <UIButton
+        asChild
+        variant={variantMap[variant]}
+        size={sizeMap[size]}
         className={classes}
-        {...rest}
+        aria-busy={loading}
       >
-        {content}
-      </a>
+        <Link href={href} {...rest}>
+          {content}
+        </Link>
+      </UIButton>
     )
   }
 
-  // Botão comum
-  const { href, external, ...rest } = props as AsButton
+  const buttonProps = props as AsButton
+
   return (
-    <button
+    <UIButton
+      {...buttonProps}
+      variant={variantMap[variant]}
+      size={sizeMap[size]}
       className={classes}
-      disabled={(props as AsButton).disabled || loading}
+      disabled={buttonProps.disabled || loading}
       aria-busy={loading}
-      {...rest}
     >
       {content}
-    </button>
+    </UIButton>
   )
 }
 
 function Spinner() {
   return (
-    <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+    <svg className="size-4 animate-spin" fill="none" viewBox="0 0 24 24">
       <circle
         className="opacity-25"
         cx="12"

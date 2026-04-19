@@ -2,6 +2,8 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback } from 'react'
+import { Input } from '@/app/components/ui/input'
+import Button from '@/app/components/button'
 
 type Vehicle = { id: string; title: string }
 
@@ -27,13 +29,15 @@ export default function LeadFilters({ vehicles }: { vehicles: Vehicle[] }) {
   }, [router])
 
   const hasFilters = searchParams.toString().length > 0
+  const selectClass =
+    'h-10 rounded-md border border-input bg-[var(--bg-sunken)] px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring sm:w-auto'
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
       <select
         value={searchParams.get('status') ?? ''}
         onChange={(e) => updateParam('status', e.target.value)}
-        className="bg-nocturne-800 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500/50"
+        className={selectClass}
       >
         <option value="">Todos os status</option>
         <option value="new">Novo</option>
@@ -45,10 +49,10 @@ export default function LeadFilters({ vehicles }: { vehicles: Vehicle[] }) {
       <select
         value={searchParams.get('source') ?? ''}
         onChange={(e) => updateParam('source', e.target.value)}
-        className="bg-nocturne-800 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500/50"
+        className={selectClass}
       >
         <option value="">Todas as origens</option>
-        <option value="form">Formulário</option>
+        <option value="form">Formulario</option>
         <option value="whatsapp">WhatsApp</option>
       </select>
 
@@ -56,9 +60,9 @@ export default function LeadFilters({ vehicles }: { vehicles: Vehicle[] }) {
         <select
           value={searchParams.get('vehicleId') ?? ''}
           onChange={(e) => updateParam('vehicleId', e.target.value)}
-          className="bg-nocturne-800 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500/50 max-w-[200px]"
+          className={`${selectClass} sm:max-w-52`}
         >
-          <option value="">Todos os veículos</option>
+          <option value="">Todos os veiculos</option>
           {vehicles.map((v) => (
             <option key={v.id} value={v.id}>
               {v.title}
@@ -67,29 +71,31 @@ export default function LeadFilters({ vehicles }: { vehicles: Vehicle[] }) {
         </select>
       )}
 
-      <input
+      <Input
         type="date"
         value={searchParams.get('from') ?? ''}
         onChange={(e) => updateParam('from', e.target.value)}
         placeholder="De"
-        className="bg-nocturne-800 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500/50"
+        className="sm:w-auto"
       />
 
-      <input
+      <Input
         type="date"
         value={searchParams.get('to') ?? ''}
         onChange={(e) => updateParam('to', e.target.value)}
-        placeholder="Até"
-        className="bg-nocturne-800 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500/50"
+        placeholder="Ate"
+        className="sm:w-auto"
       />
 
       {hasFilters && (
-        <button
+        <Button
           onClick={clearAll}
-          className="text-xs text-white/40 hover:text-white/60 transition-colors"
+          variant="ghost"
+          size="sm"
+          className="sm:ml-auto"
         >
           Limpar filtros
-        </button>
+        </Button>
       )}
     </div>
   )

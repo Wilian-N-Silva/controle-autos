@@ -22,11 +22,9 @@ export default async function CreditsPage() {
   ])
 
   return (
-    <div className="flex flex-col gap-6 max-w-3xl">
-      <h1 className="text-xl font-semibold">Créditos de IA</h1>
-
+    <div className="flex w-full flex-col gap-6">
       {/* Balance cards */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex flex-col gap-1 bg-white/5 rounded-xl p-4">
           <span className="text-xs text-white/40">Total disponível</span>
           <div className="flex items-center gap-2">

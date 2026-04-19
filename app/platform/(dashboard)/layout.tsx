@@ -44,18 +44,18 @@ export default async function DashboardLayout({
 
   if (!tenant) {
     return (
-      <div className={`${inter.className} bg-nocturne-950 flex h-dvh`}>
-        <aside className="w-64 border-r border-white/5 bg-nocturne-900/40 p-4 flex flex-col gap-3">
-          <div className="h-8 w-32 rounded bg-white/5" />
+      <div className={`${inter.className} dark flex min-h-dvh bg-background text-foreground`}>
+        <aside className="hidden w-64 flex-col gap-3 border-r border-border bg-sidebar p-4 lg:flex">
+          <div className="h-8 w-32 rounded bg-muted" />
           <div className="mt-6 flex flex-col gap-2">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-8 rounded bg-white/5" />
+              <div key={i} className="h-8 rounded bg-muted" />
             ))}
           </div>
         </aside>
-        <div className="flex flex-col w-full p-6 gap-4">
-          <div className="h-12 rounded bg-white/5" />
-          <div className="h-full w-full rounded-2xl bg-white/[0.02] border border-white/5" />
+        <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
+          <div className="h-12 rounded bg-muted" />
+          <div className="min-h-96 w-full rounded-lg border border-border bg-card" />
         </div>
         <OnboardingModal />
       </div>
@@ -84,12 +84,12 @@ export default async function DashboardLayout({
         customDomain,
       }}
     >
-      <div className={`${inter.className} bg-nocturne-950 bg-cover flex h-dvh`}>
+      <div className={`${inter.className} dark flex min-h-dvh bg-background text-foreground`}>
         <Sidebar />
-        <div className="flex flex-col w-full p-6 gap-4">
+        <main className="flex max-h-dvh min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-4 pb-24 sm:p-6 lg:pb-6">
           <DashBoardHeader />
-          <div className="h-full w-full">{children}</div>
-        </div>
+          <div className="w-full">{children}</div>
+        </main>
       </div>
       {onboardingPending && <OnboardingModal />}
     </TenantProvider>

@@ -2,12 +2,17 @@ import Link from 'next/link'
 import { ExternalLinkIcon } from 'lucide-react'
 import type { Vehicle } from '@/types'
 import { buildStorefrontUrl } from '@/lib/tenant/url-builder'
+import { Badge } from '@/app/components/ui/badge'
+import { Card } from '@/app/components/ui/card'
 
-const STATUS_BADGE: Record<string, { label: string; className: string }> = {
-  available: { label: 'Disponível', className: 'bg-green-500/20 text-green-400' },
-  reserved: { label: 'Reservado', className: 'bg-yellow-500/20 text-yellow-400' },
-  sold: { label: 'Vendido', className: 'bg-red-500/20 text-red-400' },
-  hidden: { label: 'Rascunho', className: 'bg-white/10 text-white/40' },
+const STATUS_BADGE: Record<
+  string,
+  { label: string; variant: React.ComponentProps<typeof Badge>['variant'] }
+> = {
+  available: { label: 'Disponivel', variant: 'success' },
+  reserved: { label: 'Reservado', variant: 'warning' },
+  sold: { label: 'Vendido', variant: 'destructive' },
+  hidden: { label: 'Rascunho', variant: 'muted' },
 }
 
 function formatBrl(value: string): string {
@@ -37,30 +42,30 @@ export default function VehicleCard({
   })
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 overflow-hidden hover:border-white/20 transition-colors relative">
+    <Card className="relative overflow-hidden transition-colors hover:border-[var(--border-strong)]">
       <Link href={`/vehicles/${vehicle.id}`}>
-        <div className="aspect-video bg-white/5 relative">
+        <div className="relative aspect-video bg-muted">
           {coverPhoto ? (
             <img
               src={coverPhoto}
               alt={vehicle.title}
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-white/20 text-sm">
+            <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
               Sem foto
             </div>
           )}
-          <span
-            className={`absolute top-2 right-2 text-xs px-2 py-0.5 rounded-full ${badge.className}`}
-          >
+          <Badge variant={badge.variant} className="absolute right-2 top-2">
             {badge.label}
-          </span>
+          </Badge>
         </div>
-        <div className="p-4 flex flex-col gap-1">
-          <h3 className="font-medium text-sm truncate">{vehicle.title}</h3>
-          <p className="text-lg font-semibold">{formatBrl(vehicle.price)}</p>
-          <div className="flex items-center gap-3 text-xs text-white/40">
+        <div className="flex flex-col gap-1 p-4">
+          <h3 className="truncate text-sm font-medium">{vehicle.title}</h3>
+          <p className="text-lg font-semibold text-foreground">
+            {formatBrl(vehicle.price)}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span>{vehicle.licensePlate?.toUpperCase()}</span>
             <span>{vehicle.usageValue?.toLocaleString('pt-BR')} km</span>
             <span>
@@ -74,11 +79,11 @@ export default function VehicleCard({
         target="_blank"
         rel="noopener noreferrer"
         onClick={(e) => e.stopPropagation()}
-        className="absolute bottom-4 right-4 p-1.5 rounded-md bg-white/5 text-white/30 hover:text-white/70 hover:bg-white/10 transition-colors"
-        title="Ver página pública"
+        className="absolute bottom-4 right-4 rounded-md bg-background/80 p-1.5 text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+        title="Ver pagina publica"
       >
-        <ExternalLinkIcon className="w-3.5 h-3.5" />
+        <ExternalLinkIcon className="h-3.5 w-3.5" />
       </a>
-    </div>
+    </Card>
   )
 }

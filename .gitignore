@@ -45,6 +45,8 @@ next-env.d.ts
 /lib/mock/realdata/*
 /supabase
 /public/uploads/*
+/temp-docs
+/.claude/*.lock
 
 # playwright
 /test-results

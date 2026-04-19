@@ -21,19 +21,17 @@ export default async function AdminLayout({
   await requireAdmin()
 
   return (
-    <div
-      className={`${inter.className} bg-nocturne-950 bg-cover flex h-dvh`}
-    >
+    <div className={`${inter.className} dark flex min-h-dvh bg-background text-foreground`}>
       <AdminSidebar />
-      <div className="flex flex-col w-full p-6 gap-4 overflow-auto">
-        <div className="flex items-center gap-2 text-white/40 text-sm">
-          <span className="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+      <main className="flex max-h-dvh min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-4 pb-24 sm:p-6 lg:pb-6">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <span className="rounded-full bg-destructive px-2 py-0.5 text-xs font-bold text-destructive-foreground">
             ADMIN
           </span>
           <span>Painel administrativo</span>
         </div>
-        <div className="h-full w-full">{children}</div>
-      </div>
+        <div className="w-full">{children}</div>
+      </main>
     </div>
   )
 }

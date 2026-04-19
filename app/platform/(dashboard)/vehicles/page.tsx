@@ -15,15 +15,14 @@ export default async function VehiclesPage() {
   const customDomain = await getTenantCustomDomain(tenant.id)
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <h1 className="text-xl font-semibold">Veículos</h1>
-          <span className="text-sm text-white/40">
+    <div className="flex w-full flex-col gap-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-sm text-muted-foreground">
             {capacity.current} / {capacity.limit}
           </span>
-          <span className="text-sm text-white/30 flex items-center gap-1">
-            <SearchIcon className="w-3.5 h-3.5" />
+          <span className="flex items-center gap-1 text-sm text-muted-foreground">
+            <SearchIcon className="h-3.5 w-3.5" />
             {plateBalance.remaining} buscas
           </span>
         </div>
@@ -35,13 +34,15 @@ export default async function VehiclesPage() {
           <Button
             href="/vehicles/new"
             size="sm"
-            icon={<PlusIcon className="w-4 h-4" />}
+            icon={<PlusIcon className="h-4 w-4" />}
           >
-            Novo veículo
+            Novo veiculo
           </Button>
         ) : (
-          <div className="flex items-center gap-3">
-            <span className="text-sm text-amber-400">Limite atingido</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-sm text-[var(--status-warning-fg)]">
+              Limite atingido
+            </span>
             <Button href="/settings" size="sm" variant="secondary">
               Upgrade
             </Button>

@@ -2,9 +2,9 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**97 library files** across 29 modules
+**101 library files** across 30 modules
 
-## App (34 files)
+## App (35 files)
 
 - `app\platform\(auth)\onboarding\actions.ts` — checkSlug, getOnboardingState, saveOnboardingStep, saveOptionalStep, completeOnboarding, resetOnboardingForNewStore, …
 - `app\platform\(dashboard)\vehicles\actions.ts` — createVehicle, updateVehicle, updateVehicleStatus, deleteVehicle, updateVehiclePhotos, getVehicles, …
@@ -27,11 +27,11 @@
 - `app\api\cron\trial-expiring\route.ts` — GET
 - `app\api\domains\canonical\route.ts` — GET
 - `app\api\domains\resolve\route.ts` — GET
+- `app\api\feed\route.ts` — GET
 - `app\api\feed\[slug]\route.ts` — GET
 - `app\api\newsletter\unsubscribe\route.ts` — GET
 - `app\api\profile\upload\route.ts` — POST
-- `app\api\vehicles\upload\route.ts` — POST
-- _…and 9 more files_
+- _…and 10 more files_
 
 ## Resend (9 files)
 
@@ -84,9 +84,15 @@
 
 ## Images (3 files)
 
-- `lib\images\upload-policy.ts` — parseUploadKind, getAllowedUploadTypes, isSvgLogoUpload, UploadKind
+- `lib\images\upload-policy.ts` — parseUploadKind, getAllowedUploadTypes, isSvgLogoUpload, matchesUploadSignature, UploadKind
 - `lib\images\optimize.ts` — optimizeImage
 - `lib\images\sanitize-logo-svg.ts` — sanitizeLogoSvg
+
+## Tenant (3 files)
+
+- `lib\tenant\public-url.ts` — getTenantCustomDomain, getStorefrontUrl
+- `lib\tenant\url-builder.ts` — buildTenantHostname, buildStorefrontUrl
+- `lib\tenant\feed-host.ts` — resolveFeedSlugFromHost
 
 ## Themes (3 files)
 
@@ -114,15 +120,15 @@
 - `lib\r2\delete.ts` — deleteFromR2, extractR2Key
 - `lib\r2\upload.ts` — uploadToR2
 
-## Tenant (2 files)
-
-- `lib\tenant\public-url.ts` — getTenantCustomDomain, getStorefrontUrl
-- `lib\tenant\url-builder.ts` — buildTenantHostname, buildStorefrontUrl
-
 ## Tests (2 files)
 
 - `tests\e2e\helpers\auth.ts` — verifyUserEmail, findUserByEmail
 - `tests\e2e\helpers\db.ts` — resetDatabase
+
+## Utils (2 files)
+
+- `lib\utils\vehicle.ts` — generateShortCode, generateSlug, generateTitle
+- `lib\utils\cn.ts` — cn
 
 ## Ai (1 files)
 
@@ -135,6 +141,10 @@
 ## Cnpj (1 files)
 
 - `lib\cnpj\index.ts` — normalizeCnpj, formatCnpjMask, isValidCnpj, hasValidCnpjShape, isAlphanumericCnpj
+
+## Feed (1 files)
+
+- `lib\feed\vehicle-feed.ts` — buildVehicleFeedResponse
 
 ## Hooks (1 files)
 
@@ -167,10 +177,6 @@
 ## Transform (1 files)
 
 - `lib\transform\plate-to-vehicle.ts` — plateResponseToVehicle, PlateTransformResult
-
-## Utils (1 files)
-
-- `lib\utils\vehicle.ts` — generateShortCode, generateSlug, generateTitle
 
 ## Vercel (1 files)
 

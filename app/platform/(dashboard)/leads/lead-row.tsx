@@ -5,23 +5,32 @@ import { updateLeadStatus } from './actions'
 import { MessageSquareIcon } from 'lucide-react'
 import type { LeadStatus } from '@/types'
 import LeadDetailModal from './lead-detail-modal'
+import { cn } from '@/lib/utils/cn'
 
 const STATUS_CONFIG: Record<
   string,
   { label: string; bg: string; text: string }
 > = {
-  new: { label: 'Novo', bg: 'bg-blue-100', text: 'text-blue-700' },
+  new: {
+    label: 'Novo',
+    bg: 'bg-[var(--status-info-bg-subtle)]',
+    text: 'text-[var(--status-info-fg)]',
+  },
   in_progress: {
     label: 'Em andamento',
-    bg: 'bg-yellow-100',
-    text: 'text-yellow-700',
+    bg: 'bg-[var(--status-warning-bg-subtle)]',
+    text: 'text-[var(--status-warning-fg)]',
   },
   converted: {
     label: 'Convertido',
-    bg: 'bg-green-100',
-    text: 'text-green-700',
+    bg: 'bg-[var(--status-success-bg-subtle)]',
+    text: 'text-[var(--status-success-fg)]',
   },
-  lost: { label: 'Perdido', bg: 'bg-red-100', text: 'text-red-700' },
+  lost: {
+    label: 'Perdido',
+    bg: 'bg-[var(--status-error-bg-subtle)]',
+    text: 'text-[var(--status-error-fg)]',
+  },
 }
 
 type LeadRowProps = {
@@ -65,33 +74,37 @@ export default function LeadRow({ lead }: LeadRowProps) {
   return (
     <>
       <tr
-        className="border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer"
+        className="cursor-pointer border-b border-border transition-colors hover:bg-muted/50"
         onClick={() => setModalOpen(true)}
       >
         <td className="px-4 py-3">
           <div>
             <p className="font-medium">{lead.name}</p>
-            <p className="text-sm text-white/40">{lead.phone}</p>
+            <p className="text-sm text-muted-foreground">{lead.phone}</p>
             {lead.email && (
-              <p className="text-sm text-white/40">{lead.email}</p>
+              <p className="text-sm text-muted-foreground">{lead.email}</p>
             )}
           </div>
         </td>
         <td className="px-4 py-3 text-sm">
           {lead.vehicle ? (
-            <span className="text-white/60">{lead.vehicle.title}</span>
+            <span className="text-muted-foreground">{lead.vehicle.title}</span>
           ) : (
-            <span className="text-white/30">—</span>
+            <span className="text-muted-foreground">-</span>
           )}
         </td>
-        <td className="px-4 py-3 text-sm capitalize text-white/60">
-          {lead.source === 'whatsapp' ? 'WhatsApp' : 'Formulário'}
+        <td className="px-4 py-3 text-sm capitalize text-muted-foreground">
+          {lead.source === 'whatsapp' ? 'WhatsApp' : 'Formulario'}
         </td>
         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
           <select
             value={lead.status}
             onChange={handleStatusChange}
-            className={`text-xs font-medium px-2 py-1 rounded-full border-0 cursor-pointer ${config.bg} ${config.text}`}
+            className={cn(
+              'cursor-pointer rounded-full border border-transparent px-2 py-1 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ring',
+              config.bg,
+              config.text,
+            )}
           >
             <option value="new">Novo</option>
             <option value="in_progress">Em andamento</option>
@@ -99,11 +112,11 @@ export default function LeadRow({ lead }: LeadRowProps) {
             <option value="lost">Perdido</option>
           </select>
         </td>
-        <td className="px-4 py-3 text-sm text-white/40">
+        <td className="px-4 py-3 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             {date}
             {hasNotes && (
-              <MessageSquareIcon className="w-3.5 h-3.5 text-blue-400" />
+              <MessageSquareIcon className="h-3.5 w-3.5 text-[var(--accent-fg)]" />
             )}
           </div>
         </td>

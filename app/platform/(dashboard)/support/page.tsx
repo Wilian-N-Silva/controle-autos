@@ -21,14 +21,11 @@ export default async function SupportPage() {
   if (!session?.user) redirect('/login')
 
   return (
-    <div className="flex flex-col gap-6 max-w-3xl">
-      <div>
-        <h1 className="text-2xl font-bold">Suporte</h1>
-        <p className="text-white/60 text-sm mt-1">
-          Antes de abrir um chamado, veja se a resposta já está na central de
-          ajuda.
-        </p>
-      </div>
+    <div className="flex w-full flex-col gap-6">
+      <p className="text-sm text-white/60">
+        Antes de abrir um chamado, veja se a resposta já está na central de
+        ajuda.
+      </p>
 
       <div className="flex flex-col gap-3 p-6 rounded-2xl bg-white/5 border border-white/10">
         <h2 className="text-lg font-bold">Central de ajuda</h2>

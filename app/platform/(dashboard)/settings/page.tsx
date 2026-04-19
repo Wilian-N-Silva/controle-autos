@@ -48,7 +48,7 @@ export default async function SettingsPage({ searchParams }: Props) {
   ])
 
   return (
-    <div className="flex flex-col max-w-3xl">
+    <div className="flex w-full flex-col">
       <SettingsTabs active={activeTab} />
       {activeTab === 'loja' && <ProfileSection tenant={tenant} />}
       {activeTab === 'assinatura' && (
