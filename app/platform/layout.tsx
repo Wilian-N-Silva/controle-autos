@@ -22,9 +22,7 @@ export default function RootLayout({
       <head>
         <MarketingTags />
       </head>
-      <body
-        className={`${inter.className} bg-linear-to-t to-nocturne-700 from-nocturne-900 bg-cover h-dvh`}
-      >
+      <body className={`${inter.className} dark min-h-dvh bg-background text-foreground`}>
         <MarketingTagsNoscript />
         {children}
       </body>

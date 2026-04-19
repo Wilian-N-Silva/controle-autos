@@ -13,7 +13,7 @@ export default function LeadBadge() {
   if (count === 0) return null
 
   return (
-    <span className="ml-auto flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-xs font-bold">
+    <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-xs font-bold text-destructive-foreground">
       {count > 9 ? '9+' : count}
     </span>
   )

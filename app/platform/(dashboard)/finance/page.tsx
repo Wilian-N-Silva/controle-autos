@@ -30,9 +30,7 @@ export default async function FinancePage() {
   const events = await getBillingHistory()
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold">Financeiro</h1>
-
+    <div className="flex w-full flex-col gap-6">
       {events.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
           <p className="text-white/40">Nenhum registro financeiro encontrado</p>

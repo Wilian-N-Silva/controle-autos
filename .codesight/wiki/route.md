@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Route list and file locations extracted via AST. Read the source files listed below before implementing or modifying this subsystem.
 
-The Route subsystem handles **9 routes** and touches: auth, db, email, cache.
+The Route subsystem handles **10 routes** and touches: auth, db, email, cache.
 
 ## Routes
 
@@ -14,7 +14,9 @@ The Route subsystem handles **9 routes** and touches: auth, db, email, cache.
   `app/api/domains/canonical/route.ts`
 - `GET` `/api/domains/resolve` → out: { slug } [auth, db, cache]
   `app/api/domains/resolve/route.ts`
-- `GET` `/api/feed/[slug]` params(slug) [db, cache]
+- `GET` `/api/feed` [cache]
+  `app/api/feed/route.ts`
+- `GET` `/api/feed/[slug]` params(slug)
   `app/api/feed/[slug]/route.ts`
 - `GET` `/api/newsletter/unsubscribe` [auth, db]
   `app/api/newsletter/unsubscribe/route.ts`
@@ -32,6 +34,7 @@ Read these before implementing or modifying this subsystem:
 - `app/api/cron/trial-expiring/route.ts`
 - `app/api/domains/canonical/route.ts`
 - `app/api/domains/resolve/route.ts`
+- `app/api/feed/route.ts`
 - `app/api/feed/[slug]/route.ts`
 - `app/api/newsletter/unsubscribe/route.ts`
 - `app/api/profile/upload/route.ts`

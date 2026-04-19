@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 10 routes | 6 models | 133 components | 97 lib files | 39 env vars | 6 middleware | 19% test coverage
-> **Token savings:** this file is ~10.600 tokens. Without it, AI exploration would cost ~91.700 tokens. **Saves ~81.100 tokens per conversation.**
-> **Last scanned:** 2026-04-17 02:44 — re-run after significant changes
+> 11 routes | 6 models | 144 components | 101 lib files | 47 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~11.100 tokens. Without it, AI exploration would cost ~97.900 tokens. **Saves ~86.800 tokens per conversation.**
+> **Last scanned:** 2026-04-19 17:58 — re-run after significant changes
 
 ---
 
@@ -14,7 +14,8 @@
 - `GET` `/api/cron/trial-expiring` → out: { error } [auth, db, email]
 - `GET` `/api/domains/canonical` → out: { domain } [auth, db, cache]
 - `GET` `/api/domains/resolve` → out: { slug } [auth, db, cache]
-- `GET` `/api/feed/[slug]` params(slug) [db, cache]
+- `GET` `/api/feed` [cache]
+- `GET` `/api/feed/[slug]` params(slug)
 - `GET` `/api/newsletter/unsubscribe` [auth, db]
 - `POST` `/api/profile/upload` → out: { error } [auth, upload]
 - `POST` `/api/vehicles/upload` → out: { error } [auth, db, upload]
@@ -80,6 +81,8 @@
 
 # Components
 
+- **HelpDocsNav** — props: articles, activeCategory, activeSlug — `app\(marketing)\ajuda\help-docs-nav.tsx`
+- **HelpHeader** — `app\(marketing)\ajuda\help-header.tsx`
 - **HelpSearch** [client] — props: articles — `app\(marketing)\ajuda\help-search.tsx`
 - **HelpHomePage** — `app\(marketing)\ajuda\page.tsx`
 - **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
@@ -99,10 +102,8 @@
 - **ShowcaseSection** — `app\(marketing)\sections\showcase\showcase.tsx`
 - **LPSolutionCard** — props: data — `app\(marketing)\sections\solutions\solutionCard.tsx`
 - **SolutionSection** — `app\(marketing)\sections\solutions\solutions.tsx`
-- **CompleteProfileBanner** [client] — `app\components\complete-profile-banner.tsx`
 - **CreditBadge** [client] — `app\components\credit-badge.tsx`
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
-- **FirstVehicleBanner** [client] — `app\components\first-vehicle-banner.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
 - **MarketingTags** — `app\components\marketing-tags.tsx`
 - **MarketingTagsNoscript** — `app\components\marketing-tags.tsx`
@@ -135,12 +136,13 @@
 - **DashboardLayout** — `app\platform\(dashboard)\layout.tsx`
 - **LeadDetailModal** [client] — props: lead, open, onClose — `app\platform\(dashboard)\leads\lead-detail-modal.tsx`
 - **LeadFilters** [client] — props: vehicles — `app\platform\(dashboard)\leads\lead-filters.tsx`
+- **LeadKanban** [client] — props: leads — `app\platform\(dashboard)\leads\lead-kanban.tsx`
 - **LeadRow** [client] — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
 - **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
 - **TwoFactorSection** [client] — `app\platform\(dashboard)\settings\2fa-section.tsx`
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
-- **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
+- **DomainsSection** [client] — props: initialDomains, tenantSlug — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
 - **PasswordSection** [client] — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
@@ -188,18 +190,28 @@
 - **RootLayout** — `app\platform\layout.tsx`
 - **ProfilePage** — `app\platform\profile\page.tsx`
 - **ProfileClient** [client] — props: user, stores — `app\platform\profile\profile-client.tsx`
+- **ConsentTracking** [client] — props: config — `app\s\[slug]\consent-tracking.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
-- **StorePage** — props: params — `app\s\[slug]\page.tsx`
+- **StorePage** — props: params, searchParams — `app\s\[slug]\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
 - **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
+- **StorefrontWhatsAppCta** [client] — props: phone, slug — `app\s\[slug]\storefront-whatsapp-cta.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
+- **EmailLayout** — props: preview, title, eyebrow, footer — `lib\resend\templates\components.tsx`
+- **EmailButton** — props: href, variant — `lib\resend\templates\components.tsx`
+- **EmailCard** — props: tone — `lib\resend\templates\components.tsx`
+- **Field** — props: label, value — `lib\resend\templates\components.tsx`
+- **Paragraph** — `lib\resend\templates\components.tsx`
+- **SmallText** — `lib\resend\templates\components.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **PaymentConfirmedEmail** — props: businessName, amount, dueDate, dashboardUrl — `lib\resend\templates\payment-confirmed.tsx`
+- **PlanChangedEmail** — props: businessName, oldPlan, newPlan, dashboardUrl — `lib\resend\templates\plan-changed.tsx`
 - **ResetPasswordEmail** — props: resetUrl, expiresInMinutes — `lib\resend\templates\reset-password.tsx`
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **VerifyEmailTemplate** — props: verificationUrl — `lib\resend\templates\verify-email.tsx`
@@ -222,6 +234,7 @@
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
 - `app\api\domains\canonical\route.ts` — function GET: (request) => void
 - `app\api\domains\resolve\route.ts` — function GET: (request) => void
+- `app\api\feed\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
 - `app\api\profile\upload\route.ts` — function POST: (request) => void
@@ -395,6 +408,7 @@
   - function isReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => boolean
   - function assertNotReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => void
   - _...1 more_
+- `lib\feed\vehicle-feed.ts` — function buildVehicleFeedResponse: (slug) => Promise<NextResponse>
 - `lib\help\articles.ts`
   - function getAllArticles: () => ArticleMeta[]
   - function getArticlesByCategory: (category) => ArticleMeta[]
@@ -413,6 +427,7 @@
   - function parseUploadKind: (value) => UploadKind
   - function getAllowedUploadTypes: (kind) => readonly string[]
   - function isSvgLogoUpload: (kind, contentType) => boolean
+  - function matchesUploadSignature: (kind, contentType, buffer) => boolean
   - type UploadKind
 - `lib\legal\articles.ts`
   - function getAllLegalArticles: () => LegalArticleMeta[]
@@ -466,9 +481,11 @@
   - function isLikelyAutomatedLeadSubmission: ({...}, startedAt, }) => boolean
 - `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
+- `lib\tenant\feed-host.ts` — function resolveFeedSlugFromHost: (host) => Promise<string | null>
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
 - `lib\tenant\url-builder.ts` — function buildTenantHostname: (slug, rootDomain) => string, function buildStorefrontUrl: (opts) => string
 - `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
+- `lib\utils\cn.ts` — function cn: (...inputs) => void
 - `lib\utils\vehicle.ts`
   - function generateShortCode: () => string
   - function generateSlug: (brand, model, yearModel) => string
@@ -511,9 +528,13 @@
 - `ASAAS_WEBHOOK_TOKEN` **required** — .env.example
 - `BETTER_AUTH_SECRET` **required** — .env.example
 - `BETTER_AUTH_URL` (has default) — .env.example
+- `BILLING_EMAIL` (has default) — .env.example
 - `CI` **required** — playwright.config.ts
+- `CONTACT_EMAIL` (has default) — .env.example
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` (has default) — .env.example
+- `EMAIL_BRAND_LOGO_KEY` (has default) — .env
+- `EMAIL_PREVIEW_DIR` **required** — scripts\render-email-previews.tsx
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
@@ -527,13 +548,17 @@
 - `OPENAI_API_KEY` (has default) — .env
 - `PLAYWRIGHT_BASE_URL` **required** — .env.example
 - `PLAYWRIGHT_SKIP_WEBSERVER` **required** — .env.example
+- `PRIVACY_EMAIL` (has default) — .env.example
 - `R2_ACCESS_KEY_ID` **required** — .env.example
 - `R2_ACCOUNT_ID` **required** — .env.example
 - `R2_BUCKET_NAME` **required** — .env.example
 - `R2_PUBLIC_URL` **required** — .env.example
 - `R2_SECRET_ACCESS_KEY` **required** — .env.example
 - `RESEND_API_KEY` **required** — .env.example
+- `RESEND_BILLING_FROM_EMAIL` (has default) — .env.example
 - `RESEND_FROM_EMAIL` (has default) — .env.example
+- `RESEND_NEWSLETTER_FROM_EMAIL` (has default) — .env.example
+- `SECURITY_EMAIL` (has default) — .env.example
 - `SUPPORT_EMAIL` (has default) — .env.example
 - `VERCEL_API_TOKEN` **required** — .env.example
 - `VERCEL_PROJECT_ID` **required** — .env.example
@@ -576,43 +601,43 @@
 
 - `db\schema\tenants.ts` — imported by **11** files
 - `lib\resend\client.ts` — imported by **9** files
+- `lib\resend\templates\components.tsx` — imported by **8** files
 - `app\platform\(dashboard)\vehicles\actions.ts` — imported by **7** files
 - `app\platform\(auth)\onboarding\actions.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` — imported by **6** files
 - `db\schema\enums.ts` — imported by **6** files
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **5** files
+- `app\platform\(dashboard)\leads\actions.ts` — imported by **5** files
 - `db\schema\vehicles.ts` — imported by **5** files
-- `app\platform\(dashboard)\leads\actions.ts` — imported by **4** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — imported by **4** files
 - `db\schema\auth-schema.ts` — imported by **4** files
+- `app\(marketing)\ajuda\help-header.tsx` — imported by **3** files
+- `app\(marketing)\ajuda\help-docs-nav.tsx` — imported by **3** files
+- `app\components\button.tsx` — imported by **3** files
 - `app\platform\(dashboard)\analytics\actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\credits\actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\settings\domains-actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
 - `app\platform\admin\tenants\actions.ts` — imported by **3** files
-- `app\s\[slug]\actions.ts` — imported by **3** files
-- `app\s\[slug]\store-unavailable.tsx` — imported by **3** files
-- `themes\default\actions.ts` — imported by **3** files
-- `themes\default\store-unavailable.tsx` — imported by **3** files
 
 ## Import Map (who imports what)
 
 - `db\schema\tenants.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\billing-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts` +6 more
-- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-newsletter.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-reset-password.ts` +4 more
+- `lib\resend\client.ts` ← `lib\resend\send-lead-notification.ts`, `lib\resend\send-payment-confirmed.ts`, `lib\resend\send-plan-changed.ts`, `lib\resend\send-reset-password.ts`, `lib\resend\send-support-ticket.ts` +4 more
+- `lib\resend\templates\components.tsx` ← `lib\resend\templates\new-lead.tsx`, `lib\resend\templates\newsletter.tsx`, `lib\resend\templates\payment-confirmed.tsx`, `lib\resend\templates\plan-changed.tsx`, `lib\resend\templates\reset-password.tsx` +3 more
 - `app\platform\(dashboard)\vehicles\actions.ts` ← `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`, `app\platform\(dashboard)\vehicles\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx` +2 more
 - `app\platform\(auth)\onboarding\actions.ts` ← `app\platform\(auth)\onboarding\steps\step-branding.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-communication.tsx`, `app\platform\(auth)\onboarding\steps\step-context.tsx`, `app\platform\(auth)\onboarding\steps\step-profile.tsx` +1 more
 - `app\platform\(dashboard)\vehicles\[id]\qr\types.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\index.ts` +1 more
 - `db\schema\enums.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\credit-ledger.ts`, `db\schema\index.ts`, `db\schema\leads.ts` +1 more
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` ← `app\components\credit-badge.tsx`, `app\platform\(dashboard)\credits\page.tsx`, `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`, `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\page.tsx`
+- `app\platform\(dashboard)\leads\actions.ts` ← `app\components\lead-badge.tsx`, `app\platform\(dashboard)\leads\lead-detail-modal.tsx`, `app\platform\(dashboard)\leads\lead-kanban.tsx`, `app\platform\(dashboard)\leads\lead-row.tsx`, `app\platform\(dashboard)\leads\page.tsx`
 - `db\schema\vehicles.ts` ← `db\schema\ai-generated-texts.ts`, `db\schema\analytics-events.ts`, `db\schema\index.ts`, `db\schema\leads.ts`, `types\vehicles.ts`
-- `app\platform\(dashboard)\leads\actions.ts` ← `app\components\lead-badge.tsx`, `app\platform\(dashboard)\leads\lead-detail-modal.tsx`, `app\platform\(dashboard)\leads\lead-row.tsx`, `app\platform\(dashboard)\leads\page.tsx`
-- `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` ← `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`, `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
 
 ---
 
 # Test Coverage
 
-> **19%** of routes and models are covered by tests
+> **18%** of routes and models are covered by tests
 > 1 test files found
 
 ## Covered Models

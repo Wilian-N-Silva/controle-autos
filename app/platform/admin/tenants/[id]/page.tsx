@@ -26,7 +26,7 @@ export default async function TenantDetailPage(props: {
   const storefrontUrl = `${protocol}://${buildTenantHostname(tenant.slug, rootDomain)}`
 
   return (
-    <div className="flex flex-col gap-6 max-w-4xl">
+    <div className="flex w-full flex-col gap-6">
       <div className="flex items-center gap-3">
         <Link
           href="/admin/tenants"

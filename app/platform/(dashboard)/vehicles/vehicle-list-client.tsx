@@ -4,10 +4,11 @@ import { useState, useMemo } from 'react'
 import VehicleCard from './vehicle-card'
 import type { Vehicle } from '@/types'
 import { SearchIcon } from 'lucide-react'
+import { Input } from '@/app/components/ui/input'
 
 const STATUS_OPTIONS = [
   { value: '', label: 'Todos os status' },
-  { value: 'available', label: 'Disponível' },
+  { value: 'available', label: 'Disponivel' },
   { value: 'reserved', label: 'Reservado' },
   { value: 'sold', label: 'Vendido' },
   { value: 'hidden', label: 'Rascunho' },
@@ -41,22 +42,21 @@ export default function VehicleListClient({
 
   return (
     <>
-      {/* Filter bar */}
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
-          <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-          <input
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative flex-1 sm:max-w-sm">
+          <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
             type="text"
             placeholder="Buscar marca, modelo ou placa..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="pl-9"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-white/80 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="h-10 rounded-md border border-input bg-[var(--bg-sunken)] px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         >
           {STATUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -66,17 +66,16 @@ export default function VehicleListClient({
         </select>
       </div>
 
-      {/* Results */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-          <p className="text-white/40">
+        <div className="flex flex-col items-center justify-center gap-4 rounded-lg border border-border bg-card py-20 text-center">
+          <p className="text-muted-foreground">
             {vehicles.length === 0
-              ? 'Nenhum veículo cadastrado'
-              : 'Nenhum veículo encontrado para os filtros selecionados'}
+              ? 'Nenhum veiculo cadastrado'
+              : 'Nenhum veiculo encontrado para os filtros selecionados'}
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {filtered.map((vehicle) => (
             <VehicleCard
               key={vehicle.id}

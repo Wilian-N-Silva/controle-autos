@@ -55,7 +55,7 @@ export default function AnalyticsClient({ initialData, initialPeriod }: Props) {
   const totalDevices = data.deviceBreakdown.reduce((a, d) => a + d.count, 0)
 
   return (
-    <div className={`flex flex-col gap-6 max-w-5xl ${isPending ? 'opacity-60' : ''}`}>
+    <div className={`flex w-full flex-col gap-6 ${isPending ? 'opacity-60' : ''}`}>
       {/* Period toggle */}
       <div className="flex gap-2">
         {PERIODS.map((p) => (

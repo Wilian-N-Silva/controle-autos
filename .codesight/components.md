@@ -1,5 +1,7 @@
 # Components
 
+- **HelpDocsNav** — props: articles, activeCategory, activeSlug — `app\(marketing)\ajuda\help-docs-nav.tsx`
+- **HelpHeader** — `app\(marketing)\ajuda\help-header.tsx`
 - **HelpSearch** [client] — props: articles — `app\(marketing)\ajuda\help-search.tsx`
 - **HelpHomePage** — `app\(marketing)\ajuda\page.tsx`
 - **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
@@ -19,10 +21,8 @@
 - **ShowcaseSection** — `app\(marketing)\sections\showcase\showcase.tsx`
 - **LPSolutionCard** — props: data — `app\(marketing)\sections\solutions\solutionCard.tsx`
 - **SolutionSection** — `app\(marketing)\sections\solutions\solutions.tsx`
-- **CompleteProfileBanner** [client] — `app\components\complete-profile-banner.tsx`
 - **CreditBadge** [client] — `app\components\credit-badge.tsx`
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
-- **FirstVehicleBanner** [client] — `app\components\first-vehicle-banner.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
 - **MarketingTags** — `app\components\marketing-tags.tsx`
 - **MarketingTagsNoscript** — `app\components\marketing-tags.tsx`
@@ -55,12 +55,13 @@
 - **DashboardLayout** — `app\platform\(dashboard)\layout.tsx`
 - **LeadDetailModal** [client] — props: lead, open, onClose — `app\platform\(dashboard)\leads\lead-detail-modal.tsx`
 - **LeadFilters** [client] — props: vehicles — `app\platform\(dashboard)\leads\lead-filters.tsx`
+- **LeadKanban** [client] — props: leads — `app\platform\(dashboard)\leads\lead-kanban.tsx`
 - **LeadRow** [client] — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
 - **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
 - **DashboardPage** — `app\platform\(dashboard)\page.tsx`
 - **TwoFactorSection** [client] — `app\platform\(dashboard)\settings\2fa-section.tsx`
 - **BillingSection** [client] — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
-- **DomainsSection** [client] — props: initialDomains — `app\platform\(dashboard)\settings\domains-section.tsx`
+- **DomainsSection** [client] — props: initialDomains, tenantSlug — `app\platform\(dashboard)\settings\domains-section.tsx`
 - **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
 - **PasswordSection** [client] — `app\platform\(dashboard)\settings\password-section.tsx`
 - **ProfileSection** [client] — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
@@ -108,18 +109,28 @@
 - **RootLayout** — `app\platform\layout.tsx`
 - **ProfilePage** — `app\platform\profile\page.tsx`
 - **ProfileClient** [client] — props: user, stores — `app\platform\profile\profile-client.tsx`
+- **ConsentTracking** [client] — props: config — `app\s\[slug]\consent-tracking.tsx`
 - **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
 - **LeadForm** [client] — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
-- **StorePage** — props: params — `app\s\[slug]\page.tsx`
+- **StorePage** — props: params, searchParams — `app\s\[slug]\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
 - **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
+- **StorefrontWhatsAppCta** [client] — props: phone, slug — `app\s\[slug]\storefront-whatsapp-cta.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
 - **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
+- **EmailLayout** — props: preview, title, eyebrow, footer — `lib\resend\templates\components.tsx`
+- **EmailButton** — props: href, variant — `lib\resend\templates\components.tsx`
+- **EmailCard** — props: tone — `lib\resend\templates\components.tsx`
+- **Field** — props: label, value — `lib\resend\templates\components.tsx`
+- **Paragraph** — `lib\resend\templates\components.tsx`
+- **SmallText** — `lib\resend\templates\components.tsx`
 - **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
 - **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **PaymentConfirmedEmail** — props: businessName, amount, dueDate, dashboardUrl — `lib\resend\templates\payment-confirmed.tsx`
+- **PlanChangedEmail** — props: businessName, oldPlan, newPlan, dashboardUrl — `lib\resend\templates\plan-changed.tsx`
 - **ResetPasswordEmail** — props: resetUrl, expiresInMinutes — `lib\resend\templates\reset-password.tsx`
 - **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
 - **VerifyEmailTemplate** — props: verificationUrl — `lib\resend\templates\verify-email.tsx`

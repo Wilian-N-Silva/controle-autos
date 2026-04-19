@@ -24,11 +24,13 @@ export default function CreditBadge() {
   if (!balance) return null
 
   return (
-    <div className="flex items-center gap-2 px-3 py-2 bg-white/5 rounded-xl text-sm">
-      <Sparkles className="w-4 h-4 text-amber-400" />
+    <div className="flex items-center gap-2 rounded-lg border border-sidebar-border bg-sidebar-accent px-3 py-2 text-sm">
+      <Sparkles className="h-4 w-4 text-[var(--status-warning-fg)]" />
       <div className="flex flex-col">
-        <span className="text-white/80 font-medium">{balance.total} créditos</span>
-        <span className="text-xs text-white/40">
+        <span className="font-medium text-sidebar-accent-foreground">
+          {balance.total} creditos
+        </span>
+        <span className="text-xs text-muted-foreground">
           {balance.monthly} mensal · {balance.topup} avulso
         </span>
       </div>

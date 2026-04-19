@@ -38,7 +38,7 @@ export default async function TenantsPage(props: {
   const totalPages = Math.ceil(total / 20)
 
   return (
-    <div className="flex flex-col gap-6 max-w-6xl">
+    <div className="flex w-full flex-col gap-6">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold">
           Unidades ({total})

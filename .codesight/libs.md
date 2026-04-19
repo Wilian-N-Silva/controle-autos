@@ -4,6 +4,7 @@
 - `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
 - `app\api\domains\canonical\route.ts` — function GET: (request) => void
 - `app\api\domains\resolve\route.ts` — function GET: (request) => void
+- `app\api\feed\route.ts` — function GET: (request) => void
 - `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
 - `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
 - `app\api\profile\upload\route.ts` — function POST: (request) => void
@@ -177,6 +178,7 @@
   - function isReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => boolean
   - function assertNotReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => void
   - _...1 more_
+- `lib\feed\vehicle-feed.ts` — function buildVehicleFeedResponse: (slug) => Promise<NextResponse>
 - `lib\help\articles.ts`
   - function getAllArticles: () => ArticleMeta[]
   - function getArticlesByCategory: (category) => ArticleMeta[]
@@ -195,6 +197,7 @@
   - function parseUploadKind: (value) => UploadKind
   - function getAllowedUploadTypes: (kind) => readonly string[]
   - function isSvgLogoUpload: (kind, contentType) => boolean
+  - function matchesUploadSignature: (kind, contentType, buffer) => boolean
   - type UploadKind
 - `lib\legal\articles.ts`
   - function getAllLegalArticles: () => LegalArticleMeta[]
@@ -248,9 +251,11 @@
   - function isLikelyAutomatedLeadSubmission: ({...}, startedAt, }) => boolean
 - `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
+- `lib\tenant\feed-host.ts` — function resolveFeedSlugFromHost: (host) => Promise<string | null>
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
 - `lib\tenant\url-builder.ts` — function buildTenantHostname: (slug, rootDomain) => string, function buildStorefrontUrl: (opts) => string
 - `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
+- `lib\utils\cn.ts` — function cn: (...inputs) => void
 - `lib\utils\vehicle.ts`
   - function generateShortCode: () => string
   - function generateSlug: (brand, model, yearModel) => string
