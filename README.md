@@ -8,6 +8,9 @@ controle.autos is a multi-tenant SaaS for vehicle dealerships. The same codebase
 - an admin area
 - billing, uploads, analytics, AI generation, and help-center content
 
+The product focuses on inventory management, digital storefronts, lead capture,
+subscription billing, and AI-assisted commercial copy for Brazilian dealerships.
+
 ## Documentation
 
 - [Onboarding](docs/onboarding.md)
@@ -16,6 +19,8 @@ controle.autos is a multi-tenant SaaS for vehicle dealerships. The same codebase
 - [Server Actions Map](docs/server-actions-map.md)
 - [Env and Integrations](docs/env-and-integrations.md)
 - [Operations and Risks](docs/operations-and-risks.md)
+- [Storefront Themes](docs/storefront-themes.md)
+- [Email Templates](docs/email-templates.md)
 
 ## Tech Stack
 
@@ -23,13 +28,34 @@ controle.autos is a multi-tenant SaaS for vehicle dealerships. The same codebase
 - React 19
 - TypeScript 5
 - Tailwind CSS 4
-- PostgreSQL via `postgres`
+- PostgreSQL, commonly Neon in hosted environments, via `postgres`
 - Drizzle ORM + Drizzle Kit
 - Better Auth
 - Cloudflare R2 for uploads
 - Resend for transactional and newsletter email
 - Asaas for subscriptions and one-off payments
 - OpenAI for vehicle descriptions and AI post text
+
+## Architecture Notes
+
+Tenant routing is hostname-based and starts in `middleware.ts`:
+
+- `app.<root-domain>` rewrites to `/platform/...` for auth, dashboard, and admin routes
+- `ajuda.<root-domain>` rewrites to the public help center
+- `<tenant>.<root-domain>` rewrites to `/s/<tenant>` for tenant storefronts
+- custom domains resolve through `app/api/domains/resolve/route.ts`
+
+Tenant isolation is enforced in application queries by resolving the current
+tenant from the authenticated owner or storefront slug and filtering writes by
+`tenantId`.
+
+## Core Domain Model
+
+- `tenants`: dealership identity, storefront branding, plan tier, subscription state, quotas, trial dates, and Asaas metadata
+- `vehicles`: inventory records created through the multi-step wizard and exposed on storefronts when public
+- `leads`: storefront form submissions and CTA tracking signals for CRM workflows
+- `credit_ledger`: AI and premium lookup credit usage history
+- Better Auth tables: users, sessions, accounts, verification, and two-factor state
 
 ## Repository Map
 
