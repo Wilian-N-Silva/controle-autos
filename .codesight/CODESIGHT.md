@@ -4,7 +4,7 @@
 
 > 11 routes | 6 models | 144 components | 101 lib files | 47 env vars | 6 middleware | 18% test coverage
 > **Token savings:** this file is ~11.100 tokens. Without it, AI exploration would cost ~97.900 tokens. **Saves ~86.800 tokens per conversation.**
-> **Last scanned:** 2026-04-19 18:21 — re-run after significant changes
+> **Last scanned:** 2026-04-20 16:52 — re-run after significant changes
 
 ---
 
@@ -534,7 +534,7 @@
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` (has default) — .env.example
 - `EMAIL_BRAND_LOGO_KEY` (has default) — .env
-- `EMAIL_PREVIEW_DIR` **required** — scripts\render-email-previews.tsx
+- `EMAIL_PREVIEW_DIR` **required** — .env.example
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
@@ -545,7 +545,7 @@
 - `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts
-- `OPENAI_API_KEY` (has default) — .env
+- `OPENAI_API_KEY` **required** — .env.example
 - `PLAYWRIGHT_BASE_URL` **required** — .env.example
 - `PLAYWRIGHT_SKIP_WEBSERVER` **required** — .env.example
 - `PRIVACY_EMAIL` (has default) — .env.example

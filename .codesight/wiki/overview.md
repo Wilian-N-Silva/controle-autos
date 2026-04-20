@@ -43,8 +43,8 @@ Changes to these files have the widest blast radius across the codebase:
 - `BETTER_AUTH_SECRET` — `.env.example`
 - `CI` — `playwright.config.ts`
 - `CRON_SECRET` — `.env.example`
-- `EMAIL_PREVIEW_DIR` — `scripts\render-email-previews.tsx`
-- _...18 more_
+- `EMAIL_PREVIEW_DIR` — `.env.example`
+- _...19 more_
 
 ---
-_Back to [index.md](./index.md) · Generated 2026-04-19_
+_Back to [index.md](./index.md) · Generated 2026-04-20_

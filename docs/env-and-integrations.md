@@ -23,7 +23,7 @@ When you add or rename an env var, check all three places:
 | `NEXT_PUBLIC_ROOT_DOMAIN` | `middleware.ts`, `lib/auth.ts`, `lib/tenant/url-builder.ts`, multiple UI modules | Root hostname like `localhost:3000` or `controle.autos`. |
 | `NEXT_PUBLIC_APP_DOMAIN` | `lib/env.ts`, `lib/auth-client.ts`, onboarding and billing email builders | App hostname, usually `app.<root-domain>`. |
 | `NEXT_PUBLIC_SHORT_DOMAIN` | `app/platform/(dashboard)/vehicles/[id]/qr/format-helpers.ts` | Optional separate domain for short links. |
-| `NEXT_PUBLIC_APP_URL` | `lib/auth-client.ts` | Not in `.env.example`, but supported as the highest-priority auth client base URL. |
+| `NEXT_PUBLIC_APP_URL` | `lib/auth-client.ts` | Full app origin with scheme. Highest-priority auth client base URL. |
 
 Local defaults in code assume `localhost:3000` and `app.localhost:3000` when these values are not present.
 
@@ -97,6 +97,12 @@ AI is used for:
 
 - vehicle descriptions
 - social post generation
+
+## Email Preview Scripts
+
+| Variable | Used by | Notes |
+| --- | --- | --- |
+| `EMAIL_PREVIEW_DIR` | `scripts/render-email-previews.tsx` | Optional override for the static HTML preview output folder. Defaults to the OS temp directory. |
 
 ## Plate API
 
@@ -175,3 +181,5 @@ Also configure:
 ## Recommended Maintenance Rule
 
 When a feature fails in one environment but not another, check the env path before changing code. A large share of routing, billing, and asset problems in this codebase can be traced back to missing or mismatched env configuration.
+
+`NODE_ENV` and `CI` are intentionally runtime-provided rather than listed as assignable `.env.example` keys. In particular, avoid `CI=false` in local env files because Playwright treats any non-empty `CI` string as enabled.

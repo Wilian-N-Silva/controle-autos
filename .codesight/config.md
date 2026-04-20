@@ -20,7 +20,7 @@
 - `CRON_SECRET` **required** — .env.example
 - `DATABASE_URL` (has default) — .env.example
 - `EMAIL_BRAND_LOGO_KEY` (has default) — .env
-- `EMAIL_PREVIEW_DIR` **required** — scripts\render-email-previews.tsx
+- `EMAIL_PREVIEW_DIR` **required** — .env.example
 - `INTERNAL_DOMAIN_RESOLVE_TOKEN` **required** — .env.example
 - `NEWSLETTER_UNSUBSCRIBE_SECRET` **required** — .env.example
 - `NEXT_PUBLIC_APP_DOMAIN` (has default) — .env.example
@@ -31,7 +31,7 @@
 - `NEXT_PUBLIC_ROOT_DOMAIN` (has default) — .env.example
 - `NEXT_PUBLIC_SHORT_DOMAIN` **required** — .env.example
 - `NODE_ENV` **required** — lib\env.ts
-- `OPENAI_API_KEY` (has default) — .env
+- `OPENAI_API_KEY` **required** — .env.example
 - `PLAYWRIGHT_BASE_URL` **required** — .env.example
 - `PLAYWRIGHT_SKIP_WEBSERVER` **required** — .env.example
 - `PRIVACY_EMAIL` (has default) — .env.example
