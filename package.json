@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "env:init": "node scripts/env-init.mjs",
     "test:env": "node scripts/env-audit.mjs",
     "test:security": "node scripts/security-checks.mjs",
     "test:e2e": "playwright test",
