@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 150 components | 103 lib files | 47 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~11.500 tokens. Without it, AI exploration would cost ~100.400 tokens. **Saves ~88.900 tokens per conversation.**
-> **Last scanned:** 2026-04-21 15:33 — re-run after significant changes
+> 11 routes | 6 models | 149 components | 103 lib files | 47 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~11.500 tokens. Without it, AI exploration would cost ~100.000 tokens. **Saves ~88.600 tokens per conversation.**
+> **Last scanned:** 2026-04-21 21:02 — re-run after significant changes
 
 ---
 
@@ -93,7 +93,6 @@
 - **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
 - **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
 - **Footer** — `app\(marketing)\sections\footer\footer.tsx`
-- **FoundersSection** — `app\(marketing)\sections\founders\founders.tsx`
 - **LPHeader** — `app\(marketing)\sections\header\header.tsx`
 - **HelpSection** — `app\(marketing)\sections\help\help.tsx`
 - **HeroSection** — `app\(marketing)\sections\hero\hero.tsx`

@@ -20,8 +20,8 @@ export default function HelpDocsNav({
 
   return (
     <aside className="hidden lg:block">
-      <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pr-2">
-        <h2 className="px-2 pb-3 text-xs font-medium uppercase tracking-wide text-white/35">
+      <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-lg border border-white/10 bg-white/[0.04] p-4">
+        <h2 className="px-2 pb-3 text-xs font-medium uppercase tracking-wide text-white/65">
           Documentacao
         </h2>
         <nav className="space-y-6">
@@ -29,10 +29,10 @@ export default function HelpDocsNav({
             <div key={group.slug}>
               <Link
                 href={`/ajuda/${group.slug}`}
-                className={`block px-2 text-sm font-medium ${
+                className={`block rounded-md px-2 py-1.5 text-sm font-medium ${
                   group.slug === activeCategory
-                    ? 'text-white'
-                    : 'text-white/55 transition-colors hover:text-white'
+                    ? 'bg-white/10 text-white'
+                    : 'text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
                 {group.label}
@@ -45,8 +45,8 @@ export default function HelpDocsNav({
                       className={`block rounded-md px-2 py-1.5 text-sm leading-5 transition-colors ${
                         item.category === activeCategory &&
                         item.slug === activeSlug
-                          ? 'bg-[var(--accent-bg-subtle)] font-medium text-[var(--accent-fg)]'
-                          : 'text-white/45 hover:bg-white/[0.06] hover:text-white'
+                          ? 'bg-white font-medium text-nocturne-900'
+                          : 'text-white/65 hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
                       {item.title}
