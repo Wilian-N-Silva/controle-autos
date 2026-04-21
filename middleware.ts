@@ -172,7 +172,11 @@ function extractSubdomain(request: NextRequest): string | null {
 
 /** Lightweight cookie check — full session verification happens in layouts/actions */
 function hasSessionCookie(request: NextRequest): boolean {
-  return !!request.cookies.get('better-auth.session_token')?.value
+  // Better Auth prefixes the cookie with `__Secure-` on HTTPS (prod). Check both.
+  return !!(
+    request.cookies.get('better-auth.session_token')?.value ||
+    request.cookies.get('__Secure-better-auth.session_token')?.value
+  )
 }
 
 // In-memory cache for custom domain → slug resolution (5-minute TTL)
