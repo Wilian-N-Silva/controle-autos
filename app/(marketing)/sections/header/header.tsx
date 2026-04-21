@@ -15,10 +15,20 @@ export default function LPHeader() {
         </a>
 
         <div className="flex gap-4 flex-row">
-          <Button variant="secondary" href={'app.localhost:3000'} external>
+          <Button
+            variant="secondary"
+            href={'app.localhost:3000'}
+            external
+            className="bg-white text-nocturne-900 hover:bg-white/90"
+          >
             Entrar
           </Button>
-          <Button variant="primary">Cadastre-se</Button>
+          <Button
+            variant="primary"
+            className="bg-white text-nocturne-900 hover:bg-white/90"
+          >
+            Cadastre-se
+          </Button>
         </div>
       </div>
     </header>

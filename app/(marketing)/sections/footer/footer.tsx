@@ -21,7 +21,7 @@ export default function Footer() {
             width={120}
             height={38}
           />
-          <p className="text-xs text-white/30">
+          <p className="text-xs text-white/65">
             &copy; {year} controle.autos. Todos os direitos reservados.
           </p>
         </div>
@@ -31,7 +31,7 @@ export default function Footer() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-xs text-white/40 hover:text-white transition-colors"
+              className="text-xs text-white/70 hover:text-white transition-colors"
             >
               {link.label}
             </Link>

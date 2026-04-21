@@ -2,7 +2,7 @@
 
 > **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
 
-**150 components** (react)
+**149 components** (react)
 
 ## Client Components
 
@@ -82,7 +82,6 @@
 - **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
 - **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
 - **Footer** — `app\(marketing)\sections\footer\footer.tsx`
-- **FoundersSection** — `app\(marketing)\sections\founders\founders.tsx`
 - **LPHeader** — `app\(marketing)\sections\header\header.tsx`
 - **HelpSection** — `app\(marketing)\sections\help\help.tsx`
 - **HeroSection** — `app\(marketing)\sections\hero\hero.tsx`

@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 150 UI components · 103 library files · 6 middleware layers · 47 environment variables
+11 API routes · 6 database models · 149 UI components · 103 library files · 6 middleware layers · 47 environment variables
 
 ## Subsystems
 
@@ -15,7 +15,7 @@
 
 **Database:** drizzle, 6 models — see [database.md](./database.md)
 
-**UI:** 150 components (react) — see [ui.md](./ui.md)
+**UI:** 149 components (react) — see [ui.md](./ui.md)
 
 **Libraries:** 103 files — see [libraries.md](./libraries.md)
 

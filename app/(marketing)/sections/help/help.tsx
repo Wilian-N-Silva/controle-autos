@@ -40,10 +40,10 @@ export default function HelpSection() {
     <section id="ajuda" className="flex justify-center">
       <div className="flex flex-col w-full max-w-304 gap-10 items-center py-16">
         <div className="max-w-200 text-center">
-          <h2 className="text-3xl font-bold">
+          <h2 className="text-3xl font-bold text-white">
             Tudo o que você precisa saber antes de começar
           </h2>
-          <p className="text-lg text-white/60 mt-3">
+          <p className="text-lg text-white/80 mt-3">
             Explore nossa Central de Ajuda e veja como é simples gerenciar seu pátio.
           </p>
         </div>
@@ -53,16 +53,16 @@ export default function HelpSection() {
             <Link
               key={article.href}
               href={article.href}
-              className="group flex items-start gap-4 p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/8 hover:border-white/20 transition-colors"
+              className="group flex items-start gap-4 p-6 rounded-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.12] hover:border-white/35 transition-colors"
             >
               <div className="shrink-0 w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
                 <article.icon className="w-5 h-5 text-blue-400" />
               </div>
               <div className="flex flex-col gap-1">
-                <h3 className="font-semibold group-hover:text-blue-400 transition-colors">
+                <h3 className="font-semibold text-white group-hover:text-blue-300 transition-colors">
                   {article.title}
                 </h3>
-                <p className="text-sm text-white/50">{article.description}</p>
+                <p className="text-sm text-white/75">{article.description}</p>
               </div>
             </Link>
           ))}
@@ -70,7 +70,7 @@ export default function HelpSection() {
 
         <Link
           href="/ajuda"
-          className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium transition-colors"
+          className="inline-flex items-center gap-2 text-blue-300 hover:text-white font-medium transition-colors"
         >
           <BookOpenIcon className="w-4 h-4" />
           Ver toda a Central de Ajuda
