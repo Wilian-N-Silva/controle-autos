@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>controle-autos — codesight report</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--text:#e0e0e8;--muted:#6b6b80;--accent:#6366f1;--accent2:#22d3ee;--green:#22c55e;--orange:#f59e0b;--red:#ef4444;--pink:#ec4899}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:2rem;max-width:1400px;margin:0 auto;line-height:1.6}
+h1{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.25rem}
+.subtitle{color:var(--muted);font-size:1rem;margin-bottom:2rem}
+.stack-badge{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:2px 10px;font-size:.85rem;color:var(--accent2);margin:0 4px 4px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:2rem 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+.stat-value{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{color:var(--muted);font-size:.85rem;margin-top:.25rem}
+.token-hero{background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid var(--accent);border-radius:16px;padding:2rem;margin:2rem 0;text-align:center}
+.token-saved{font-size:3rem;font-weight:900;color:var(--green)}
+.token-detail{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+.section{margin:2.5rem 0}
+.section h2{font-size:1.4rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card-title{font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.card-meta{color:var(--muted);font-size:.8rem}
+.tag{display:inline-block;background:rgba(99,102,241,.15);color:var(--accent);border-radius:4px;padding:1px 6px;font-size:.75rem;margin:1px}
+.tag-auth{background:rgba(239,68,68,.15);color:var(--red)}
+.tag-db{background:rgba(34,211,238,.15);color:var(--accent2)}
+.tag-ai{background:rgba(236,72,153,.15);color:var(--pink)}
+.tag-payment{background:rgba(245,158,11,.15);color:var(--orange)}
+.tag-email{background:rgba(34,197,94,.15);color:var(--green)}
+.tag-queue{background:rgba(168,85,247,.15);color:#a855f7}
+.tag-cache{background:rgba(245,158,11,.15);color:var(--orange)}
+.method{font-weight:700;font-size:.8rem;padding:2px 6px;border-radius:4px;margin-right:6px}
+.method-GET{background:rgba(34,197,94,.2);color:var(--green)}
+.method-POST{background:rgba(99,102,241,.2);color:var(--accent)}
+.method-PUT{background:rgba(245,158,11,.2);color:var(--orange)}
+.method-PATCH{background:rgba(245,158,11,.2);color:var(--orange)}
+.method-DELETE{background:rgba(239,68,68,.2);color:var(--red)}
+.method-ALL{background:rgba(107,107,128,.2);color:var(--muted)}
+.route-path{font-family:'Fira Code',monospace;font-size:.9rem}
+.route-contract{color:var(--muted);font-size:.8rem;font-style:italic;margin-left:.5rem}
+.field{display:flex;gap:.5rem;padding:3px 0;font-size:.9rem}
+.field-name{font-family:monospace;color:var(--accent2)}
+.field-type{color:var(--muted);font-family:monospace}
+.field-flags{display:flex;gap:3px}
+.flag{font-size:.7rem;padding:0 4px;border-radius:3px;background:rgba(99,102,241,.1);color:var(--accent)}
+.flag-pk{background:rgba(245,158,11,.2);color:var(--orange)}
+.flag-fk{background:rgba(34,211,238,.2);color:var(--accent2)}
+.flag-unique{background:rgba(236,72,153,.2);color:var(--pink)}
+.hot-bar{height:8px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;margin-top:4px}
+.component-props{color:var(--muted);font-size:.85rem}
+.badge-client{background:rgba(34,197,94,.15);color:var(--green);font-size:.75rem;padding:1px 6px;border-radius:4px}
+.badge-server{background:rgba(99,102,241,.15);color:var(--accent);font-size:.75rem;padding:1px 6px;border-radius:4px}
+.env-required{color:var(--red);font-weight:600;font-size:.8rem}
+.env-default{color:var(--green);font-size:.8rem}
+.footer{text-align:center;color:var(--muted);margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.85rem}
+.footer a{color:var(--accent);text-decoration:none}
+table{width:100%;border-collapse:collapse}
+table td,table th{padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:.9rem}
+table th{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<h1>controle-autos</h1>
+<div class="subtitle">AI Context Map — generated by codesight</div>
+
+<div>
+<span class="stack-badge">next-app</span>
+<span class="stack-badge">drizzle</span>
+<span class="stack-badge">react</span>
+<span class="stack-badge">typescript</span>
+
+</div>
+
+<div class="token-hero">
+  <div class="token-saved">~62.177 tokens saved</div>
+  <div class="token-detail">
+    Output: 6.918 tokens — Exploration cost without codesight: ~69.095 tokens — 231 files scanned
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-value">8</div><div class="stat-label">Routes</div></div>
+  <div class="stat"><div class="stat-value">4</div><div class="stat-label">Models</div></div>
+  <div class="stat"><div class="stat-value">105</div><div class="stat-label">Components</div></div>
+  <div class="stat"><div class="stat-value">62</div><div class="stat-label">Libraries</div></div>
+  <div class="stat"><div class="stat-value">23</div><div class="stat-label">Env Vars</div></div>
+  <div class="stat"><div class="stat-value">4</div><div class="stat-label">Middleware</div></div>
+  <div class="stat"><div class="stat-value">192</div><div class="stat-label">Import Links</div></div>
+</div>
+
+
+<div class="section">
+<h2>Routes</h2>
+<table>
+<tr><th>Method</th><th>Path</th><th>Contract</th><th>Tags</th><th>File</th></tr>
+<tr>
+  <td><span class="method method-GET">GET</span></td>
+  <td class="route-path">/api/cron/renew-credits</td>
+  <td><span class="route-contract">out: { error }</span></td>
+  <td><span class="tag tag-auth">auth</span><span class="tag tag-db">db</span></td>
+  <td class="card-meta">app/api/cron/renew-credits/route.ts</td>
+</tr>
+<tr>
+  <td><span class="method method-GET">GET</span></td>
+  <td class="route-path">/api/cron/trial-expiring</td>
+  <td><span class="route-contract">out: { error }</span></td>
+  <td><span class="tag tag-auth">auth</span><span class="tag tag-db">db</span><span class="tag tag-email">email</span></td>
+  <td class="card-meta">app/api/cron/trial-expiring/route.ts</td>
+</tr>
+<tr>
+  <td><span class="method method-GET">GET</span></td>
+  <td class="route-path">/api/feed/[slug] <span class="route-contract">params: slug</span></td>
+  <td></td>
+  <td><span class="tag tag-db">db</span><span class="tag tag-cache">cache</span></td>
+  <td class="card-meta">app/api/feed/[slug]/route.ts</td>
+</tr>
+<tr>
+  <td><span class="method method-GET">GET</span></td>
+  <td class="route-path">/api/newsletter/unsubscribe</td>
+  <td></td>
+  <td><span class="tag tag-auth">auth</span><span class="tag tag-db">db</span></td>
+  <td class="card-meta">app/api/newsletter/unsubscribe/route.ts</td>
+</tr>
+<tr>
+  <td><span class="method method-POST">POST</span></td>
+  <td class="route-path">/api/vehicles/description</td>
+  <td><span class="route-contract">out: { error }</span></td>
+  <td></td>
+  <td class="card-meta">app/api/vehicles/description/route.ts</td>
+</tr>
+<tr>
+  <td><span class="method method-POST">POST</span></td>
+  <td class="route-path">/api/vehicles/upload</td>
+  <td><span class="route-contract">out: { error }</span></td>
+  <td><span class="tag tag-auth">auth</span><span class="tag tag-db">db</span><span class="tag tag-upload">upload</span></td>
+  <td class="card-meta">app/api/vehicles/upload/route.ts</td>
+</tr>
+<tr>
+  <td><span class="method method-POST">POST</span></td>
+  <td class="route-path">/api/webhooks/asaas</td>
+  <td><span class="route-contract">out: { error }</span></td>
+  <td><span class="tag tag-auth">auth</span><span class="tag tag-payment">payment</span></td>
+  <td class="card-meta">app/api/webhooks/asaas/route.ts</td>
+</tr>
+<tr>
+  <td><span class="method method-GET">GET</span></td>
+  <td class="route-path">/v/[code] <span class="route-contract">params: code</span></td>
+  <td></td>
+  <td><span class="tag tag-db">db</span></td>
+  <td class="card-meta">app/v/[code]/route.ts</td>
+</tr>
+</table>
+</div>
+
+
+<div class="section">
+<h2>Schema</h2>
+<div class="grid">
+<div class="card">
+  <div class="card-title">user <span class="card-meta">drizzle</span></div>
+  <div class="field">
+    <span class="field-name">id</span>
+    <span class="field-type">uuid</span>
+    <span class="field-flags"><span class="flag flag-pk">pk</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">name</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-required">required</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">email</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-unique">unique</span><span class="flag flag-required">required</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">emailVerified</span>
+    <span class="field-type">boolean</span>
+    <span class="field-flags"><span class="flag flag-required">required</span><span class="flag flag-default">default</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">image</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">role</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-default">default</span><span class="flag flag-required">required</span></span>
+  </div>
+  
+</div>
+<div class="card">
+  <div class="card-title">session <span class="card-meta">drizzle</span></div>
+  <div class="field">
+    <span class="field-name">id</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-pk">pk</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">expiresAt</span>
+    <span class="field-type">timestamp</span>
+    <span class="field-flags"><span class="flag flag-required">required</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">token</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-unique">unique</span><span class="flag flag-required">required</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">ipAddress</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">userAgent</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">userId</span>
+    <span class="field-type">uuid</span>
+    <span class="field-flags"><span class="flag flag-fk">fk</span><span class="flag flag-required">required</span></span>
+  </div>
+  <div class="card-meta" style="margin-top:6px">Relations: userId -&gt; user.id</div>
+</div>
+<div class="card">
+  <div class="card-title">account <span class="card-meta">drizzle</span></div>
+  <div class="field">
+    <span class="field-name">id</span>
+    <span class="field-type">uuid</span>
+    <span class="field-flags"><span class="flag flag-pk">pk</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">accountId</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-required">required</span><span class="flag flag-fk">fk</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">providerId</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-required">required</span><span class="flag flag-fk">fk</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">userId</span>
+    <span class="field-type">uuid</span>
+    <span class="field-flags"><span class="flag flag-fk">fk</span><span class="flag flag-required">required</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">accessToken</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">refreshToken</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">idToken</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">accessTokenExpiresAt</span>
+    <span class="field-type">timestamp</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">refreshTokenExpiresAt</span>
+    <span class="field-type">timestamp</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">scope</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+<div class="field">
+    <span class="field-name">password</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"></span>
+  </div>
+  <div class="card-meta" style="margin-top:6px">Relations: userId -&gt; user.id</div>
+</div>
+<div class="card">
+  <div class="card-title">verification <span class="card-meta">drizzle</span></div>
+  <div class="field">
+    <span class="field-name">id</span>
+    <span class="field-type">uuid</span>
+    <span class="field-flags"><span class="flag flag-pk">pk</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">identifier</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-required">required</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">value</span>
+    <span class="field-type">text</span>
+    <span class="field-flags"><span class="flag flag-required">required</span></span>
+  </div>
+<div class="field">
+    <span class="field-name">expiresAt</span>
+    <span class="field-type">timestamp</span>
+    <span class="field-flags"><span class="flag flag-required">required</span></span>
+  </div>
+  
+</div>
+</div>
+</div>
+
+
+<div class="section">
+<h2>Components</h2>
+<div class="grid">
+<div class="card">
+  <div class="card-title">HelpSearch <span class="badge-client">client</span></div>
+  <div class="component-props">props: articles</div>
+  <div class="card-meta">app\(marketing)\ajuda\help-search.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">HelpHomePage </div>
+  
+  <div class="card-meta">app\(marketing)\ajuda\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">CategoryPage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\(marketing)\ajuda\[categoria]\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">ArticlePage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\(marketing)\ajuda\[categoria]\[slug]\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">RootLayout </div>
+  
+  <div class="card-meta">app\(marketing)\layout.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LandingPage </div>
+  
+  <div class="card-meta">app\(marketing)\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">FAQSection </div>
+  
+  <div class="card-meta">app\(marketing)\sections\faq\faq.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">FaqCard </div>
+  <div class="component-props">props: data</div>
+  <div class="card-meta">app\(marketing)\sections\faq\faqCard.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">FoundersSection </div>
+  
+  <div class="card-meta">app\(marketing)\sections\founders\founders.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LPHeader </div>
+  
+  <div class="card-meta">app\(marketing)\sections\header\header.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">HelpSection </div>
+  
+  <div class="card-meta">app\(marketing)\sections\help\help.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">HeroSection </div>
+  
+  <div class="card-meta">app\(marketing)\sections\hero\hero.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">PlanCard </div>
+  <div class="component-props">props: cardIndex, data</div>
+  <div class="card-meta">app\(marketing)\sections\plans\planCard.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">PlansSection </div>
+  
+  <div class="card-meta">app\(marketing)\sections\plans\plans.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">ShowcaseSection </div>
+  
+  <div class="card-meta">app\(marketing)\sections\showcase\showcase.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LPSolutionCard </div>
+  <div class="component-props">props: data</div>
+  <div class="card-meta">app\(marketing)\sections\solutions\solutionCard.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">SolutionSection </div>
+  
+  <div class="card-meta">app\(marketing)\sections\solutions\solutions.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">CompleteProfileBanner <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\components\complete-profile-banner.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">CreditBadge <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\components\credit-badge.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">DashBoardHeader <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\components\DashboardHeader.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">FirstVehicleBanner <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\components\first-vehicle-banner.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadBadge <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\components\lead-badge.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">Callout </div>
+  <div class="component-props">props: type</div>
+  <div class="card-meta">app\components\mdx\callout.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">RelatedArticles </div>
+  <div class="component-props">props: slugs</div>
+  <div class="card-meta">app\components\mdx\related-articles.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">Steps </div>
+  
+  <div class="card-meta">app\components\mdx\steps.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">Video </div>
+  <div class="component-props">props: url</div>
+  <div class="card-meta">app\components\mdx\video.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">Modal <span class="badge-client">client</span></div>
+  <div class="component-props">props: open, onClose, title, size</div>
+  <div class="card-meta">app\components\modal.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">NotificationDropdown <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\components\notification-dropdown.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">UpgradeBanner <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\components\upgrade-banner.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LoginPage <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\platform\(auth)\login\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">OnboardingPage <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\platform\(auth)\onboarding\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepActivation <span class="badge-client">client</span></div>
+  <div class="component-props">props: onRegisterVehicle, onSkip</div>
+  <div class="card-meta">app\platform\(auth)\onboarding\steps\step-activation.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepBranding <span class="badge-client">client</span></div>
+  <div class="component-props">props: data, onNext, onSkip</div>
+  <div class="card-meta">app\platform\(auth)\onboarding\steps\step-branding.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepCommunication <span class="badge-client">client</span></div>
+  <div class="component-props">props: data, onNext</div>
+  <div class="card-meta">app\platform\(auth)\onboarding\steps\step-communication.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepContext <span class="badge-client">client</span></div>
+  <div class="component-props">props: data, onNext, onSkip</div>
+  <div class="card-meta">app\platform\(auth)\onboarding\steps\step-context.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepProfile <span class="badge-client">client</span></div>
+  <div class="component-props">props: data, onNext</div>
+  <div class="card-meta">app\platform\(auth)\onboarding\steps\step-profile.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepStore <span class="badge-client">client</span></div>
+  <div class="component-props">props: data, onNext</div>
+  <div class="card-meta">app\platform\(auth)\onboarding\steps\step-store.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">SignupPage <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\platform\(auth)\signup\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">AnalyticsClient <span class="badge-client">client</span></div>
+  <div class="component-props">props: initialData, initialPeriod</div>
+  <div class="card-meta">app\platform\(dashboard)\analytics\analytics-client.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">AnalyticsPage </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\analytics\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">CreditChart <span class="badge-client">client</span></div>
+  <div class="component-props">props: data</div>
+  <div class="card-meta">app\platform\(dashboard)\credits\credit-chart.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">CreditsPage </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\credits\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TopupSection <span class="badge-client">client</span></div>
+  <div class="component-props">props: planTier</div>
+  <div class="card-meta">app\platform\(dashboard)\credits\topup-section.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">FinancePage </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\finance\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">DashboardLayout </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\layout.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadDetailModal <span class="badge-client">client</span></div>
+  <div class="component-props">props: lead, open, onClose</div>
+  <div class="card-meta">app\platform\(dashboard)\leads\lead-detail-modal.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadFilters <span class="badge-client">client</span></div>
+  <div class="component-props">props: vehicles</div>
+  <div class="card-meta">app\platform\(dashboard)\leads\lead-filters.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadRow <span class="badge-client">client</span></div>
+  <div class="component-props">props: lead</div>
+  <div class="card-meta">app\platform\(dashboard)\leads\lead-row.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadsPage </div>
+  <div class="component-props">props: searchParams</div>
+  <div class="card-meta">app\platform\(dashboard)\leads\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">DashboardPage </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">BillingSection <span class="badge-client">client</span></div>
+  <div class="component-props">props: tenant, paymentLink</div>
+  <div class="card-meta">app\platform\(dashboard)\settings\billing-section.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">DomainsSection <span class="badge-client">client</span></div>
+  <div class="component-props">props: initialDomains</div>
+  <div class="card-meta">app\platform\(dashboard)\settings\domains-section.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">SettingsPage </div>
+  <div class="component-props">props: searchParams</div>
+  <div class="card-meta">app\platform\(dashboard)\settings\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">ProfileSection <span class="badge-client">client</span></div>
+  <div class="component-props">props: tenant</div>
+  <div class="card-meta">app\platform\(dashboard)\settings\profile-section.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">SettingsTabs <span class="badge-client">client</span></div>
+  <div class="component-props">props: active</div>
+  <div class="card-meta">app\platform\(dashboard)\settings\settings-tabs.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TrackingTagsSection <span class="badge-client">client</span></div>
+  <div class="component-props">props: config</div>
+  <div class="card-meta">app\platform\(dashboard)\settings\tracking-tags-section.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LicensePlate </div>
+  <div class="component-props">props: value, onChange</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\licensePlate.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">NewVehiclePage </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepOptions </div>
+  <div class="component-props">props: onUpdate, onNext, onBack, initialData, allData</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepPhotos </div>
+  <div class="component-props">props: onUpdate, onNext, onBack, initialData</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\steps\StepPhotos.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepPlate </div>
+  <div class="component-props">props: onUpdate, onNext, initialData</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\steps\StepPlate.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepPricing </div>
+  <div class="component-props">props: onUpdate, onNext, onBack, initialData</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\steps\StepPricing.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StepReview </div>
+  <div class="component-props">props: onBack, goToStep, initialData, mode, vehicleId</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleConfirmationCard </div>
+  <div class="component-props">props: data, loading, isImported</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\vehicleConfirmationCard.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleConfirmationCardLoading </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\vehicleConfirmationCardLoading.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleWizard <span class="badge-client">client</span></div>
+  <div class="component-props">props: mode, externalData, vehicleId</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\new\wizard.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehiclesPage </div>
+  
+  <div class="card-meta">app\platform\(dashboard)\vehicles\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleCard </div>
+  <div class="component-props">props: vehicle</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\vehicle-card.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleListClient <span class="badge-client">client</span></div>
+  <div class="component-props">props: vehicles</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\vehicle-list-client.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">AiActionsClient <span class="badge-client">client</span></div>
+  <div class="component-props">props: vehicleId, currentDescription</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleDetailClient <span class="badge-client">client</span></div>
+  <div class="component-props">props: vehicleId, currentStatus</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\detail-client.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">EditVehiclePage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\edit\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleDetailPage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">QrPrintPage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\qr\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">PdfViewer <span class="badge-client">client</span></div>
+  <div class="component-props">props: vehicle, qrUrl, templateName</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">QrPrintClient <span class="badge-client">client</span></div>
+  <div class="component-props">props: vehicle</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">QrSvg </div>
+  <div class="component-props">props: value, size</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">Classico </div>
+  <div class="component-props">props: vehicle, qrUrl</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">Etiqueta </div>
+  <div class="component-props">props: vehicle, qrUrl</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">Vitrine </div>
+  <div class="component-props">props: vehicle, qrUrl</div>
+  <div class="card-meta">app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">AdminSidebar <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\platform\admin\admin-sidebar.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">AdminLayout </div>
+  
+  <div class="card-meta">app\platform\admin\layout.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">AdminLeadsPage </div>
+  
+  <div class="card-meta">app\platform\admin\leads\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">NewsletterHistoryPage </div>
+  
+  <div class="card-meta">app\platform\admin\newsletters\history\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">NewsletterForm <span class="badge-client">client</span></div>
+  
+  <div class="card-meta">app\platform\admin\newsletters\newsletter-form.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">NewslettersPage </div>
+  
+  <div class="card-meta">app\platform\admin\newsletters\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">AdminOverviewPage </div>
+  
+  <div class="card-meta">app\platform\admin\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TenantsPage </div>
+  <div class="component-props">props: searchParams</div>
+  <div class="card-meta">app\platform\admin\tenants\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TenantFilters <span class="badge-client">client</span></div>
+  <div class="component-props">props: search, plan, status</div>
+  <div class="card-meta">app\platform\admin\tenants\tenant-filters.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TenantDetailPage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\platform\admin\tenants\[id]\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TenantActions <span class="badge-client">client</span></div>
+  <div class="component-props">props: tenantId, currentPlan, currentStatus, subscriptionMeta</div>
+  <div class="card-meta">app\platform\admin\tenants\[id]\tenant-actions.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">RootLayout </div>
+  
+  <div class="card-meta">app\platform\layout.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TenantLayout </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\s\[slug]\layout.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">LeadForm <span class="badge-client">client</span></div>
+  <div class="component-props">props: tenantId, vehicleId</div>
+  <div class="card-meta">app\s\[slug]\lead-form.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">StorePage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\s\[slug]\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">PhoneCta <span class="badge-client">client</span></div>
+  <div class="component-props">props: phone, tenantId, vehicleId</div>
+  <div class="card-meta">app\s\[slug]\phone-cta.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TrackingScripts </div>
+  <div class="component-props">props: config</div>
+  <div class="card-meta">app\s\[slug]\tracking-scripts.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">VehicleDetailPage </div>
+  <div class="component-props">props: params</div>
+  <div class="card-meta">app\s\[slug]\veiculo\[vehicleSlug]\page.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">PhotoGallery <span class="badge-client">client</span></div>
+  <div class="component-props">props: photos, alt</div>
+  <div class="card-meta">app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">WhatsAppCta <span class="badge-client">client</span></div>
+  <div class="component-props">props: phone, vehicleTitle, tenantId, vehicleId</div>
+  <div class="card-meta">app\s\[slug]\whatsapp-cta.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TenantProvider <span class="badge-client">client</span></div>
+  <div class="component-props">props: value</div>
+  <div class="card-meta">lib\contexts\tenant-context.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">NewLeadEmail </div>
+  <div class="component-props">props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl</div>
+  <div class="card-meta">lib\resend\templates\new-lead.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">NewsletterEmail </div>
+  <div class="component-props">props: subject, body, unsubscribeUrl</div>
+  <div class="card-meta">lib\resend\templates\newsletter.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">TrialExpiringEmail </div>
+  <div class="component-props">props: businessName, daysLeft, billingUrl</div>
+  <div class="card-meta">lib\resend\templates\trial-expiring.tsx</div>
+</div>
+<div class="card">
+  <div class="card-title">WelcomeEmail </div>
+  <div class="component-props">props: businessName, dashboardUrl, storefrontUrl</div>
+  <div class="card-meta">lib\resend\templates\welcome.tsx</div>
+</div>
+</div>
+</div>
+
+
+<div class="section">
+<h2>Dependency Hot Files</h2>
+<div class="grid">
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">db\schema\tenants.ts</div>
+  <div class="card-meta">imported by 10 files</div>
+  <div class="hot-bar" style="width:100%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(auth)\onboarding\actions.ts</div>
+  <div class="card-meta">imported by 6 files</div>
+  <div class="hot-bar" style="width:60%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\vehicles\actions.ts</div>
+  <div class="card-meta">imported by 6 files</div>
+  <div class="hot-bar" style="width:60%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\vehicles\[id]\qr\types.ts</div>
+  <div class="card-meta">imported by 6 files</div>
+  <div class="hot-bar" style="width:60%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">lib\resend\client.ts</div>
+  <div class="card-meta">imported by 6 files</div>
+  <div class="hot-bar" style="width:60%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">db\schema\enums.ts</div>
+  <div class="card-meta">imported by 5 files</div>
+  <div class="hot-bar" style="width:50%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\vehicles\actions-ai.ts</div>
+  <div class="card-meta">imported by 4 files</div>
+  <div class="hot-bar" style="width:40%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\leads\actions.ts</div>
+  <div class="card-meta">imported by 4 files</div>
+  <div class="hot-bar" style="width:40%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts</div>
+  <div class="card-meta">imported by 4 files</div>
+  <div class="hot-bar" style="width:40%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">db\schema\vehicles.ts</div>
+  <div class="card-meta">imported by 4 files</div>
+  <div class="hot-bar" style="width:40%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\analytics\actions.ts</div>
+  <div class="card-meta">imported by 3 files</div>
+  <div class="hot-bar" style="width:30%"></div>
+</div>
+<div class="card">
+  <div class="card-title" style="font-size:.9rem">app\platform\(dashboard)\credits\actions.ts</div>
+  <div class="card-meta">imported by 3 files</div>
+  <div class="hot-bar" style="width:30%"></div>
+</div>
+</div>
+</div>
+
+
+<div class="section">
+<h2>Environment Variables</h2>
+<table>
+<tr><th>Variable</th><th>Status</th><th>Source</th></tr>
+<tr>
+  <td><code>API_PLACAS_ENDPOINT</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>API_PLACAS_KEY</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>API_PLACAS_USE_MOCK</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>ASAAS_API_KEY</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>ASAAS_SANDBOX</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>ASAAS_WEBHOOK_TOKEN</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>BETTER_AUTH_SECRET</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>BETTER_AUTH_URL</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>CRON_SECRET</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>DATABASE_URL</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>NEWSLETTER_UNSUBSCRIBE_SECRET</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">lib\newsletter\unsubscribe-token.ts</td>
+</tr>
+<tr>
+  <td><code>NEXT_PUBLIC_APP_DOMAIN</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>NEXT_PUBLIC_APP_URL</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">lib\auth-client.ts</td>
+</tr>
+<tr>
+  <td><code>NEXT_PUBLIC_ROOT_DOMAIN</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>NEXT_PUBLIC_SHORT_DOMAIN</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>OPENAI_API_KEY</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>R2_ACCESS_KEY_ID</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>R2_ACCOUNT_ID</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>R2_BUCKET_NAME</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>R2_PUBLIC_URL</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>R2_SECRET_ACCESS_KEY</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>RESEND_API_KEY</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+<tr>
+  <td><code>RESEND_FROM_EMAIL</code></td>
+  <td><span class="env-required">required</span></td>
+  <td class="card-meta">.env.example</td>
+</tr>
+</table>
+</div>
+
+
+<div class="section">
+<h2>Middleware</h2>
+<div class="grid">
+<div class="card">
+  <div class="card-title">auth-schema <span class="tag tag-auth">auth</span></div>
+  <div class="card-meta">db\schema\auth-schema.ts</div>
+</div>
+<div class="card">
+  <div class="card-title">auth-client <span class="tag tag-auth">auth</span></div>
+  <div class="card-meta">lib\auth-client.ts</div>
+</div>
+<div class="card">
+  <div class="card-title">auth <span class="tag tag-auth">auth</span></div>
+  <div class="card-meta">lib\auth.ts</div>
+</div>
+<div class="card">
+  <div class="card-title">middleware <span class="tag tag-custom">custom</span></div>
+  <div class="card-meta">middleware.ts</div>
+</div>
+</div>
+</div>
+
+<div class="footer">
+  Generated by <a href="https://github.com/Houseofmvps/codesight">codesight</a> — see your codebase clearly
+</div>
+
+</body>
+</html>

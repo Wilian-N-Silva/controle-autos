@@ -2,22 +2,39 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { auth } from '@/lib/auth'
 
 export async function login(formData: FormData) {
-  const supabase = await createClient()
+  const email = formData.get('email') as string
+  const password = formData.get('password') as string
 
-  const data = {
-    email: formData.get('email') as string,
-    password: formData.get('password') as string,
+  if (!email || !password) {
+    return { error: 'Preencha todos os campos' }
   }
 
-  const { data: authData, error } = await supabase.auth.signInWithPassword(data)
+  let result
+  try {
+    const { headers } = await import('next/headers')
+    result = await auth.api.signInEmail({
+      headers: await headers(),
+      body: { email, password },
+    })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : ''
+    if (message.toLowerCase().includes('verif')) {
+      return {
+        error: 'Por favor, verifique seu email antes de fazer login.',
+        verificationRequired: true,
+        email,
+      }
+    }
+    return { error: message || 'Email ou senha incorretos' }
+  }
 
-  if (error || !authData?.session) {
-    redirect('/error')
+  if (!result?.user) {
+    return { error: 'Email ou senha incorretos.' }
   }
 
   revalidatePath('/platform')
-  redirect('/login')
+  redirect('/')
 }

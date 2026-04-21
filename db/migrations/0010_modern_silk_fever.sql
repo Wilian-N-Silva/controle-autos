@@ -1,0 +1,1 @@
+ALTER TABLE "onboarding_state" ALTER COLUMN "current_step" SET DEFAULT 1;

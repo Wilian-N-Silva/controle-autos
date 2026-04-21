@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.asaas.com)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "codesight"
+  ],
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python C:/projects/claude-arduino-notify/claude_arduino_notify.py"
+          }
+        ]
+      }
+    ]
+  }
+}

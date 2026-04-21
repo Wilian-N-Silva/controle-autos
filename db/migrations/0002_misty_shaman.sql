@@ -1,0 +1,2 @@
+CREATE INDEX "idx_ae_tenant_created" ON "analytics_events" USING btree ("tenant_id","created_at");--> statement-breakpoint
+CREATE INDEX "idx_ae_tenant_event_type" ON "analytics_events" USING btree ("tenant_id","event_type");

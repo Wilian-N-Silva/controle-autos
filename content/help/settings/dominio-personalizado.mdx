@@ -1,0 +1,112 @@
+---
+title: "Como configurar um dominio personalizado"
+description: "Aprenda a conectar seu proprio dominio a sua vitrine no Controle.autos"
+category: "settings"
+categoryLabel: "Configuracoes"
+order: 1
+relatedArticles:
+  - "billing/planos-e-precos"
+  - "billing/alterar-plano"
+updatedAt: "2026-04-08"
+---
+
+Voce pode usar seu proprio dominio para que seus clientes acessem sua vitrine diretamente, sem o endereco `.controle.autos`.
+
+<Callout type="info">
+  Dominio personalizado esta disponivel nos planos **Start** como adicional e **Turbo** incluso. No plano Test-drive, essa funcionalidade fica bloqueada.
+</Callout>
+
+## O que voce vai precisar
+
+### Acesso ao provedor
+
+- Acesso ao **painel de DNS** do provedor onde voce registrou o dominio
+- Dominio ja registrado, como `minhaloja.com.br`
+
+### O que nao precisa mudar
+
+<Callout type="tip">
+  Voce nao precisa transferir seu dominio nem alterar os Nameservers. Basta adicionar registros DNS no provedor atual.
+</Callout>
+
+## Passo a passo
+
+### No Controle.autos
+
+<Steps>
+  <span>Acesse **Configuracoes** no painel</span>
+  <span>Va ate a secao **Dominio personalizado**</span>
+  <span>Digite seu dominio e clique em **Adicionar**</span>
+  <span>Clique em **Verificar agora** para ver os registros necessarios</span>
+</Steps>
+
+### No provedor de dominio
+
+<Steps>
+  <span>Acesse o painel DNS do seu provedor</span>
+  <span>Adicione os registros indicados pelo Controle.autos</span>
+  <span>Salve as alteracoes</span>
+  <span>Volte ao Controle.autos e clique em **Verificar agora** novamente</span>
+</Steps>
+
+## Configurando o DNS
+
+### Usando subdominio
+
+Se voce quer usar **www.minhaloja.com.br** ou **loja.minhaloja.com.br**:
+
+| Tipo | Nome | Valor |
+|------|------|-------|
+| CNAME | `www` | `cname.vercel-dns.com` |
+
+### Usando dominio raiz
+
+Se voce quer usar **minhaloja.com.br** diretamente:
+
+| Tipo | Nome | Valor |
+|------|------|-------|
+| A | `@` | `76.76.21.21` |
+
+<Callout type="tip">
+  Recomendamos usar o formato com **www**, pois o registro CNAME e mais confiavel e compativel com todos os provedores.
+</Callout>
+
+## Provedores comuns
+
+### Registro.br
+
+No Registro.br, acesse o dominio, entre em **DNS** e depois **Editar zona**. Adicione o registro conforme a tabela.
+
+### Cloudflare
+
+No Cloudflare, va em **DNS** e depois **Records**. Adicione o registro e deixe o proxy como **DNS only**.
+
+### GoDaddy
+
+Na GoDaddy, acesse **Meus produtos**, clique em **DNS** ao lado do dominio e adicione o registro.
+
+### Outros provedores
+
+Procure por **Zona DNS** ou **Gerenciar DNS** no painel do provedor e adicione o registro indicado.
+
+## Quanto tempo demora?
+
+### Propagacao
+
+Alteracoes de DNS podem levar de alguns minutos ate 48 horas para propagar. Na maioria dos casos, funciona em menos de 1 hora.
+
+### Verificacao
+
+Voce pode clicar em **Verificar agora** a qualquer momento para checar se a propagacao ja foi concluida.
+
+## Posso usar mais de um dominio?
+
+### Limite atual
+
+No momento, cada unidade pode ter um dominio personalizado ativo. Para trocar, remova o dominio atual antes de adicionar um novo.
+
+## O que acontece se eu fizer downgrade do plano?
+
+### Perda do recurso
+
+Se voce fizer downgrade para um plano que nao inclui dominio personalizado, o dominio sera desativado. Seus clientes serao redirecionados para o endereco padrao da unidade.

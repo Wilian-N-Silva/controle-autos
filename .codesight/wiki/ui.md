@@ -1,0 +1,163 @@
+# UI
+
+> **Navigation aid.** Component inventory and prop signatures extracted via AST. Read the source files before adding props or modifying component logic.
+
+**149 components** (react)
+
+## Client Components
+
+- **HelpSearch** — props: articles — `app\(marketing)\ajuda\help-search.tsx`
+- **CreditBadge** — `app\components\credit-badge.tsx`
+- **DashBoardHeader** — `app\components\DashboardHeader.tsx`
+- **LeadBadge** — `app\components\lead-badge.tsx`
+- **Modal** — props: open, onClose, title, size — `app\components\modal.tsx`
+- **NotificationDropdown** — `app\components\notification-dropdown.tsx`
+- **StorefrontHeader** — props: tenant, homeHref — `app\components\storefront\storefront-chrome.tsx`
+- **StorefrontFooter** — props: tenant — `app\components\storefront\storefront-chrome.tsx`
+- **StorefrontHomeView** — props: tenant, vehicles, query, statusFilter, vehiclePathBase, previewMode, onQueryChange, onStatusFilterChange — `app\components\storefront\storefront-home-view.tsx`
+- **StorefrontPhotoGallery** — props: photos, alt — `app\components\storefront\storefront-photo-gallery.tsx`
+- **StorefrontPreviewClient** — props: initialColor, initialLogoUrl, initialBusinessName — `app\components\storefront\storefront-preview-client.tsx`
+- **StorefrontVehicleDetailView** — props: tenant, vehicle, backHref, previewMode — `app\components\storefront\storefront-vehicle-detail-view.tsx`
+- **UpgradeBanner** — `app\components\upgrade-banner.tsx`
+- **ForgotPasswordPage** — `app\platform\(auth)\forgot-password\page.tsx`
+- **LoginPage** — `app\platform\(auth)\login\page.tsx`
+- **OnboardingPage** — `app\platform\(auth)\onboarding\page.tsx`
+- **StepActivation** — props: onRegisterVehicle, onSkip — `app\platform\(auth)\onboarding\steps\step-activation.tsx`
+- **StepBranding** — props: data, onNext, onSkip — `app\platform\(auth)\onboarding\steps\step-branding.tsx`
+- **StepCommunication** — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-communication.tsx`
+- **StepContext** — props: data, onNext, onSkip — `app\platform\(auth)\onboarding\steps\step-context.tsx`
+- **StepProfile** — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-profile.tsx`
+- **StepStore** — props: data, onNext — `app\platform\(auth)\onboarding\steps\step-store.tsx`
+- **ResetPasswordForm** — props: token — `app\platform\(auth)\reset-password\reset-password-form.tsx`
+- **SignupPage** — `app\platform\(auth)\signup\page.tsx`
+- **VerifyEmailPage** — `app\platform\(auth)\verify-email\page.tsx`
+- **AnalyticsClient** — props: initialData, initialPeriod — `app\platform\(dashboard)\analytics\analytics-client.tsx`
+- **CreditChart** — props: data — `app\platform\(dashboard)\credits\credit-chart.tsx`
+- **TopupSection** — props: planTier — `app\platform\(dashboard)\credits\topup-section.tsx`
+- **LeadDetailModal** — props: lead, open, onClose — `app\platform\(dashboard)\leads\lead-detail-modal.tsx`
+- **LeadFilters** — props: vehicles — `app\platform\(dashboard)\leads\lead-filters.tsx`
+- **LeadKanban** — props: leads — `app\platform\(dashboard)\leads\lead-kanban.tsx`
+- **LeadRow** — props: lead — `app\platform\(dashboard)\leads\lead-row.tsx`
+- **TwoFactorSection** — `app\platform\(dashboard)\profile\2fa-section.tsx`
+- **PasswordSection** — `app\platform\(dashboard)\profile\password-section.tsx`
+- **ProfileClient** — props: user, stores — `app\platform\(dashboard)\profile\profile-client.tsx`
+- **BillingSection** — props: tenant, paymentLink — `app\platform\(dashboard)\settings\billing-section.tsx`
+- **DomainsSection** — props: initialDomains, tenantSlug — `app\platform\(dashboard)\settings\domains-section.tsx`
+- **ProfileSection** — props: tenant — `app\platform\(dashboard)\settings\profile-section.tsx`
+- **SettingsTabs** — props: active — `app\platform\(dashboard)\settings\settings-tabs.tsx`
+- **TrackingTagsSection** — props: config — `app\platform\(dashboard)\settings\tracking-tags-section.tsx`
+- **SupportForm** — `app\platform\(dashboard)\support\support-form.tsx`
+- **VehicleWizard** — props: mode, externalData, vehicleId — `app\platform\(dashboard)\vehicles\new\wizard.tsx`
+- **VehicleListClient** — props: vehicles, tenantSlug, customDomain — `app\platform\(dashboard)\vehicles\vehicle-list-client.tsx`
+- **AiActionsClient** — props: vehicleId, currentDescription, savedTexts — `app\platform\(dashboard)\vehicles\[id]\ai-actions-client.tsx`
+- **VehicleDetailClient** — props: vehicleId, currentStatus — `app\platform\(dashboard)\vehicles\[id]\detail-client.tsx`
+- **PhotoManager** — props: vehicleId, initialPhotos — `app\platform\(dashboard)\vehicles\[id]\photo-manager.tsx`
+- **PdfViewer** — props: vehicle, qrUrl, templateName — `app\platform\(dashboard)\vehicles\[id]\qr\pdf-viewer.tsx`
+- **QrPrintClient** — props: vehicle — `app\platform\(dashboard)\vehicles\[id]\qr\qr-print-client.tsx`
+- **OnboardingModal** — `app\platform\(dashboard)\_components\onboarding-modal.tsx`
+- **AdminSidebar** — `app\platform\admin\admin-sidebar.tsx`
+- **NewsletterForm** — `app\platform\admin\newsletters\newsletter-form.tsx`
+- **TenantFilters** — props: search, plan, status — `app\platform\admin\tenants\tenant-filters.tsx`
+- **TenantActions** — props: tenantId, currentPlan, currentStatus, isDemo, subscriptionMeta — `app\platform\admin\tenants\[id]\tenant-actions.tsx`
+- **ConsentTracking** — props: config — `app\s\[slug]\consent-tracking.tsx`
+- **LeadForm** — props: slug, vehicleId — `app\s\[slug]\lead-form.tsx`
+- **PhoneCta** — props: phone, slug, vehicleId — `app\s\[slug]\phone-cta.tsx`
+- **StorefrontWhatsAppCta** — props: phone, slug — `app\s\[slug]\storefront-whatsapp-cta.tsx`
+- **WhatsAppCta** — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
+- **TenantProvider** — props: value — `lib\contexts\tenant-context.tsx`
+- **LeadForm** — props: slug, vehicleId — `themes\default\lead-form.tsx`
+- **PhoneCta** — props: phone, slug, vehicleId — `themes\default\phone-cta.tsx`
+- **WhatsAppCta** — props: phone, vehicleTitle, slug, vehicleId — `themes\default\whatsapp-cta.tsx`
+
+## Components
+
+- **HelpDocsNav** — props: articles, activeCategory, activeSlug — `app\(marketing)\ajuda\help-docs-nav.tsx`
+- **HelpHeader** — `app\(marketing)\ajuda\help-header.tsx`
+- **HelpHomePage** — `app\(marketing)\ajuda\page.tsx`
+- **CategoryPage** — props: params — `app\(marketing)\ajuda\[categoria]\page.tsx`
+- **ArticlePage** — props: params — `app\(marketing)\ajuda\[categoria]\[slug]\page.tsx`
+- **RootLayout** — `app\(marketing)\layout.tsx`
+- **LegalPage** — props: params — `app\(marketing)\legal\[slug]\page.tsx`
+- **LandingPage** — `app\(marketing)\page.tsx`
+- **FAQSection** — `app\(marketing)\sections\faq\faq.tsx`
+- **FaqCard** — props: data — `app\(marketing)\sections\faq\faqCard.tsx`
+- **Footer** — `app\(marketing)\sections\footer\footer.tsx`
+- **LPHeader** — `app\(marketing)\sections\header\header.tsx`
+- **HelpSection** — `app\(marketing)\sections\help\help.tsx`
+- **HeroSection** — `app\(marketing)\sections\hero\hero.tsx`
+- **PlanCard** — props: cardIndex, data — `app\(marketing)\sections\plans\planCard.tsx`
+- **PlansSection** — `app\(marketing)\sections\plans\plans.tsx`
+- **ShowcaseSection** — `app\(marketing)\sections\showcase\showcase.tsx`
+- **LPSolutionCard** — props: data — `app\(marketing)\sections\solutions\solutionCard.tsx`
+- **SolutionSection** — `app\(marketing)\sections\solutions\solutions.tsx`
+- **PreviewLayout** — `app\(preview)\layout.tsx`
+- **StorefrontPreviewPage** — props: searchParams — `app\(preview)\storefront-preview\page.tsx`
+- **MarketingTags** — `app\components\marketing-tags.tsx`
+- **MarketingTagsNoscript** — `app\components\marketing-tags.tsx`
+- **Callout** — props: type — `app\components\mdx\callout.tsx`
+- **RelatedArticles** — props: slugs — `app\components\mdx\related-articles.tsx`
+- **Steps** — `app\components\mdx\steps.tsx`
+- **Video** — props: url — `app\components\mdx\video.tsx`
+- **ResetPasswordPage** — props: searchParams — `app\platform\(auth)\reset-password\page.tsx`
+- **AnalyticsPage** — `app\platform\(dashboard)\analytics\page.tsx`
+- **CreditsPage** — `app\platform\(dashboard)\credits\page.tsx`
+- **FinancePage** — `app\platform\(dashboard)\finance\page.tsx`
+- **DashboardLayout** — `app\platform\(dashboard)\layout.tsx`
+- **LeadsPage** — props: searchParams — `app\platform\(dashboard)\leads\page.tsx`
+- **DashboardPage** — `app\platform\(dashboard)\page.tsx`
+- **ProfilePage** — `app\platform\(dashboard)\profile\page.tsx`
+- **SettingsPage** — props: searchParams — `app\platform\(dashboard)\settings\page.tsx`
+- **SupportPage** — `app\platform\(dashboard)\support\page.tsx`
+- **LicensePlate** — props: value, onChange — `app\platform\(dashboard)\vehicles\new\licensePlate.tsx`
+- **NewVehiclePage** — `app\platform\(dashboard)\vehicles\new\page.tsx`
+- **StepOptions** — props: onUpdate, onNext, onBack, initialData, allData — `app\platform\(dashboard)\vehicles\new\steps\StepOptions.tsx`
+- **StepPhotos** — props: onUpdate, onNext, onBack, initialData — `app\platform\(dashboard)\vehicles\new\steps\StepPhotos.tsx`
+- **StepPlate** — props: onUpdate, onNext, initialData — `app\platform\(dashboard)\vehicles\new\steps\StepPlate.tsx`
+- **StepPricing** — props: onUpdate, onNext, onBack, initialData — `app\platform\(dashboard)\vehicles\new\steps\StepPricing.tsx`
+- **StepReview** — props: onBack, goToStep, initialData, mode, vehicleId — `app\platform\(dashboard)\vehicles\new\steps\StepReview.tsx`
+- **VehicleConfirmationCard** — props: data, loading, isImported — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCard.tsx`
+- **VehicleConfirmationCardLoading** — `app\platform\(dashboard)\vehicles\new\vehicleConfirmationCardLoading.tsx`
+- **VehiclesPage** — `app\platform\(dashboard)\vehicles\page.tsx`
+- **VehicleCard** — props: vehicle, tenantSlug, customDomain — `app\platform\(dashboard)\vehicles\vehicle-card.tsx`
+- **EditVehiclePage** — props: params — `app\platform\(dashboard)\vehicles\[id]\edit\page.tsx`
+- **VehicleDetailPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\page.tsx`
+- **QrPrintPage** — props: params — `app\platform\(dashboard)\vehicles\[id]\qr\page.tsx`
+- **QrSvg** — props: value, size — `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx`
+- **Classico** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\classico.tsx`
+- **Etiqueta** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\etiqueta.tsx`
+- **Vitrine** — props: vehicle, qrUrl — `app\platform\(dashboard)\vehicles\[id]\qr\templates\vitrine.tsx`
+- **AdminAiPage** — `app\platform\admin\ai\page.tsx`
+- **AdminLayout** — `app\platform\admin\layout.tsx`
+- **NewsletterHistoryPage** — `app\platform\admin\newsletters\history\page.tsx`
+- **NewslettersPage** — `app\platform\admin\newsletters\page.tsx`
+- **AdminOverviewPage** — `app\platform\admin\page.tsx`
+- **TenantsPage** — props: searchParams — `app\platform\admin\tenants\page.tsx`
+- **TenantDetailPage** — props: params — `app\platform\admin\tenants\[id]\page.tsx`
+- **RootLayout** — `app\platform\layout.tsx`
+- **TenantLayout** — props: params — `app\s\[slug]\layout.tsx`
+- **StorePage** — props: params, searchParams — `app\s\[slug]\page.tsx`
+- **StoreUnavailable** — props: businessName — `app\s\[slug]\store-unavailable.tsx`
+- **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
+- **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
+- **EmailLayout** — props: preview, title, eyebrow, footer — `lib\resend\templates\components.tsx`
+- **EmailButton** — props: href, variant — `lib\resend\templates\components.tsx`
+- **EmailCard** — props: tone — `lib\resend\templates\components.tsx`
+- **Field** — props: label, value — `lib\resend\templates\components.tsx`
+- **Paragraph** — `lib\resend\templates\components.tsx`
+- **SmallText** — `lib\resend\templates\components.tsx`
+- **NewLeadEmail** — props: leadName, leadPhone, leadEmail, leadMessage, vehicleTitle, dashboardUrl — `lib\resend\templates\new-lead.tsx`
+- **NewsletterEmail** — props: subject, body, unsubscribeUrl — `lib\resend\templates\newsletter.tsx`
+- **PaymentConfirmedEmail** — props: businessName, amount, dueDate, dashboardUrl — `lib\resend\templates\payment-confirmed.tsx`
+- **PlanChangedEmail** — props: businessName, oldPlan, newPlan, dashboardUrl — `lib\resend\templates\plan-changed.tsx`
+- **ResetPasswordEmail** — props: resetUrl, expiresInMinutes — `lib\resend\templates\reset-password.tsx`
+- **TrialExpiringEmail** — props: businessName, daysLeft, billingUrl — `lib\resend\templates\trial-expiring.tsx`
+- **VerifyEmailTemplate** — props: verificationUrl — `lib\resend\templates\verify-email.tsx`
+- **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
+- **TenantLayout** — props: params — `themes\default\layout.tsx`
+- **StorePage** — props: params, searchParams — `themes\default\page.tsx`
+- **StoreUnavailable** — props: businessName — `themes\default\store-unavailable.tsx`
+- **TrackingScripts** — props: config — `themes\default\tracking-scripts.tsx`
+- **VehicleDetailPage** — props: params — `themes\default\veiculo\[vehicleSlug]\page.tsx`
+
+---
+_Back to [overview.md](./overview.md)_

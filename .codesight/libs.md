@@ -1,0 +1,290 @@
+# Libraries
+
+- `app\api\cron\renew-credits\route.ts` — function GET: (request) => void
+- `app\api\cron\trial-expiring\route.ts` — function GET: (request) => void
+- `app\api\domains\canonical\route.ts` — function GET: (request) => void
+- `app\api\domains\resolve\route.ts` — function GET: (request) => void
+- `app\api\feed\route.ts` — function GET: (request) => void
+- `app\api\feed\[slug]\route.ts` — function GET: (_request, {...}) => void
+- `app\api\newsletter\unsubscribe\route.ts` — function GET: (request) => void
+- `app\api\profile\upload\route.ts` — function POST: (request) => void
+- `app\api\vehicles\upload\route.ts` — function POST: (request) => void
+- `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
+- `app\components\storefront\format.ts`
+  - function formatBrl: (value) => string
+  - function normalizeSearch: (value) => string
+  - function formatMileage: (value, unit) => string
+  - function formatStorefrontLocation: (city?, state?) => string
+  - function cleanBrazilPhone: (phone) => string
+  - function formatShortPhone: (phone) => string
+  - _...2 more_
+- `app\platform\(auth)\forgot-password\actions.ts` — function requestPasswordReset: (formData) => void
+- `app\platform\(auth)\login\actions.ts` — function login: (formData) => void
+- `app\platform\(auth)\onboarding\actions.ts`
+  - function checkSlug: (slug) => Promise<
+  - function getOnboardingState: () => void
+  - function saveOnboardingStep: (step, data) => Promise<
+  - function saveOptionalStep: (step, data) => Promise<
+  - function completeOnboarding: (redirectTo) => Promise<void>
+  - function resetOnboardingForNewStore: () => Promise<void>
+  - _...2 more_
+- `app\platform\(auth)\reset-password\actions.ts` — function resetPassword: (formData) => void
+- `app\platform\(auth)\signup\actions.ts` — function signup: (formData) => Promise<SignupState>, type SignupState
+- `app\platform\(dashboard)\actions.ts` — function signOut: () => void
+- `app\platform\(dashboard)\analytics\actions.ts` — function getAnalyticsData: (days) => Promise<AnalyticsData>
+- `app\platform\(dashboard)\credits\actions.ts`
+  - function getCreditHistory: () => Promise<CreditLedgerEntry[]>
+  - function getCreditUsageChart: () => Promise<DailyUsage[]>
+  - function purchaseTopup: (packageId) => Promise<
+  - type DailyUsage
+- `app\platform\(dashboard)\finance\actions.ts` — function getBillingHistory: () => void
+- `app\platform\(dashboard)\leads\actions.ts`
+  - function getLeads: (filters?) => void
+  - function getNewLeadCount: () => Promise<number>
+  - function getTenantVehiclesForFilter: () => void
+  - function updateLeadStatus: (leadId, status) => void
+  - function updateLeadNotes: (leadId, notes) => void
+  - function updateLeadAssignment: (leadId, assignedTo) => void
+- `app\platform\(dashboard)\notification-actions.ts`
+  - function fetchNotifications: () => void
+  - function readNotification: (notificationId) => void
+  - function readAllNotifications: () => void
+- `app\platform\(dashboard)\settings\actions.ts` — function updateProfile: (data, string>
+}) => Promise<, function updateTrackingTags: (data) => Promise<
+- `app\platform\(dashboard)\settings\billing-actions.ts`
+  - function activateSubscription: (data) => Promise<
+  - function cancelSubscriptionAction: () => Promise<
+  - function reactivateSubscription: (data) => Promise<
+  - function changePlanAction: (data) => Promise<
+  - function getSubscriptionInfo: () => void
+  - function getSubscriptionStatus: () => Promise<string>
+  - _...1 more_
+- `app\platform\(dashboard)\settings\domains-actions.ts`
+  - function getDomains: () => Promise<TenantDomain[]>
+  - function getDomainEntitlement: () => Promise<'included' | 'addon' | 'locked'>
+  - function addDomain: (domain) => Promise<
+  - function removeDomain: (domainId) => Promise<
+  - function verifyDomain: (domainId) => Promise<VerifyResult>
+  - type VerifyResult
+- `app\platform\(dashboard)\support\actions.ts` — function submitSupportTicket: (_prev, formData) => Promise<SupportActionState>, type SupportActionState
+- `app\platform\(dashboard)\vehicles\actions-ai.ts`
+  - function generateDescription: (vehicleId) => Promise<GenerateResult>
+  - function generateDescriptionFromDraft: (data) => Promise<GenerateResult>
+  - function getCreditBalance: () => Promise<CreditBalance>
+  - function generatePostText: (vehicleId) => Promise<
+  - function generateAiPostText: (vehicleId, platform) => Promise<AiPostResult>
+  - function getSavedPostTexts: (vehicleId) => void
+- `app\platform\(dashboard)\vehicles\actions-plate.ts` — function lookupPlate: (plate) => Promise<LookupPlateResult>, type LookupPlateResult
+- `app\platform\(dashboard)\vehicles\actions.ts`
+  - function createVehicle: (data) => void
+  - function updateVehicle: (id, data) => void
+  - function updateVehicleStatus: (id, status) => void
+  - function deleteVehicle: (id) => void
+  - function updateVehiclePhotos: (id, photos) => void
+  - function getVehicles: () => void
+  - _...2 more_
+- `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts`
+  - function formatBrl: (value) => string
+  - function formatKm: (value) => string
+  - function capitalize: (s?) => string
+  - function buildShortLinkUrl: (shortCode) => string
+- `app\platform\admin\newsletters\actions.ts`
+  - function sendNewsletter: (input) => Promise<
+  - function getNewsletterHistory: (opts?) => void
+  - type AudienceFilter
+- `app\platform\admin\tenants\actions.ts`
+  - function listTenants: (opts) => Promise<
+  - function getTenantDetails: (tenantId) => void
+  - function updateTenantPlan: (tenantId, planTier) => void
+  - function updateTenantStatus: (tenantId, subscriptionStatus) => void
+  - function updateSubscriptionMetadata: (tenantId, data) => void
+  - function toggleDemoStore: (tenantId, isDemo) => void
+  - _...2 more_
+- `app\s\[slug]\actions.ts`
+  - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
+  - function getPublicVehicles: (tenantId) => void
+  - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
+- `app\s\[slug]\lead-actions.ts` — function submitLead: (input) => void
+- `app\s\[slug]\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
+- `app\v\[code]\route.ts` — function GET: (request, {...}) => void
+- `lib\ai\pricing.ts` — function calculateCostUsd: (model, tokensInput, tokensOutput) => number | null, const AI_PRICING_LAST_UPDATED
+- `lib\analytics\client-events.ts` — function emitClientFunnelEvent: (payload) => void
+- `lib\analytics\funnel.ts` — function trackFunnelEvent: (event, context) => void
+- `lib\analytics\track.ts` — function track: (params) => Promise<void>
+- `lib\asaas\client.ts`
+  - function createCustomer: (data) => void
+  - function getCustomer: (customerId) => void
+  - function createSubscription: (data) => void
+  - function getSubscription: (subscriptionId) => void
+  - function updateSubscription: (subscriptionId, data) => void
+  - function cancelSubscription: (subscriptionId) => void
+  - _...6 more_
+- `lib\asaas\webhook.ts`
+  - function verifyWebhookToken: (token) => boolean
+  - function isEventProcessed: (eventId) => Promise<boolean>
+  - function persistEvent: (payload, tenantId) => void
+  - function markEventProcessed: (eventId) => void
+  - function handlePaymentConfirmed: (payload) => void
+  - function handlePaymentOverdue: (payload) => void
+  - _...1 more_
+- `lib\auth\get-tenant.ts` — function getTenant: () => void
+- `lib\auth\password-validation.ts`
+  - function validatePassword: (password) => PasswordValidationResult
+  - type PasswordRuleKey
+  - type PasswordRule
+  - type PasswordValidationResult
+  - const PASSWORD_MIN_LENGTH
+  - const PASSWORD_RULES: readonly PasswordRule[]
+- `lib\auth\require-admin.ts` — function requireAdmin: () => void
+- `lib\cache-brand-logo.ts` — function cacheBrandLogo: (remoteUrl) => Promise<string>
+- `lib\cnpj\index.ts`
+  - function normalizeCnpj: (input) => string
+  - function formatCnpjMask: (input) => string
+  - function isValidCnpj: (input) => boolean
+  - function hasValidCnpjShape: (input) => boolean
+  - function isAlphanumericCnpj: (input) => boolean
+- `lib\credits\balance.ts` — function getBalance: (tenantId) => Promise<CreditBalance>
+- `lib\credits\client.ts` — function refreshCreditBadge: () => void, const CREDIT_UPDATE_EVENT
+- `lib\credits\debit.ts` — function debitCredits: (tenantId, operationType, cost, description) => Promise<DebitResult>
+- `lib\credits\renewal.ts` — function renewMonthlyCredits: (tenantId, planTier) => Promise<
+- `lib\entitlements\plans.ts`
+  - function getEntitlements: (planTier) => PlanEntitlements
+  - type CrmMode
+  - type PostTemplateMode
+  - type MetricsMode
+  - type PlateSearchCycle
+  - type PlanEntitlements
+  - _...1 more_
+- `lib\entitlements\plate-search.ts`
+  - function getPlateSearchBalance: (tenant, 'plateSearchesUsed' | 'plateSearchesLimit'>) => PlateSearchBalance
+  - function resetPlateSearchCycleIfNeeded: (tenant, 'id' | 'planTier' | 'plateSearchCycleStart'>) => Promise<void>
+  - function assertCanSearchPlate: (tenant, | 'id'
+    | 'planTier'
+    | 'trialEndsAt'
+    | 'subscriptionStatus'
+    | 'cancelsAt'
+    | 'plateSearchesUsed'
+    | 'plateSearchesLimit'
+    | 'plateSearchCycleStart'
+  >) => Promise<void>
+  - function consumePlateSearch: (tenantId) => Promise<void>
+  - type PlateSearchBalance
+- `lib\entitlements\pricing.ts`
+  - function getPlanPrice: (planTier, 'test_drive'>, cycle) => number
+  - const PLAN_LABELS: Record<PlanTier, string>
+  - const UPSELL_PRICES
+- `lib\entitlements\storefront.ts`
+  - function getStorefrontStatus: (tenant) => StorefrontStatus
+  - function isStorefrontAvailable: (tenant) => boolean
+  - type StorefrontStatus
+- `lib\entitlements\trial.ts`
+  - function isTrialActive: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
+  - function isTrialExpired: (tenant, 'planTier' | 'trialEndsAt'>) => boolean
+  - function isInGracePeriod: (tenant, 'planTier' | 'trialEndsAt' | 'trialGracePeriodEndsAt'>) => boolean
+  - function isDataRetentionExpired: (tenant, 'dataRetentionDeadline'>) => boolean
+  - function isReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => boolean
+  - function assertNotReadOnly: (tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => void
+  - _...1 more_
+- `lib\feed\vehicle-feed.ts` — function buildVehicleFeedResponse: (slug) => Promise<NextResponse>
+- `lib\help\articles.ts`
+  - function getAllArticles: () => ArticleMeta[]
+  - function getArticlesByCategory: (category) => ArticleMeta[]
+  - function getArticle: (category, slug) => Article | null
+  - function getSearchIndex: () => Pick<
+  - type ArticleMeta
+  - type Article
+- `lib\help\categories.ts`
+  - function getCategoryBySlug: (slug) => HelpCategory | undefined
+  - type HelpCategory
+  - const HELP_CATEGORIES: HelpCategory[]
+- `lib\hooks\use-browser-notifications.ts` — function useBrowserNotifications: () => void
+- `lib\images\optimize.ts` — function optimizeImage: (buffer) => Promise<
+- `lib\images\sanitize-logo-svg.ts` — function sanitizeLogoSvg: (buffer) => Promise<
+- `lib\images\upload-policy.ts`
+  - function parseUploadKind: (value) => UploadKind
+  - function getAllowedUploadTypes: (kind) => readonly string[]
+  - function isSvgLogoUpload: (kind, contentType) => boolean
+  - function matchesUploadSignature: (kind, contentType, buffer) => boolean
+  - type UploadKind
+- `lib\legal\articles.ts`
+  - function getAllLegalArticles: () => LegalArticleMeta[]
+  - function getLegalArticle: (slug) => LegalArticle | null
+  - type LegalArticleMeta
+  - type LegalArticle
+- `lib\newsletter\unsubscribe-token.ts`
+  - function generateUnsubscribeToken: (tenantId) => string
+  - function verifyUnsubscribeToken: (token) => void
+  - function buildUnsubscribeUrl: (tenantId) => string
+- `lib\notifications\index.ts`
+  - function createNotification: (input) => void
+  - function getNotifications: (tenantId, limit) => void
+  - function getUnreadCount: (tenantId) => Promise<number>
+  - function markAsRead: (notificationId, tenantId) => void
+  - function markAllAsRead: (tenantId) => void
+- `lib\plans\enforcement.ts`
+  - function getActiveVehicleCount: (tenantId) => Promise<number>
+  - function getVehicleCapacity: (tenantId, planTier) => Promise<VehicleCapacity>
+  - function assertCanAddVehicle: (tenantId, tenant, 'planTier' | 'trialEndsAt' | 'subscriptionStatus' | 'cancelsAt'>) => Promise<void>
+  - type VehicleCapacity
+- `lib\prompts\build-description-prompt.ts` — function buildDescriptionPrompt: (vehicle, opts) => void
+- `lib\prompts\build-post-prompt.ts`
+  - function buildPostPrompt: (input) => BuildPostPromptResult
+  - type BuildPostPromptInput
+  - type BuildPostPromptResult
+  - const POST_PROMPT_VERSION
+  - const POST_ANGLES
+- `lib\r2\delete.ts` — function deleteFromR2: (key) => Promise<void>, function extractR2Key: (url) => string | null
+- `lib\r2\upload.ts` — function uploadToR2: (key, body, contentType) => Promise<string>
+- `lib\resend\send-lead-notification.ts` — function sendLeadNotification: (input) => Promise<
+- `lib\resend\send-newsletter.ts` — function sendNewsletterEmail: (input) => Promise<, type NewsletterRecipient
+- `lib\resend\send-payment-confirmed.ts` — function sendPaymentConfirmedEmail: (input) => Promise<
+- `lib\resend\send-plan-changed.ts` — function sendPlanChangedEmail: (input) => Promise<
+- `lib\resend\send-reset-password.ts` — function sendResetPasswordEmail: (input) => Promise<
+- `lib\resend\send-support-ticket.ts` — function sendSupportTicket: (input) => Promise<
+- `lib\resend\send-trial-expiring.ts` — function sendTrialExpiringEmail: (input) => Promise<
+- `lib\resend\send-verification-email.ts` — function sendVerificationEmail: (input) => Promise<
+- `lib\resend\send-welcome.ts` — function sendWelcomeEmail: (input) => Promise<
+- `lib\security\audit.ts` — function logSecurityEvent: (event, details, request?) => void, function logOperationalEvent: (event, details) => void
+- `lib\security\bearer-token.ts` — function isValidBearerToken: (authorizationHeader, expectedToken) => boolean
+- `lib\security\domain.ts`
+  - function normalizeDomain: (value) => string
+  - function isValidDomain: (value) => boolean
+  - function isSafeCustomDomain: (value) => boolean
+- `lib\security\internal-token.ts` — function isValidInternalToken: (expectedToken, candidateToken) => boolean
+- `lib\security\mask-license-plate.ts` — function maskLicensePlate: (plate) => string
+- `lib\security\public-abuse.ts`
+  - function getPublicClientContext: () => Promise<PublicClientContext>
+  - function enforcePublicActionRateLimit: (action, tenantId, context) => Promise<RateLimitResult>
+  - function isLikelyAutomatedLeadSubmission: ({...}, startedAt, }) => boolean
+- `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
+- `lib\storefront\theme.ts` — function getStorefrontTheme: (primaryColor) => void, function buildStorefrontThemeStyle: (primaryColor) => Record<string, string>
+- `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
+- `lib\tenant\feed-host.ts` — function resolveFeedSlugFromHost: (host) => Promise<string | null>
+- `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
+- `lib\tenant\url-builder.ts` — function buildTenantHostname: (slug, rootDomain) => string, function buildStorefrontUrl: (opts) => string
+- `lib\transform\plate-to-vehicle.ts` — function plateResponseToVehicle: (data) => PlateTransformResult, type PlateTransformResult
+- `lib\utils\cn.ts` — function cn: (...inputs) => void
+- `lib\utils\vehicle.ts`
+  - function generateShortCode: () => string
+  - function generateSlug: (brand, model, yearModel) => string
+  - function generateTitle: (brand, model, version, yearModel) => string
+- `lib\vercel\domains.ts`
+  - function addDomainToVercel: (domain) => Promise<VercelDomainInfo>
+  - function removeDomainFromVercel: (domain) => Promise<void>
+  - function getDomainConfig: (domain) => Promise<VercelDomainConfig>
+  - function verifyDomainOnVercel: (domain) => Promise<VercelDomainInfo>
+  - function getDomainFromVercel: (domain) => Promise<VercelDomainInfo | null>
+  - type VercelDomainConfig
+  - _...2 more_
+- `lib\viacep.ts` — function fetchAddressByCep: (cep) => Promise<ViaCepResponse | null>, interface ViaCepResponse
+- `middleware.ts` — function middleware: (request) => void, const config
+- `tests\e2e\helpers\auth.ts` — function verifyUserEmail: (email) => void, function findUserByEmail: (email) => void
+- `tests\e2e\helpers\db.ts` — function resetDatabase: () => void
+- `themes\default\actions.ts`
+  - function getTenantBySlug: (slug) => void
+  - function getTenantStorefrontStatus: (slug) => Promise<
+  - function getPublicVehicles: (tenantId) => void
+  - function getPublicVehicleBySlug: (tenantId, vehicleSlug) => void
+- `themes\default\lead-actions.ts` — function submitLead: (input) => void
+- `themes\default\track-actions.ts` — function trackWhatsAppClick: (slug, vehicleId) => void, function trackPhoneClick: (slug, vehicleId) => void
