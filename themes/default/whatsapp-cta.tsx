@@ -32,7 +32,7 @@ export default function WhatsAppCta({
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-600 text-white font-medium hover:bg-green-700 transition-colors"
+      className="inline-flex items-center justify-center gap-2 rounded-md bg-green-600 px-6 py-3 font-medium text-white transition-colors hover:bg-green-700"
     >
       <MessageCircle className="w-5 h-5" />
       Chamar no WhatsApp

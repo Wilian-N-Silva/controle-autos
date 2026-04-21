@@ -50,6 +50,11 @@ export default function StepPricing({
   const [price, setPrice] = useState<string>(
     initialData?.price ? formatCurrency(initialData.price) : '',
   )
+  const [promotionalPrice, setPromotionalPrice] = useState<string>(
+    initialData?.promotionalPrice
+      ? formatCurrency(initialData.promotionalPrice)
+      : '',
+  )
   const [usage, setUsage] = useState<string>(
     initialData?.usageValue != null
       ? initialData.usageValue.toLocaleString('pt-BR')
@@ -71,6 +76,14 @@ export default function StepPricing({
     const errors: Record<string, string> = {}
     if (!price || !price.replace(/\D/g, ''))
       errors.price = 'Preço é obrigatório'
+    if (promotionalPrice.replace(/\D/g, '') && price.replace(/\D/g, '')) {
+      const priceValue = Number(price.replace(/\D/g, ''))
+      const promotionalValue = Number(promotionalPrice.replace(/\D/g, ''))
+      if (promotionalValue >= priceValue) {
+        errors.promotionalPrice =
+          'O preço com desconto deve ser menor que o preço'
+      }
+    }
     if (!usage || !usage.replace(/\D/g, ''))
       errors.usage = 'Quilometragem é obrigatória'
     if (!color.trim()) errors.color = 'Cor é obrigatória'
@@ -84,10 +97,14 @@ export default function StepPricing({
     if (!validate()) return
 
     const priceDigits = price.replace(/\D/g, '')
+    const promotionalDigits = promotionalPrice.replace(/\D/g, '')
     const usageDigits = usage.replace(/\D/g, '')
 
     onUpdate({
       price: priceDigits ? String(Number(priceDigits) / 100) : undefined,
+      promotionalPrice: promotionalDigits
+        ? String(Number(promotionalDigits) / 100)
+        : null,
       usageValue: usageDigits ? Number(usageDigits) : undefined,
       color: color || undefined,
       fuelType: (fuelType || undefined) as VehicleInsert['fuelType'],
@@ -128,7 +145,7 @@ export default function StepPricing({
   return (
     <div className="flex flex-col gap-8 w-full max-w-2xl mx-auto">
       {/* Price & Usage */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <label className="flex flex-col gap-1">
           <span className="text-sm text-white/60">Preço *</span>
           <input
@@ -140,6 +157,19 @@ export default function StepPricing({
           />
           {fieldErrors.price && (
             <span className={errorClass}>{fieldErrors.price}</span>
+          )}
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-sm text-white/60">Preço com desconto</span>
+          <input
+            className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500"
+            type="tel"
+            placeholder="R$ 0,00"
+            value={promotionalPrice}
+            onChange={(e) => setPromotionalPrice(formatCurrency(e.target.value))}
+          />
+          {fieldErrors.promotionalPrice && (
+            <span className={errorClass}>{fieldErrors.promotionalPrice}</span>
           )}
         </label>
         <label className="flex flex-col gap-1">

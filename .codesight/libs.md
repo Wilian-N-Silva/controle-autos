@@ -10,6 +10,14 @@
 - `app\api\profile\upload\route.ts` — function POST: (request) => void
 - `app\api\vehicles\upload\route.ts` — function POST: (request) => void
 - `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
+- `app\components\storefront\format.ts`
+  - function formatBrl: (value) => string
+  - function normalizeSearch: (value) => string
+  - function formatMileage: (value, unit) => string
+  - function formatStorefrontLocation: (city?, state?) => string
+  - function cleanBrazilPhone: (phone) => string
+  - function formatShortPhone: (phone) => string
+  - _...2 more_
 - `app\platform\(auth)\forgot-password\actions.ts` — function requestPasswordReset: (formData) => void
 - `app\platform\(auth)\login\actions.ts` — function login: (formData) => void
 - `app\platform\(auth)\onboarding\actions.ts`
@@ -250,6 +258,7 @@
   - function enforcePublicActionRateLimit: (action, tenantId, context) => Promise<RateLimitResult>
   - function isLikelyAutomatedLeadSubmission: ({...}, startedAt, }) => boolean
 - `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
+- `lib\storefront\theme.ts` — function getStorefrontTheme: (primaryColor) => void, function buildStorefrontThemeStyle: (primaryColor) => Record<string, string>
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
 - `lib\tenant\feed-host.ts` — function resolveFeedSlugFromHost: (host) => Promise<string | null>
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>

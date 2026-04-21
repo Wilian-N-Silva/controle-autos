@@ -6,7 +6,7 @@ import Button from '@/app/components/button'
 import VehicleDetailClient from './detail-client'
 import AiActionsClient from './ai-actions-client'
 import PhotoManager from './photo-manager'
-import { ExternalLinkIcon } from 'lucide-react'
+import { ExternalLinkIcon, SparklesIcon } from 'lucide-react'
 import { buildStorefrontUrl } from '@/lib/tenant/url-builder'
 
 type Props = {
@@ -81,6 +81,12 @@ export default async function VehicleDetailPage({ params }: Props) {
           >
             {badge.label}
           </span>
+          {vehicle.featured && (
+            <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300">
+              <SparklesIcon className="h-3 w-3" />
+              Destaque
+            </span>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <a
@@ -118,7 +124,7 @@ export default async function VehicleDetailPage({ params }: Props) {
         <InfoField label="Preço" value={formatBrl(vehicle.price)} />
         {vehicle.promotionalPrice && (
           <InfoField
-            label="Preço promocional"
+            label="Preço com desconto"
             value={formatBrl(vehicle.promotionalPrice)}
           />
         )}
@@ -139,6 +145,7 @@ export default async function VehicleDetailPage({ params }: Props) {
           }
         />
         <InfoField label="Blindado" value={vehicle.armored ? 'Sim' : 'Não'} />
+        <InfoField label="Destaque" value={vehicle.featured ? 'Sim' : 'Não'} />
         {vehicle.vin && <InfoField label="Chassi" value={vehicle.vin} />}
         {vehicle.fipeCode && (
           <InfoField label="FIPE" value={vehicle.fipeCode} />

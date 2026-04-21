@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react'
 import { updateProfile } from './actions'
 import Button from '@/app/components/button'
-import { Upload, X } from 'lucide-react'
+import { ExternalLink, Upload, X } from 'lucide-react'
 import type { Tenant } from '@/types'
 
 function formatPhone(value: string): string {
@@ -165,13 +165,30 @@ export default function ProfileSection({ tenant }: { tenant: Tenant }) {
     setSaving(false)
   }
 
+  const previewParams = new URLSearchParams()
+  previewParams.set('color', primaryColor)
+  previewParams.set('name', tenant.businessName)
+  if (logoUrl) previewParams.set('logo', logoUrl)
+  const previewHref = `/storefront-preview?${previewParams.toString()}`
+
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-      <div>
-        <h2 className="text-lg font-semibold">Perfil da unidade</h2>
-        <p className="text-sm text-white/40">
-          Logotipo, cores, contato e redes sociais.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-lg font-semibold">Perfil da unidade</h2>
+          <p className="text-sm text-white/40">
+            Logotipo, cores, contato e redes sociais.
+          </p>
+        </div>
+        <a
+          href={previewHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:border-white/20 hover:bg-white/8 hover:text-white"
+        >
+          <ExternalLink className="h-4 w-4" />
+          Previsualizar vitrine
+        </a>
       </div>
 
       <div className="flex flex-col gap-5">

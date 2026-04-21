@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ExternalLinkIcon } from 'lucide-react'
+import { ExternalLinkIcon, SparklesIcon } from 'lucide-react'
 import type { Vehicle } from '@/types'
 import { buildStorefrontUrl } from '@/lib/tenant/url-builder'
 import { Badge } from '@/app/components/ui/badge'
@@ -59,12 +59,25 @@ export default function VehicleCard({
           <Badge variant={badge.variant} className="absolute right-2 top-2">
             {badge.label}
           </Badge>
+          {vehicle.featured && (
+            <Badge variant="info" className="absolute left-2 top-2 gap-1">
+              <SparklesIcon className="h-3 w-3" />
+              Destaque
+            </Badge>
+          )}
         </div>
         <div className="flex flex-col gap-1 p-4">
           <h3 className="truncate text-sm font-medium">{vehicle.title}</h3>
-          <p className="text-lg font-semibold text-foreground">
-            {formatBrl(vehicle.price)}
-          </p>
+          <div>
+            {vehicle.promotionalPrice && (
+              <p className="text-xs text-muted-foreground line-through">
+                {formatBrl(vehicle.price)}
+              </p>
+            )}
+            <p className="text-lg font-semibold text-foreground">
+              {formatBrl(vehicle.promotionalPrice ?? vehicle.price)}
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span>{vehicle.licensePlate?.toUpperCase()}</span>
             <span>{vehicle.usageValue?.toLocaleString('pt-BR')} km</span>

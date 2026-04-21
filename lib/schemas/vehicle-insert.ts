@@ -9,6 +9,7 @@ export const vehicleInsertSchema = z.object({
     'boat', 'sailboat', 'truck_light', 'truck_heavy', 'bus', 'machinery', 'other',
   ]),
   status: z.enum(['available', 'reserved', 'sold', 'hidden']).default('available'),
+  featured: z.boolean().default(false),
 
   brand: z.string().min(1),
   model: z.string().min(1),
@@ -32,7 +33,7 @@ export const vehicleInsertSchema = z.object({
   usageValue: z.number().int().min(0),
 
   price: z.string().min(1),
-  promotionalPrice: z.string().optional(),
+  promotionalPrice: z.string().nullable().optional(),
 
   aiDescription: z.string().optional(),
   options: z.array(z.string()).default([]),
