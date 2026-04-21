@@ -45,7 +45,8 @@ export const vehicleFormSchema = z.object({
   fipe_code: z.string().optional(),
   fipe_price_register: z.number().positive().optional(),
   price: z.number().positive(),
-  promotional_price: z.number().positive().optional(),
+  promotional_price: z.number().positive().nullable().optional(),
+  featured: z.boolean().default(false),
 
   year_manufacture: z
     .number()

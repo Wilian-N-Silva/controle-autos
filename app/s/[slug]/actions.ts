@@ -29,7 +29,7 @@ export async function getPublicVehicles(tenantId: string) {
       eq(vehicles.tenantId, tenantId),
       inArray(vehicles.status, ['available', 'reserved']),
     ),
-    orderBy: [desc(vehicles.createdAt)],
+    orderBy: [desc(vehicles.featured), desc(vehicles.createdAt)],
   })
 }
 

@@ -21,6 +21,8 @@
 - **ShowcaseSection** — `app\(marketing)\sections\showcase\showcase.tsx`
 - **LPSolutionCard** — props: data — `app\(marketing)\sections\solutions\solutionCard.tsx`
 - **SolutionSection** — `app\(marketing)\sections\solutions\solutions.tsx`
+- **PreviewLayout** — `app\(preview)\layout.tsx`
+- **StorefrontPreviewPage** — props: searchParams — `app\(preview)\storefront-preview\page.tsx`
 - **CreditBadge** [client] — `app\components\credit-badge.tsx`
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
@@ -32,6 +34,12 @@
 - **Video** — props: url — `app\components\mdx\video.tsx`
 - **Modal** [client] — props: open, onClose, title, size — `app\components\modal.tsx`
 - **NotificationDropdown** [client] — `app\components\notification-dropdown.tsx`
+- **StorefrontHeader** [client] — props: tenant, homeHref — `app\components\storefront\storefront-chrome.tsx`
+- **StorefrontFooter** [client] — props: tenant — `app\components\storefront\storefront-chrome.tsx`
+- **StorefrontHomeView** [client] — props: tenant, vehicles, query, statusFilter, vehiclePathBase, previewMode, onQueryChange, onStatusFilterChange — `app\components\storefront\storefront-home-view.tsx`
+- **StorefrontPhotoGallery** [client] — props: photos, alt — `app\components\storefront\storefront-photo-gallery.tsx`
+- **StorefrontPreviewClient** [client] — props: initialColor, initialLogoUrl, initialBusinessName — `app\components\storefront\storefront-preview-client.tsx`
+- **StorefrontVehicleDetailView** [client] — props: tenant, vehicle, backHref, previewMode — `app\components\storefront\storefront-vehicle-detail-view.tsx`
 - **UpgradeBanner** [client] — `app\components\upgrade-banner.tsx`
 - **ForgotPasswordPage** [client] — `app\platform\(auth)\forgot-password\page.tsx`
 - **LoginPage** [client] — `app\platform\(auth)\login\page.tsx`
@@ -118,7 +126,6 @@
 - **StorefrontWhatsAppCta** [client] — props: phone, slug — `app\s\[slug]\storefront-whatsapp-cta.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
-- **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
 - **EmailLayout** — props: preview, title, eyebrow, footer — `lib\resend\templates\components.tsx`
@@ -137,10 +144,9 @@
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
 - **TenantLayout** — props: params — `themes\default\layout.tsx`
 - **LeadForm** [client] — props: slug, vehicleId — `themes\default\lead-form.tsx`
-- **StorePage** — props: params — `themes\default\page.tsx`
+- **StorePage** — props: params, searchParams — `themes\default\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `themes\default\phone-cta.tsx`
 - **StoreUnavailable** — props: businessName — `themes\default\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `themes\default\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `themes\default\veiculo\[vehicleSlug]\page.tsx`
-- **PhotoGallery** [client] — props: photos, alt — `themes\default\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `themes\default\whatsapp-cta.tsx`

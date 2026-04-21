@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 144 UI components · 101 library files · 6 middleware layers · 47 environment variables
+11 API routes · 6 database models · 150 UI components · 103 library files · 6 middleware layers · 47 environment variables
 
 ## Subsystems
 
@@ -15,9 +15,9 @@
 
 **Database:** drizzle, 6 models — see [database.md](./database.md)
 
-**UI:** 144 components (react) — see [ui.md](./ui.md)
+**UI:** 150 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 101 files — see [libraries.md](./libraries.md)
+**Libraries:** 103 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 
@@ -47,4 +47,4 @@ Changes to these files have the widest blast radius across the codebase:
 - _...19 more_
 
 ---
-_Back to [index.md](./index.md) · Generated 2026-04-20_
+_Back to [index.md](./index.md) · Generated 2026-04-21_

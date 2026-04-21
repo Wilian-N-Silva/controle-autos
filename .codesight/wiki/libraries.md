@@ -2,10 +2,11 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**101 library files** across 30 modules
+**103 library files** across 31 modules
 
-## App (35 files)
+## App (36 files)
 
+- `app\components\storefront\format.ts` — formatBrl, normalizeSearch, formatMileage, formatStorefrontLocation, cleanBrazilPhone, formatShortPhone, …
 - `app\platform\(auth)\onboarding\actions.ts` — checkSlug, getOnboardingState, saveOnboardingStep, saveOptionalStep, completeOnboarding, resetOnboardingForNewStore, …
 - `app\platform\(dashboard)\vehicles\actions.ts` — createVehicle, updateVehicle, updateVehicleStatus, deleteVehicle, updateVehiclePhotos, getVehicles, …
 - `app\platform\admin\tenants\actions.ts` — listTenants, getTenantDetails, updateTenantPlan, updateTenantStatus, updateSubscriptionMetadata, toggleDemoStore, …
@@ -30,8 +31,7 @@
 - `app\api\feed\route.ts` — GET
 - `app\api\feed\[slug]\route.ts` — GET
 - `app\api\newsletter\unsubscribe\route.ts` — GET
-- `app\api\profile\upload\route.ts` — POST
-- _…and 10 more files_
+- _…and 11 more files_
 
 ## Resend (9 files)
 
@@ -169,6 +169,10 @@
 ## Plans (1 files)
 
 - `lib\plans\enforcement.ts` — getActiveVehicleCount, getVehicleCapacity, assertCanAddVehicle, VehicleCapacity
+
+## Storefront (1 files)
+
+- `lib\storefront\theme.ts` — getStorefrontTheme, buildStorefrontThemeStyle
 
 ## Templates (1 files)
 

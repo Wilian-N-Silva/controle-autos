@@ -21,7 +21,7 @@ export default function PhoneCta({ phone, slug, vehicleId }: PhoneCtaProps) {
     <a
       href={href}
       onClick={handleClick}
-      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
+      className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--tenant-primary)] px-6 py-3 font-medium text-[var(--tenant-on-primary)] transition-colors hover:bg-[var(--tenant-primary-hover)] hover:text-[var(--tenant-on-primary-hover)]"
     >
       <Phone className="w-5 h-5" />
       Ligar agora

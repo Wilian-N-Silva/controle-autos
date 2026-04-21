@@ -59,6 +59,7 @@ export default function StepReview({
   const [status, setStatus] = useState<VehicleStatus>(
     (data.status as VehicleStatus) || 'available',
   )
+  const [featured, setFeatured] = useState<boolean>(data.featured ?? false)
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
 
@@ -92,7 +93,7 @@ export default function StepReview({
     setError(null)
     startTransition(async () => {
       try {
-        const vehicleData = { ...data, status }
+        const vehicleData = { ...data, status, featured }
         if (mode === 'edit' && vehicleId) {
           await updateVehicle(vehicleId, vehicleData)
         } else {
@@ -141,7 +142,7 @@ export default function StepReview({
         <div className="grid grid-cols-2 gap-2 text-sm">
           <Field label="Preço" value={formatBrl(data.price)} />
           <Field
-            label="Preço promocional"
+            label="Preço com desconto"
             value={formatBrl(data.promotionalPrice)}
           />
           <Field
@@ -166,6 +167,7 @@ export default function StepReview({
             }
           />
           <Field label="Blindado" value={data.armored ? 'Sim' : 'Não'} />
+          <Field label="Destaque" value={featured ? 'Sim' : 'Não'} />
         </div>
         {details.length > 0 && (
           <div className="mt-2">
@@ -249,6 +251,22 @@ export default function StepReview({
           ))}
         </div>
       </div>
+
+      {/* Featured toggle */}
+      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-white/5 p-4">
+        <input
+          type="checkbox"
+          checked={featured}
+          onChange={(event) => setFeatured(event.target.checked)}
+          className="mt-1 h-4 w-4 rounded border-white/20 bg-white/5 accent-blue-600"
+        />
+        <span>
+          <span className="block text-sm font-medium">Destacar na vitrine</span>
+          <span className="mt-1 block text-xs text-white/40">
+            O veiculo aparece primeiro no estoque e recebe o selo Destaque.
+          </span>
+        </span>
+      </label>
 
       {/* Short link placeholder */}
       <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-center text-sm text-white/30">

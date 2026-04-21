@@ -12,6 +12,7 @@
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **5** files
 - `app\platform\(dashboard)\leads\actions.ts` — imported by **5** files
 - `db\schema\vehicles.ts` — imported by **5** files
+- `app\components\storefront\types.ts` — imported by **4** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — imported by **4** files
 - `db\schema\auth-schema.ts` — imported by **4** files
 - `app\(marketing)\ajuda\help-header.tsx` — imported by **3** files
@@ -21,7 +22,6 @@
 - `app\platform\(dashboard)\credits\actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\settings\domains-actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
-- `app\platform\admin\tenants\actions.ts` — imported by **3** files
 
 ## Import Map (who imports what)
 

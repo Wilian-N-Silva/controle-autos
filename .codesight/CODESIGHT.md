@@ -2,9 +2,9 @@
 
 > **Stack:** next-app | drizzle | react | typescript
 
-> 11 routes | 6 models | 144 components | 101 lib files | 47 env vars | 6 middleware | 18% test coverage
-> **Token savings:** this file is ~11.100 tokens. Without it, AI exploration would cost ~97.900 tokens. **Saves ~86.800 tokens per conversation.**
-> **Last scanned:** 2026-04-20 17:06 — re-run after significant changes
+> 11 routes | 6 models | 150 components | 103 lib files | 47 env vars | 6 middleware | 18% test coverage
+> **Token savings:** this file is ~11.500 tokens. Without it, AI exploration would cost ~100.400 tokens. **Saves ~88.900 tokens per conversation.**
+> **Last scanned:** 2026-04-21 15:33 — re-run after significant changes
 
 ---
 
@@ -102,6 +102,8 @@
 - **ShowcaseSection** — `app\(marketing)\sections\showcase\showcase.tsx`
 - **LPSolutionCard** — props: data — `app\(marketing)\sections\solutions\solutionCard.tsx`
 - **SolutionSection** — `app\(marketing)\sections\solutions\solutions.tsx`
+- **PreviewLayout** — `app\(preview)\layout.tsx`
+- **StorefrontPreviewPage** — props: searchParams — `app\(preview)\storefront-preview\page.tsx`
 - **CreditBadge** [client] — `app\components\credit-badge.tsx`
 - **DashBoardHeader** [client] — `app\components\DashboardHeader.tsx`
 - **LeadBadge** [client] — `app\components\lead-badge.tsx`
@@ -113,6 +115,12 @@
 - **Video** — props: url — `app\components\mdx\video.tsx`
 - **Modal** [client] — props: open, onClose, title, size — `app\components\modal.tsx`
 - **NotificationDropdown** [client] — `app\components\notification-dropdown.tsx`
+- **StorefrontHeader** [client] — props: tenant, homeHref — `app\components\storefront\storefront-chrome.tsx`
+- **StorefrontFooter** [client] — props: tenant — `app\components\storefront\storefront-chrome.tsx`
+- **StorefrontHomeView** [client] — props: tenant, vehicles, query, statusFilter, vehiclePathBase, previewMode, onQueryChange, onStatusFilterChange — `app\components\storefront\storefront-home-view.tsx`
+- **StorefrontPhotoGallery** [client] — props: photos, alt — `app\components\storefront\storefront-photo-gallery.tsx`
+- **StorefrontPreviewClient** [client] — props: initialColor, initialLogoUrl, initialBusinessName — `app\components\storefront\storefront-preview-client.tsx`
+- **StorefrontVehicleDetailView** [client] — props: tenant, vehicle, backHref, previewMode — `app\components\storefront\storefront-vehicle-detail-view.tsx`
 - **UpgradeBanner** [client] — `app\components\upgrade-banner.tsx`
 - **ForgotPasswordPage** [client] — `app\platform\(auth)\forgot-password\page.tsx`
 - **LoginPage** [client] — `app\platform\(auth)\login\page.tsx`
@@ -199,7 +207,6 @@
 - **StorefrontWhatsAppCta** [client] — props: phone, slug — `app\s\[slug]\storefront-whatsapp-cta.tsx`
 - **TrackingScripts** — props: config — `app\s\[slug]\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `app\s\[slug]\veiculo\[vehicleSlug]\page.tsx`
-- **PhotoGallery** [client] — props: photos, alt — `app\s\[slug]\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `app\s\[slug]\whatsapp-cta.tsx`
 - **TenantProvider** [client] — props: value — `lib\contexts\tenant-context.tsx`
 - **EmailLayout** — props: preview, title, eyebrow, footer — `lib\resend\templates\components.tsx`
@@ -218,12 +225,11 @@
 - **WelcomeEmail** — props: businessName, dashboardUrl, storefrontUrl — `lib\resend\templates\welcome.tsx`
 - **TenantLayout** — props: params — `themes\default\layout.tsx`
 - **LeadForm** [client] — props: slug, vehicleId — `themes\default\lead-form.tsx`
-- **StorePage** — props: params — `themes\default\page.tsx`
+- **StorePage** — props: params, searchParams — `themes\default\page.tsx`
 - **PhoneCta** [client] — props: phone, slug, vehicleId — `themes\default\phone-cta.tsx`
 - **StoreUnavailable** — props: businessName — `themes\default\store-unavailable.tsx`
 - **TrackingScripts** — props: config — `themes\default\tracking-scripts.tsx`
 - **VehicleDetailPage** — props: params — `themes\default\veiculo\[vehicleSlug]\page.tsx`
-- **PhotoGallery** [client] — props: photos, alt — `themes\default\veiculo\[vehicleSlug]\photo-gallery.tsx`
 - **WhatsAppCta** [client] — props: phone, vehicleTitle, slug, vehicleId — `themes\default\whatsapp-cta.tsx`
 
 ---
@@ -240,6 +246,14 @@
 - `app\api\profile\upload\route.ts` — function POST: (request) => void
 - `app\api\vehicles\upload\route.ts` — function POST: (request) => void
 - `app\api\webhooks\asaas\route.ts` — function POST: (request) => void
+- `app\components\storefront\format.ts`
+  - function formatBrl: (value) => string
+  - function normalizeSearch: (value) => string
+  - function formatMileage: (value, unit) => string
+  - function formatStorefrontLocation: (city?, state?) => string
+  - function cleanBrazilPhone: (phone) => string
+  - function formatShortPhone: (phone) => string
+  - _...2 more_
 - `app\platform\(auth)\forgot-password\actions.ts` — function requestPasswordReset: (formData) => void
 - `app\platform\(auth)\login\actions.ts` — function login: (formData) => void
 - `app\platform\(auth)\onboarding\actions.ts`
@@ -480,6 +494,7 @@
   - function enforcePublicActionRateLimit: (action, tenantId, context) => Promise<RateLimitResult>
   - function isLikelyAutomatedLeadSubmission: ({...}, startedAt, }) => boolean
 - `lib\security\safe-json.ts` — function serializeJsonForHtmlScript: (value) => string
+- `lib\storefront\theme.ts` — function getStorefrontTheme: (primaryColor) => void, function buildStorefrontThemeStyle: (primaryColor) => Record<string, string>
 - `lib\templates\post-template.ts` — function renderPostTemplate: (vehicle, template?, shortLinkBase?) => string
 - `lib\tenant\feed-host.ts` — function resolveFeedSlugFromHost: (host) => Promise<string | null>
 - `lib\tenant\public-url.ts` — function getTenantCustomDomain: (tenantId) => Promise<string | null>, function getStorefrontUrl: (tenant, pathname?) => Promise<string>
@@ -609,6 +624,7 @@
 - `app\platform\(dashboard)\vehicles\actions-ai.ts` — imported by **5** files
 - `app\platform\(dashboard)\leads\actions.ts` — imported by **5** files
 - `db\schema\vehicles.ts` — imported by **5** files
+- `app\components\storefront\types.ts` — imported by **4** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — imported by **4** files
 - `db\schema\auth-schema.ts` — imported by **4** files
 - `app\(marketing)\ajuda\help-header.tsx` — imported by **3** files
@@ -618,7 +634,6 @@
 - `app\platform\(dashboard)\credits\actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\settings\domains-actions.ts` — imported by **3** files
 - `app\platform\(dashboard)\vehicles\[id]\qr\qr-svg.tsx` — imported by **3** files
-- `app\platform\admin\tenants\actions.ts` — imported by **3** files
 
 ## Import Map (who imports what)
 

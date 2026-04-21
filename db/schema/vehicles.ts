@@ -29,6 +29,7 @@ export const vehicles = pgTable('vehicles', {
   type: vehicleTypeEnum('type').notNull(),
   bodyType: bodyTypeEnum('body_type').notNull(),
   status: vehicleStatusEnum('status').notNull().default('available'),
+  featured: boolean('featured').notNull().default(false),
 
   // identity
   brand: text('brand').notNull(),

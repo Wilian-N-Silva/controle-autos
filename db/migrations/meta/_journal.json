@@ -162,6 +162,13 @@
       "when": 1776371001693,
       "tag": "0022_huge_robin_chapel",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1776784604370,
+      "tag": "0023_medical_champions",
+      "breakpoints": true
     }
   ]
 }
