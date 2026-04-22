@@ -20,11 +20,14 @@ function buildContentSecurityPolicy(request: NextRequest): string {
   const subdomain = extractSubdomain(request)
   const isStorefront = Boolean(subdomain && subdomain !== 'app')
   const isHelp = pathname.startsWith('/ajuda') || subdomain === 'ajuda'
+  const isDashboardQrPrint =
+    subdomain === 'app' && /^\/vehicles\/[^/]+\/qr\/?$/.test(pathname)
   const isDevelopment = process.env.NODE_ENV !== 'production'
 
   const scriptSrc = [
     "'self'",
     "'unsafe-inline'",
+    ...(isDashboardQrPrint ? ["'wasm-unsafe-eval'"] : []),
     ...(isDevelopment ? ["'unsafe-eval'"] : []),
     ...(isStorefront
       ? ['https://www.googletagmanager.com', 'https://connect.facebook.net']
