@@ -75,11 +75,22 @@ function generateHex(bytes) {
 }
 
 function fillKey(content, key, value) {
-  const pattern = new RegExp(`^${key}=.*$`, 'm')
-  if (!pattern.test(content)) {
-    return { content, matched: false }
-  }
-  return { content: content.replace(pattern, `${key}=${value}`), matched: true }
+  let matched = false
+  const prefix = `${key}=`
+  const lines = content.split('\n')
+  const nextContent = lines
+    .map((line) => {
+      const hasCarriageReturn = line.endsWith('\r')
+      const normalizedLine = hasCarriageReturn ? line.slice(0, -1) : line
+
+      if (!normalizedLine.startsWith(prefix)) return line
+
+      matched = true
+      return `${key}=${value}${hasCarriageReturn ? '\r' : ''}`
+    })
+    .join('\n')
+
+  return { content: nextContent, matched }
 }
 
 function main() {

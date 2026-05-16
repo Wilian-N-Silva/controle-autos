@@ -30,6 +30,11 @@ async function main() {
     apiFeedRouteSource,
     profileSchemaSource,
     plateLookupSource,
+    helpArticlesSource,
+    legalArticlesSource,
+    envInitSource,
+    vehicleDetailSource,
+    themeVehicleDetailSource,
   ] = await Promise.all([
     read('lib/security/safe-json.ts'),
     read('lib/security/internal-token.ts'),
@@ -51,6 +56,11 @@ async function main() {
     read('app/api/feed/route.ts'),
     read('lib/schemas/profile.ts'),
     read('app/platform/(dashboard)/vehicles/actions-plate.ts'),
+    read('lib/help/articles.ts'),
+    read('lib/legal/articles.ts'),
+    read('scripts/env-init.mjs'),
+    read('app/s/[slug]/veiculo/[vehicleSlug]/page.tsx'),
+    read('themes/default/veiculo/[vehicleSlug]/page.tsx'),
   ])
 
   assert.match(safeJsonSource, /\[<>&\\u2028\\u2029\]/)
@@ -135,6 +145,24 @@ async function main() {
   assert.match(plateLookupSource, /normalizePlate/)
   assert.match(plateLookupSource, /encodeURIComponent\(normalizedPlate\)/)
   assert.match(plateLookupSource, /encodeURIComponent\(token\)/)
+
+  // MDX article lookups validate URL params and never join them into paths directly
+  assert.match(helpArticlesSource, /CONTENT_SEGMENT_PATTERN/)
+  assert.match(helpArticlesSource, /findArticleFile/)
+  assert.doesNotMatch(helpArticlesSource, /path\.join\(CONTENT_DIR, category, `\$\{slug\}\.mdx`\)/)
+  assert.match(legalArticlesSource, /CONTENT_SLUG_PATTERN/)
+  assert.match(legalArticlesSource, /findLegalArticleFile/)
+  assert.doesNotMatch(legalArticlesSource, /path\.join\(CONTENT_DIR, `\$\{slug\}\.mdx`\)/)
+
+  // env-init updates known keys without building a dynamic RegExp
+  assert.doesNotMatch(envInitSource, /new RegExp/)
+  assert.match(envInitSource, /normalizedLine\.startsWith\(prefix\)/)
+
+  // JSON-LD uses the safe serializer without dangerouslySetInnerHTML
+  for (const source of [vehicleDetailSource, themeVehicleDetailSource]) {
+    assert.match(source, /serializeJsonForHtmlScript\(jsonLd\)/)
+    assert.doesNotMatch(source, /dangerouslySetInnerHTML/)
+  }
 
   console.log('Security checks passed.')
 }

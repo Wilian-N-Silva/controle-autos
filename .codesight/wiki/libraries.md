@@ -2,36 +2,7 @@
 
 > **Navigation aid.** Library inventory extracted via AST. Read the source files listed here before modifying exported functions.
 
-**103 library files** across 31 modules
-
-## App (36 files)
-
-- `app\components\storefront\format.ts` — formatBrl, normalizeSearch, formatMileage, formatStorefrontLocation, cleanBrazilPhone, formatShortPhone, …
-- `app\platform\(auth)\onboarding\actions.ts` — checkSlug, getOnboardingState, saveOnboardingStep, saveOptionalStep, completeOnboarding, resetOnboardingForNewStore, …
-- `app\platform\(dashboard)\vehicles\actions.ts` — createVehicle, updateVehicle, updateVehicleStatus, deleteVehicle, updateVehiclePhotos, getVehicles, …
-- `app\platform\admin\tenants\actions.ts` — listTenants, getTenantDetails, updateTenantPlan, updateTenantStatus, updateSubscriptionMetadata, toggleDemoStore, …
-- `app\platform\(dashboard)\settings\billing-actions.ts` — activateSubscription, cancelSubscriptionAction, reactivateSubscription, changePlanAction, getSubscriptionInfo, getSubscriptionStatus, …
-- `app\platform\(dashboard)\leads\actions.ts` — getLeads, getNewLeadCount, getTenantVehiclesForFilter, updateLeadStatus, updateLeadNotes, updateLeadAssignment
-- `app\platform\(dashboard)\settings\domains-actions.ts` — getDomains, getDomainEntitlement, addDomain, removeDomain, verifyDomain, VerifyResult
-- `app\platform\(dashboard)\vehicles\actions-ai.ts` — generateDescription, generateDescriptionFromDraft, getCreditBalance, generatePostText, generateAiPostText, getSavedPostTexts
-- `app\platform\(dashboard)\credits\actions.ts` — getCreditHistory, getCreditUsageChart, purchaseTopup, DailyUsage
-- `app\platform\(dashboard)\vehicles\[id]\qr\format-helpers.ts` — formatBrl, formatKm, capitalize, buildShortLinkUrl
-- `app\s\[slug]\actions.ts` — getTenantBySlug, getTenantStorefrontStatus, getPublicVehicles, getPublicVehicleBySlug
-- `app\platform\(dashboard)\notification-actions.ts` — fetchNotifications, readNotification, readAllNotifications
-- `app\platform\admin\newsletters\actions.ts` — sendNewsletter, getNewsletterHistory, AudienceFilter
-- `app\platform\(auth)\signup\actions.ts` — signup, SignupState
-- `app\platform\(dashboard)\settings\actions.ts` — updateProfile, updateTrackingTags
-- `app\platform\(dashboard)\support\actions.ts` — submitSupportTicket, SupportActionState
-- `app\platform\(dashboard)\vehicles\actions-plate.ts` — lookupPlate, LookupPlateResult
-- `app\s\[slug]\track-actions.ts` — trackWhatsAppClick, trackPhoneClick
-- `app\api\cron\renew-credits\route.ts` — GET
-- `app\api\cron\trial-expiring\route.ts` — GET
-- `app\api\domains\canonical\route.ts` — GET
-- `app\api\domains\resolve\route.ts` — GET
-- `app\api\feed\route.ts` — GET
-- `app\api\feed\[slug]\route.ts` — GET
-- `app\api\newsletter\unsubscribe\route.ts` — GET
-- _…and 11 more files_
+**64 library files** across 28 modules
 
 ## Resend (9 files)
 
@@ -120,11 +91,6 @@
 - `lib\r2\delete.ts` — deleteFromR2, extractR2Key
 - `lib\r2\upload.ts` — uploadToR2
 
-## Tests (2 files)
-
-- `tests\e2e\helpers\auth.ts` — verifyUserEmail, findUserByEmail
-- `tests\e2e\helpers\db.ts` — resetDatabase
-
 ## Utils (2 files)
 
 - `lib\utils\vehicle.ts` — generateShortCode, generateSlug, generateTitle
@@ -173,10 +139,6 @@
 ## Storefront (1 files)
 
 - `lib\storefront\theme.ts` — getStorefrontTheme, buildStorefrontThemeStyle
-
-## Templates (1 files)
-
-- `lib\templates\post-template.ts` — renderPostTemplate
 
 ## Transform (1 files)
 

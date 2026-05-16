@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'legal')
+const CONTENT_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export type LegalArticleMeta = {
   title: string
@@ -33,6 +34,31 @@ function parseMdxFile(filePath: string): LegalArticle | null {
   }
 }
 
+function isSafeContentSlug(value: string): boolean {
+  return CONTENT_SLUG_PATTERN.test(value)
+}
+
+function findLegalArticleFile(slug: string): string | null {
+  if (!isSafeContentSlug(slug)) return null
+  if (!fs.existsSync(CONTENT_DIR)) return null
+
+  const expectedFileName = `${slug}.mdx`
+  const fileEntry = fs
+    .readdirSync(CONTENT_DIR, { withFileTypes: true })
+    .find((entry) => entry.isFile() && entry.name === expectedFileName)
+
+  return fileEntry ? path.join(CONTENT_DIR, fileEntry.name) : null
+}
+
+function toLegalArticleMeta(article: LegalArticle): LegalArticleMeta {
+  return {
+    title: article.title,
+    description: article.description,
+    slug: article.slug,
+    updatedAt: article.updatedAt,
+  }
+}
+
 export function getAllLegalArticles(): LegalArticleMeta[] {
   if (!fs.existsSync(CONTENT_DIR)) return []
 
@@ -45,8 +71,7 @@ export function getAllLegalArticles(): LegalArticleMeta[] {
   for (const file of files) {
     const article = parseMdxFile(path.join(CONTENT_DIR, file))
     if (article) {
-      const { content: _content, ...meta } = article
-      articles.push(meta)
+      articles.push(toLegalArticleMeta(article))
     }
   }
 
@@ -54,6 +79,7 @@ export function getAllLegalArticles(): LegalArticleMeta[] {
 }
 
 export function getLegalArticle(slug: string): LegalArticle | null {
-  const filePath = path.join(CONTENT_DIR, `${slug}.mdx`)
+  const filePath = findLegalArticleFile(slug)
+  if (!filePath) return null
   return parseMdxFile(filePath)
 }

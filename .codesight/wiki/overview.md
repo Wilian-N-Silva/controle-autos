@@ -6,7 +6,7 @@
 
 ## Scale
 
-11 API routes · 6 database models · 149 UI components · 103 library files · 6 middleware layers · 47 environment variables
+11 API routes · 6 database models · 149 UI components · 64 library files · 6 middleware layers · 47 environment variables
 
 ## Subsystems
 
@@ -17,7 +17,7 @@
 
 **UI:** 149 components (react) — see [ui.md](./ui.md)
 
-**Libraries:** 103 files — see [libraries.md](./libraries.md)
+**Libraries:** 64 files — see [libraries.md](./libraries.md)
 
 ## High-Impact Files
 
@@ -47,4 +47,4 @@ Changes to these files have the widest blast radius across the codebase:
 - _...19 more_
 
 ---
-_Back to [index.md](./index.md) · Generated 2026-04-22_
+_Back to [index.md](./index.md) · Generated 2026-05-16_

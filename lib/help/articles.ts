@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'help')
+const CONTENT_SEGMENT_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export type ArticleMeta = {
   title: string
@@ -43,6 +44,45 @@ function parseMdxFile(filePath: string, category: string): Article | null {
   }
 }
 
+function isSafeContentSegment(value: string): boolean {
+  return CONTENT_SEGMENT_PATTERN.test(value)
+}
+
+function findArticleFile(category: string, slug: string): string | null {
+  if (!isSafeContentSegment(category) || !isSafeContentSegment(slug)) {
+    return null
+  }
+
+  if (!fs.existsSync(CONTENT_DIR)) return null
+
+  const categoryEntry = fs
+    .readdirSync(CONTENT_DIR, { withFileTypes: true })
+    .find((entry) => entry.isDirectory() && entry.name === category)
+  if (!categoryEntry) return null
+
+  const categoryDir = path.join(CONTENT_DIR, categoryEntry.name)
+  const expectedFileName = `${slug}.mdx`
+  const fileEntry = fs
+    .readdirSync(categoryDir, { withFileTypes: true })
+    .find((entry) => entry.isFile() && entry.name === expectedFileName)
+
+  return fileEntry ? path.join(categoryDir, fileEntry.name) : null
+}
+
+function toArticleMeta(article: Article): ArticleMeta {
+  return {
+    title: article.title,
+    description: article.description,
+    category: article.category,
+    categoryLabel: article.categoryLabel,
+    order: article.order,
+    slug: article.slug,
+    videoUrl: article.videoUrl,
+    relatedArticles: article.relatedArticles,
+    updatedAt: article.updatedAt,
+  }
+}
+
 export function getAllArticles(): ArticleMeta[] {
   const articles: ArticleMeta[] = []
 
@@ -61,8 +101,7 @@ export function getAllArticles(): ArticleMeta[] {
     for (const file of files) {
       const article = parseMdxFile(path.join(catDir, file), cat.name)
       if (article) {
-        const { content: _, ...meta } = article
-        articles.push(meta)
+        articles.push(toArticleMeta(article))
       }
     }
   }
@@ -78,7 +117,8 @@ export function getArticle(
   category: string,
   slug: string,
 ): Article | null {
-  const filePath = path.join(CONTENT_DIR, category, `${slug}.mdx`)
+  const filePath = findArticleFile(category, slug)
+  if (!filePath) return null
   return parseMdxFile(filePath, category)
 }
 

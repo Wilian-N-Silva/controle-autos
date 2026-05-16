@@ -163,10 +163,9 @@ export default async function VehicleDetailPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonForHtmlScript(jsonLd) }}
-      />
+      <script type="application/ld+json">
+        {serializeJsonForHtmlScript(jsonLd)}
+      </script>
       <StorefrontVehicleDetailView
         tenant={storefrontTenant}
         vehicle={storefrontVehicle}
